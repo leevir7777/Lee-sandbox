@@ -516,7 +516,7 @@ Function RestorePreservedFiles
   ${EndIf}
 FunctionEnd
 
-Section "Cage" Main
+Section "Lee Sandbox" Main
   !insertmacro InstallPhase "acquiring_installation_lock"
   !insertmacro AcquireInstallationMutex
   !insertmacro InstallPhase "checking_powershell_language"

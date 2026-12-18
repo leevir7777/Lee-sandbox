@@ -20,7 +20,7 @@ func checkProxyTransport(ctx context.Context, profile string, cfg cage.Config) e
 	if err := checkProxyInterfaceBinding(ctx, profile); err != nil && !errors.Is(err, os.ErrNotExist) {
 		var stale *managedproxy.StaleInterfaceError
 		if errors.As(err, &stale) {
-			return fmt.Errorf("%w（可运行 cage proxy-start 重新绑定）", err)
+			return fmt.Errorf("%w（可运行 lee-sandbox proxy-start 重新绑定）", err)
 		}
 		return err
 	}

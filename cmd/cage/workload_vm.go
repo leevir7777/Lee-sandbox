@@ -114,7 +114,7 @@ func runVMCommand(path, state string, args, startArgs []string, cfg cage.Config,
 	}
 	allowed := map[string]bool{"setup": true, "run": true, "shell": true, "claude": true, "stop": true, "list": true, "doctor": true, "info": true, "name": true}
 	if !allowed[args[0]] {
-		return fail(fmt.Errorf("unknown cage command %q; see cage help", args[0]))
+		return fail(fmt.Errorf("unknown lee-sandbox command %q; see lee-sandbox help", args[0]))
 	}
 	if args[0] == "run" || args[0] == "shell" || args[0] == "claude" {
 		warnClosedNetwork(path, os.Stderr)

@@ -403,7 +403,7 @@ func HostCLI(ctx context.Context, config, action string, args []string, in, out,
 
 func HostCLIWithOptions(ctx context.Context, config, action string, args []string, options HostCLIOptions, in, out, errOut *os.File) (int, error) {
 	if options.CloseOnDisconnect && action != "run" {
-		return 2, errors.New("--cage-close-on-disconnect 只能用于 lee-sandbox claude")
+		return 2, errors.New("--lee-sandbox-close-on-disconnect 只能用于 lee-sandbox claude")
 	}
 	if action == "up" {
 		if err := launchHostCLIDesktop(config, true); err != nil {

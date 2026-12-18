@@ -112,11 +112,11 @@ func TestStatelessCommandsNeedNoProfile(t *testing.T) {
 		wantStderr string
 	}{
 		{name: "help", args: []string{"help"}, wantStdout: "Lee Sandbox"},
-		{name: "bare command", wantStdout: "cage <name> [args...]"},
+		{name: "bare command", wantStdout: "lee-sandbox <name> [args...]"},
 		{name: "implicit print", args: []string{"-p", "hello"}, wantCode: 2, wantStderr: "lee-sandbox claude"},
 		{name: "implicit multiword prompt", args: []string{"review my changes"}, wantCode: 2, wantStderr: "lee-sandbox claude"},
 		{name: "empty account name", args: []string{"", "hello"}, wantCode: 2, wantStderr: "lee-sandbox claude"},
-		{name: "reserved auto", args: []string{"auto", "--help"}, wantCode: 2, wantStderr: "cage <名称>"},
+		{name: "reserved auto", args: []string{"auto", "--help"}, wantCode: 2, wantStderr: "lee-sandbox <名称>"},
 		{name: "short help", args: []string{"-h"}, wantStdout: "Lee Sandbox"},
 		{name: "version", args: []string{"version"}, wantStdout: version.Version},
 		{name: "long version", args: []string{"--version"}, wantStdout: version.Version},
@@ -224,7 +224,7 @@ func TestCheckProxyTransportReportsStaleInterfaceBeforeProbe(t *testing.T) {
 	if err == nil || probed {
 		t.Fatalf("stale interface did not short-circuit probe: err=%v probed=%v", err, probed)
 	}
-	for _, want := range []string{"enx001122", "wlp4s0", "cage proxy-start"} {
+	for _, want := range []string{"enx001122", "wlp4s0", "lee-sandbox proxy-start"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Fatalf("error %q missing %q", err.Error(), want)
 		}

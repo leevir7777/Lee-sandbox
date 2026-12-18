@@ -107,6 +107,6 @@ func installTerminalCommand() int {
 			return fail(err)
 		}
 	}
-	fmt.Println("重新打开登录终端后即可使用 cage。")
+	fmt.Println("重新打开登录终端后即可使用 lee-sandbox。")
 	return 0
 }

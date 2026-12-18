@@ -7,7 +7,7 @@ import (
 	"github.com/leevir7777/Lee-sandbox/internal/workbench"
 )
 
-const closeOnDisconnectFlag = "--cage-close-on-disconnect"
+const closeOnDisconnectFlag = "--lee-sandbox-close-on-disconnect"
 
 // claudeHostOptions takes Lee Sandbox's own option only as the first word after
 // `lee-sandbox claude`. Every other word, including a literal "--" and anything
@@ -39,7 +39,7 @@ func cageArgs(args []string) (command []string, named bool, err error) {
 		}
 	}
 	if !cagecmd.ValidAccountName(args[0]) {
-		return nil, false, errors.New("使用默认账号请运行 lee-sandbox claude [参数]，指定账号请运行 cage <名称> [参数]。运行 cage 查看帮助。")
+		return nil, false, errors.New("使用默认账号请运行 lee-sandbox claude [参数]，指定账号请运行 lee-sandbox <名称> [参数]。运行 lee-sandbox 查看帮助。")
 	}
 	return args, true, nil
 }

@@ -18,7 +18,7 @@ func writeGuestOSInspection(ctx context.Context, args []string, w io.Writer) err
 		return err
 	}
 	if !*jsonOutput || flags.NArg() != 0 {
-		return errors.New("usage: cage guest-os --json")
+		return errors.New("usage: lee-sandbox guest-os --json")
 	}
 	return json.NewEncoder(w).Encode(guestos.Inspect(ctx))
 }

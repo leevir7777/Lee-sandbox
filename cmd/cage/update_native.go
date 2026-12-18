@@ -28,7 +28,7 @@ func nativeUpdateLauncher(executable, platform string) (string, error) {
 	switch platform {
 	case "darwin":
 		if filepath.Base(executable) == "cage" && filepath.Base(resources) == "Resources" && filepath.Base(parent) == "Contents" && strings.EqualFold(filepath.Ext(filepath.Dir(parent)), ".app") {
-			return filepath.Join(parent, "MacOS", "Lee Sandbox"), nil
+			return filepath.Join(parent, "MacOS", "Cage"), nil
 		}
 	case "windows":
 		if strings.EqualFold(filepath.Base(executable), "cage.exe") && strings.EqualFold(filepath.Base(resources), "resources") {
@@ -123,7 +123,7 @@ func runNativeUpdate(ctx context.Context, cmd *exec.Cmd, expected string, stdin 
 			if !approved {
 				return errors.New("更新器未收到本次终端确认。请检查安装状态。")
 			}
-			fmt.Fprintf(stdout, "Lee Sandbox %s 已交给安装程序。新版启动完成后，可用 cage version 核对。\n", expected)
+			fmt.Fprintf(stdout, "Lee Sandbox %s 已交给安装程序。新版启动完成后，可用 lee-sandbox version 核对。\n", expected)
 			return nil
 		case "manual", "waiting", "failed", "canceled":
 			if strings.TrimSpace(state.Message) == "" {
@@ -140,7 +140,7 @@ func runNativeUpdate(ctx context.Context, cmd *exec.Cmd, expected string, stdin 
 		return ctx.Err()
 	}
 	if approved {
-		return errors.New("尚未收到安装程序接手的确认。请查看安装结果，并使用 cage version 核对。")
+		return errors.New("尚未收到安装程序接手的确认。请查看安装结果，并使用 lee-sandbox version 核对。")
 	}
 	return errors.New("Lee Sandbox 更新器退出时未报告结果。")
 }

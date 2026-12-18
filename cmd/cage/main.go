@@ -157,7 +157,7 @@ func run() int {
 		}
 	}
 	if args[0] == "up" && len(args) != 1 {
-		fmt.Fprintln(os.Stderr, "Usage: cage up")
+		fmt.Fprintln(os.Stderr, "Usage: lee-sandbox up")
 		if slices.Contains(args[1:], "--reset") {
 			fmt.Fprintln(os.Stderr, "To rebuild the VM, use lee-sandbox start --reset. Files and logins on its disk will be lost.")
 		}
@@ -168,7 +168,7 @@ func run() int {
 		var err error
 		startArgs, err = cli.StartArgs(args[1:])
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error: %v\nUsage: cage %s [--reset]\n", err, args[0])
+			fmt.Fprintf(os.Stderr, "Error: %v\nUsage: lee-sandbox %s [--reset]\n", err, args[0])
 			return 2
 		}
 	}
@@ -260,7 +260,7 @@ func run() int {
 	}
 	if args[0] == "install-cli" {
 		if len(args) != 1 {
-			return fail(errors.New("usage: cage install-cli"))
+			return fail(errors.New("usage: lee-sandbox install-cli"))
 		}
 		return installTerminalCommand()
 	}
@@ -274,7 +274,7 @@ func run() int {
 			action = "run"
 			options, parameters = claudeHostOptions(parameters)
 		} else if action != "account" && action != "start" && action != "login" && len(args) != 1 {
-			return fail(fmt.Errorf("usage: cage %s", action))
+			return fail(fmt.Errorf("usage: lee-sandbox %s", action))
 		}
 		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		defer cancel()
@@ -794,7 +794,7 @@ func subcommandHelp(args []string) (string, bool) {
 	matched := false
 	for _, line := range strings.Split(help, "\n") {
 		switch {
-		case strings.HasPrefix(line, "cage "):
+		case strings.HasPrefix(line, "lee-sandbox "):
 			fields := strings.Fields(line)
 			matched = len(fields) > 1 && fields[1] == args[0]
 		case !strings.HasPrefix(line, " "):
@@ -807,7 +807,7 @@ func subcommandHelp(args []string) (string, bool) {
 	if len(lines) == 0 {
 		return help, true
 	}
-	return strings.Join(lines, "\n") + "\n\nRun 'cage --help' for all commands.\n", true
+	return strings.Join(lines, "\n") + "\n\nRun 'lee-sandbox --help' for all commands.\n", true
 }
 
 func fail(err error) int {

@@ -68,7 +68,7 @@ func TestStartUsageBeforeOpeningProfile(t *testing.T) {
 				os.Args = append([]string{"cage", command}, args...)
 				t.Cleanup(func() { os.Args = previous })
 				code, stdout, stderr := captureRun(t, run)
-				if code != 2 || stdout != "" || !strings.Contains(stderr, "Usage: cage "+command) {
+				if code != 2 || stdout != "" || !strings.Contains(stderr, "Usage: lee-sandbox "+command) {
 					t.Fatalf("exit=%d stdout=%q stderr=%q", code, stdout, stderr)
 				}
 				if _, err := os.Stat(profile); !os.IsNotExist(err) {
