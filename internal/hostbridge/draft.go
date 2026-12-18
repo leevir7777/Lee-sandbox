@@ -119,7 +119,7 @@ func TranslateDraftManifest(draft DraftManifest, overrideKind, minEngine string)
 		Version:     draft.Version,
 		Description: draft.Description,
 		Icon:        draft.Icon,
-		Engines:     &Engines{Lee Sandbox: minEngine},
+		Engines:     &Engines{Cage: minEngine},
 		Kind:        kind,
 		Platforms:   platforms,
 		Permissions: perms,
