@@ -1144,7 +1144,7 @@ static gboolean start_smoke(gpointer data) {
         "stage='app-update';const update=await bridge.postMessage({action:'appUpdate',operation:'status'});"
         "stage='context';const context=await (await fetch('/api/client/context')).json();"
         "if(context.desktop_gateway&&context.mode!=='local')throw new Error('local workbench not selected');"
-        "const scoped={headers:{'X-Lee Sandbox-Connection':context.connection_id}};"
+        "const scoped={headers:{'X-Cage-Connection':context.connection_id}};"
         "stage='account';const accountResponse=await fetch('/api/account',scoped);const account=await accountResponse.json();"
         "stage='status';const stateResponse=await fetch('/api/status',scoped);const state=await stateResponse.json();"
         "stage='settings';const settingsResponse=await fetch('/api/settings',scoped);await settingsResponse.json();"

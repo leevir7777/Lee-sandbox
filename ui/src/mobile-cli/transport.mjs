@@ -14,7 +14,7 @@ async function requestAPI(path, { body, signal, keepalive } = {}) {
       method: body === undefined ? "GET" : "POST",
       credentials: "same-origin",
       cache: "no-store",
-      headers: { ...(desktopConnection ? { "X-Lee Sandbox-Connection": desktopConnection } : {}),
+      headers: { ...(desktopConnection ? { "X-Cage-Connection": desktopConnection } : {}),
         ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
@@ -40,7 +40,7 @@ async function requestAPI(path, { body, signal, keepalive } = {}) {
     const error = new Error(mobileBackendText(message) ||
       httpErrorMessage(path, response.status, "", "", "GET", mobileText));
     error.status = response.status;
-    error.recovery = response.headers.get("X-Lee Sandbox-Recovery") || "";
+    error.recovery = response.headers.get("X-Cage-Recovery") || "";
     throw error;
   }
   if (response.status === 204) return null;

@@ -10,7 +10,7 @@ test("mobile transport preserves actionable 423 account guidance and normalizes 
   try {
     globalThis.fetch = async () => new Response(
       "当前电脑处于免密码本机工作区，暂不支持手机访问。请在电脑的「设置 → 账户」设置账户密码（并可开启「记住登录」），然后点击重新读取。\n",
-      { status: 423, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Lee Sandbox-Recovery": "desktop-account-mobile-access" } },
+      { status: 423, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Cage-Recovery": "desktop-account-mobile-access" } },
     );
     await assert.rejects(
       () => request("/projects"),

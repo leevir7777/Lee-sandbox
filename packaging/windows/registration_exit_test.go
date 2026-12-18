@@ -25,7 +25,7 @@ func TestUpdateKeepsFilesWhenRegistrationIsIncomplete(t *testing.T) {
 		t.Fatalf("registration exit code %q collides with success or rollback", match[1])
 	}
 
-	script, err := os.ReadFile("Lee Sandbox.nsi")
+	script, err := os.ReadFile("Cage.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,15 +75,15 @@ func TestUpdateKeepsFilesWhenRegistrationIsIncomplete(t *testing.T) {
 	}
 
 	for _, project := range []string{
-		"../../desktop/windows/Lee Sandbox.Windows.csproj",
+		"../../desktop/windows/Cage.Windows.csproj",
 		"../../desktop/windows.update-tests/UpdateFlow.csproj",
-		"../../desktop/windows.tests/Lee Sandbox.Windows.Tests.csproj",
+		"../../desktop/windows.tests/Cage.Windows.Tests.csproj",
 	} {
 		body, err := os.ReadFile(project)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !strings.Contains(string(body), `installer-exit-codes.nsh" LogicalName="Lee Sandbox.InstallerExitCodes.nsh"`) {
+		if !strings.Contains(string(body), `installer-exit-codes.nsh" LogicalName="Cage.InstallerExitCodes.nsh"`) {
 			t.Fatalf("%s does not embed the shared exit code", project)
 		}
 	}

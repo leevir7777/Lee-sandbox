@@ -1,7 +1,7 @@
 {
   "name": "lee-sandbox",
   "version": "0.2.7-rc",
-  "description": "Install Cage and run its isolated Claude Code from your terminal",
+  "description": "Install Lee Sandbox and run its isolated Claude Code from your terminal",
   "license": "MIT",
   "repository": "github:leevir7777/Lee-sandbox",
   "homepage": "https://lee-sandbox.931200.xyz/",

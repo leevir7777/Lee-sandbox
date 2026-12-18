@@ -38,7 +38,7 @@ function InitializationFrame({ children }) {
 }
 
 const setupApi = (path, body, method, headers = {}, options) =>
-  api(path, body, method, { "X-Lee Sandbox-Initiator": "setup", ...headers }, options);
+  api(path, body, method, { "X-Cage-Initiator": "setup", ...headers }, options);
 
 export function InitializationGate({ children }) {
   const tr = useTranslation();

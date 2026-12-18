@@ -15,7 +15,7 @@ import (
 // have to be marked before each instruction, and a silent run without
 // /DIAGNOSTICS= still has to leave the same JSON record.
 func TestSilentInstallerDistinguishesUnpackFromUninstaller(t *testing.T) {
-	source, err := os.ReadFile("Lee Sandbox.nsi")
+	source, err := os.ReadFile("Cage.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,7 +71,7 @@ func TestSilentInstallerDistinguishesUnpackFromUninstaller(t *testing.T) {
 // #1646: the isolated Windows installer fixture checks the actual error codes.
 // Keep that result in the real installer's silent diagnostic, before Abort.
 func TestInstallerReportsStagingFailure(t *testing.T) {
-	source, err := os.ReadFile("Lee Sandbox.nsi")
+	source, err := os.ReadFile("Cage.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,7 +90,7 @@ func TestInstallerReportsStagingFailure(t *testing.T) {
 // code was discarded. Files stay in place; the diagnostic must name the
 // registration failure instead of reporting overall success.
 func TestRegistrationFailureIsNotReportedAsSuccess(t *testing.T) {
-	source, err := os.ReadFile("Lee Sandbox.nsi")
+	source, err := os.ReadFile("Cage.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -170,7 +170,7 @@ func TestRegistrationFailureIsNotReportedAsSuccess(t *testing.T) {
 // now name the known relative image; the probe cannot identify an owner, so no
 // process is named, and the three-field record is unchanged otherwise.
 func TestBusyApplicationImageIsReported(t *testing.T) {
-	source, err := os.ReadFile("Lee Sandbox.nsi")
+	source, err := os.ReadFile("Cage.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}

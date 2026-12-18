@@ -12,13 +12,13 @@ async function responseError(response, path, method = "GET") {
     httpErrorMessage(path, response.status, body, response.headers.get("Content-Type") || "", method, translate),
   );
   error.status = response.status;
-  if (path === "/proxy/delay") error.delayFailure = response.headers.get("X-Lee Sandbox-Proxy-Delay");
+  if (path === "/proxy/delay") error.delayFailure = response.headers.get("X-Cage-Proxy-Delay");
   // Plugin page calls answer with a JSON-RPC error code and message.
   try {
     const value = JSON.parse(body);
     if (Number.isInteger(value?.code)) { error.code = value.code; error.detail = typeof value.message === "string" ? value.message : ""; }
   } catch { /* Most errors are plain text. */ }
-  error.recovery = response.headers.get("X-Lee Sandbox-Recovery") || "";
+  error.recovery = response.headers.get("X-Cage-Recovery") || "";
   return error;
 }
 async function renewSession() {

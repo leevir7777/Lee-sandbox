@@ -122,7 +122,7 @@ export function createAgentNativeConsumer({ api, native, nativeAvailable, getCon
         if (stopped) return;
         const started = now();
         const path = waitSeconds > 0 ? `/agent/native?consumer=window&wait=${waitSeconds}` : "/agent/native?consumer=window";
-        const item = await api(path, undefined, undefined, { "X-Lee Sandbox-Agent-Window": proof });
+        const item = await api(path, undefined, undefined, { "X-Cage-Agent-Window": proof });
         if (item?.id) {
           nextDelay = 0;
           if (stopped) {
@@ -141,7 +141,7 @@ export function createAgentNativeConsumer({ api, native, nativeAvailable, getCon
       }
       if (completion) {
         const pending = completion;
-        await api(`/agent/native/${encodeURIComponent(pending.id)}/complete`, pending.body, undefined, { "X-Lee Sandbox-Agent-Window": proof });
+        await api(`/agent/native/${encodeURIComponent(pending.id)}/complete`, pending.body, undefined, { "X-Cage-Agent-Window": proof });
         completion = undefined;
         if (pending.reload && !stopped) { stopped = true; reload(); }
       }

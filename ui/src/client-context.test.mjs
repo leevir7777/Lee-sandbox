@@ -21,7 +21,7 @@ test("an old API result cannot continue an action in a new remote environment", 
   let release;
   globalThis.fetch = (path, options) => {
     assert.equal(path, "/api/input/files/create");
-    assert.equal(options.headers["X-Lee Sandbox-Connection"], "first");
+    assert.equal(options.headers["X-Cage-Connection"], "first");
     return new Promise((resolve) => { release = resolve; });
   };
   const pending = api("/input/files/create", { target: "browser" });
@@ -184,7 +184,7 @@ test("remote plugin sync and bridge endpoints bind to the active connection head
   environment(t);
   const headers = [];
   globalThis.fetch = async (path, options) => {
-    headers.push([path, options.headers["X-Lee Sandbox-Connection"]]);
+    headers.push([path, options.headers["X-Cage-Connection"]]);
     return Response.json({ state: "done" });
   };
   await api("/client/plugins/sync");
