@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // An opt-in Claude Code terminal can start in its own Git worktree using the
@@ -131,7 +131,7 @@ func terminalWorktreeLaunch(record *mobileRecord, base string) (directory, workt
 }
 
 // discoveredTerminalWorktree names the worktree of a CLI session first seen
-// in a Cage worktree directory, such as the new session that /clear starts in
+// in a Lee Sandbox worktree directory, such as the new session that /clear starts in
 // the same terminal.
 func discoveredTerminalWorktree(guestWorkspace, base string) string {
 	prefix := strings.TrimRight(base, "/") + "/.claude/worktrees/"

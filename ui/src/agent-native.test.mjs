@@ -22,7 +22,7 @@ function consumerForTest(dependencies) {
         assert.deepEqual(body, { ticket: "fresh-native-ticket" });
         return { window_proof: "private-window-proof" };
       }
-      assert.equal(headers?.["X-Cage-Agent-Window"], "private-window-proof");
+      assert.equal(headers?.["X-Lee Sandbox-Agent-Window"], "private-window-proof");
       return dependencies.api(path, body, method, headers);
     },
   });
@@ -174,7 +174,7 @@ test("expired window proof registers anew and retries only the original completi
     native: async action => action === "refreshSession" ? { url: `http://localhost:17777/#ticket-${registrations + 1}` } : (actions++, { ok: true }),
     api: async (path, body, method, headers) => {
       if (path === "/agent/native/window") { registrations++; assert.equal(body.ticket, `ticket-${registrations}`); return { window_proof: `proof-${registrations}` }; }
-      assert.equal(headers["X-Cage-Agent-Window"], `proof-${registrations}`);
+      assert.equal(headers["X-Lee Sandbox-Agent-Window"], `proof-${registrations}`);
       if (path.includes("consumer=window")) { claims++; return { id: "original", connection_id: context.connection_id, request: { action: "chooseFolder" } }; }
       completes++; receipts.push(body);
       if (completes === 1) { const error = new Error("expired"); error.status = 403; throw error; }
@@ -198,7 +198,7 @@ test("independent desktop consumers retain distinct private window proofs", asyn
       native: async () => ({ url: `http://localhost:17777/#window-${i}` }),
       api: async (path, body, method, headers) => {
         if (path === "/agent/native/window") { registrations++; return { window_proof: body.ticket + "-proof" }; }
-        proofs.add(headers["X-Cage-Agent-Window"]); return {};
+        proofs.add(headers["X-Lee Sandbox-Agent-Window"]); return {};
       },
     });
     consumers.push(consumer); consumer.start();

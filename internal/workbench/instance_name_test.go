@@ -10,10 +10,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/cli"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cli"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 func TestControllerNamesMatchCLIForIndependentProfiles(t *testing.T) {

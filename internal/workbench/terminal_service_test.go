@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
 )
 
 func (m *terminalManager) start(cmd *exec.Cmd, workspace, kind string) (*terminalSession, error) {

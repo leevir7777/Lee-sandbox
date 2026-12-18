@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 )
 
 func TestNetworkStatusImmediatelyAfterManualGrant(t *testing.T) {

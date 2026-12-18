@@ -13,8 +13,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 	"github.com/lima-vm/lima/v2/pkg/limatype/filenames"
 	"golang.org/x/sys/windows"
 )

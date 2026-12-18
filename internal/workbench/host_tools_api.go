@@ -15,11 +15,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/hostproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 // hostPluginView is one plugin as the plugin page shows it.
@@ -141,9 +141,9 @@ func hostContributes(c *hostbridge.Contributes) *hostContributesView {
 func hostPluginUnavailable(reason string) string {
 	switch reason {
 	case hostbridge.NeedsNewerApplication:
-		return "需要更新 Cage 才能使用这个插件"
+		return "需要更新 Lee Sandbox 才能使用这个插件"
 	case hostbridge.GuestNotSupported:
-		return "这类插件暂不支持，需要更新 Cage"
+		return "这类插件暂不支持，需要更新 Lee Sandbox"
 	case hostbridge.TooManyServers:
 		return "暂只支持一个 MCP 服务"
 	}
@@ -456,7 +456,7 @@ func (s *Server) setHostTools(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !s.hasPluginControlView(r) {
-		http.Error(w, "请在受信任的 Cage 窗口更改主机工具", http.StatusForbidden)
+		http.Error(w, "请在受信任的 Lee Sandbox 窗口更改主机工具", http.StatusForbidden)
 		return
 	}
 	if s.clientOnly {
@@ -767,7 +767,7 @@ func (s *Server) getHostMarket(w http.ResponseWriter, r *http.Request) {
 		// Categories are the market's sections, in the order to show them.
 		Categories []string              `json:"categories"`
 		Entries    []hostMarketEntryView `json:"entries"`
-	}{Source: "https://github.com/Lee-xeo/cage-plugins", Categories: hostbridge.KnownCategories, Entries: []hostMarketEntryView{}}
+	}{Source: "https://github.com/leevir7777/cage-plugins", Categories: hostbridge.KnownCategories, Entries: []hostMarketEntryView{}}
 	if !fetched.IsZero() {
 		view.Fetched = fetched.UTC().Format(time.RFC3339)
 	}
@@ -834,7 +834,7 @@ func (s *Server) installFromMarket(ctx context.Context, name string, replace boo
 		return errors.New("这个插件不支持此系统")
 	}
 	if !entries[index].EngineSatisfied(version.Version) {
-		return errors.New("需要更新 Cage 才能安装这个插件")
+		return errors.New("需要更新 Lee Sandbox 才能安装这个插件")
 	}
 	aside := ""
 	if _, statErr := os.Lstat(filepath.Join(s.hostPluginDir(), name)); statErr == nil {

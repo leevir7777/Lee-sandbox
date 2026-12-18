@@ -4,7 +4,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // ProjectPath is a project file's path: p relative to the project dir

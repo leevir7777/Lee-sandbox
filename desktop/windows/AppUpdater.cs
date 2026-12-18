@@ -178,7 +178,7 @@ internal sealed class AppUpdater : IDisposable
             var idPath = Path.Combine(target, "Cage.install-id");
             if (!File.Exists(idPath)) return false;
             UpdatePolicy.PlainPath(idPath);
-            return File.ReadAllText(idPath).Trim() == "io.github.lee-xeo.claude-cage";
+            return File.ReadAllText(idPath).Trim() == "io.github.leevir7777.lee-sandbox";
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
         {

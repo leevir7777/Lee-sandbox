@@ -8,14 +8,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/guestos"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostimage"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/guestos"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/hostimage"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
 )
 
-// removedGuestsDir, in state, holds environments of systems Cage no longer
+// removedGuestsDir, in state, holds environments of systems Lee Sandbox no longer
 // runs that the user chose to keep while starting a new Debian environment.
 // It is on the same disk as the environment, so setting one aside only
 // renames its files.

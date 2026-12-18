@@ -17,10 +17,10 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 // `install` puts agent-vm on the PATH: a link to this executable in

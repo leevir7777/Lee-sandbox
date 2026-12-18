@@ -19,15 +19,15 @@ import '../../styles/cage.css';
 import '../../styles/plugins-market.css';
 
 const base = import.meta.env.BASE_URL;
-const repo = 'https://github.com/Lee-xeo/Claude-Cage';
+const repo = 'https://github.com/leevir7777/Lee-sandbox';
 const plugins = normalizeMarketIndex(rawMarketIndex, base);
 const counts = countByCategory(plugins);
 const hostCount = plugins.filter(p => p.kind === 'host').length;
 const guestCount = plugins.filter(p => p.kind === 'guest').length;
 const canonical = new URL(`${base}plugins/`, Astro.site);
-const title = '插件市场 · Claude Cage';
+const title = '插件市场 · Lee Sandbox';
 const description =
-  'Claude Cage 开放插件市场（cage-plugins）：插件 = MCP + 扩展，为轻量化本地隔离环境中的 Claude 接入安全、受控的本机与环境能力，并定制工作台页面。';
+  'Lee Sandbox 开放插件市场（cage-plugins）：插件 = MCP + 扩展，为轻量化本地隔离环境中的 Claude 接入安全、受控的本机与环境能力，并定制工作台页面。';
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -41,16 +41,16 @@ const description =
   <link rel="canonical" href={canonical} />
   <link rel="icon" href={`${base}cage-icon.png`} />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Claude Cage" />
+  <meta property="og:site_name" content="Lee Sandbox" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
 </head>
 <body class="market-page">
   <header class="nav wrap market-header">
-    <a class="brand" href={base} aria-label="Claude Cage">
+    <a class="brand" href={base} aria-label="Lee Sandbox">
       <img src={`${base}cage-icon.png`} width="36" height="36" alt="" />
-      <span>Claude Cage</span>
+      <span>Lee Sandbox</span>
     </a>
     <nav aria-label="网站导航">
       <a href={`${base}ask/`}>使用答疑</a>
@@ -309,7 +309,7 @@ const description =
   </main>
 
   <footer class="wrap">
-    <a class="brand" href={base}><img src={`${base}cage-icon.png`} width="28" height="28" alt="" />Claude Cage</a>
+    <a class="brand" href={base}><img src={`${base}cage-icon.png`} width="28" height="28" alt="" />Lee Sandbox</a>
     <div>
       <a href={`${base}plugins/`}>插件市场</a>
       <a href={`${base}docs/`}>使用文档</a>

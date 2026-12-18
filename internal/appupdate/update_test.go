@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate/catalog"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate/catalog"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 func fixtureRelease(v string, pre bool) release {
@@ -92,7 +92,7 @@ func responseClient(body string, status int) *http.Client {
 	})}
 }
 func TestDownloadVerifiesSizeDigestAndPrivateFile(t *testing.T) {
-	content := "Cage archive"
+	content := "Lee Sandbox archive"
 	digest := fmt.Sprintf("%x", sha256.Sum256([]byte(content)))
 	a := fixtureRelease("0.2.0", false).Assets[0]
 	a.Size = int64(len(content))

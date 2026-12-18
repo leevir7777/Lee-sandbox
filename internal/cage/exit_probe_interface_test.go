@@ -52,7 +52,7 @@ func TestExitProbeReportsCoreInterfaceDialRefusal(t *testing.T) {
 		t.Fatalf("expected ErrInterfaceDialRefused only, got ip=%q err=%v", ip, err)
 	}
 	message := err.Error()
-	for _, want := range []string{"本机网卡连接代理节点失败", "Winsock 错误 10049", "0.0.0.0", "加密 DNS 端点", "不会有帮助", "重启 Cage 核心", "外网保持关闭", "备用检测服务"} {
+	for _, want := range []string{"本机网卡连接代理节点失败", "Winsock 错误 10049", "0.0.0.0", "加密 DNS 端点", "不会有帮助", "重启 Lee Sandbox 核心", "外网保持关闭", "备用检测服务"} {
 		if !strings.Contains(message, want) {
 			t.Fatalf("missing %q: %s", want, message)
 		}

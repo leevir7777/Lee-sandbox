@@ -35,7 +35,7 @@ func TestLegacySettingsAreCopiedOnceAndKept(t *testing.T) {
 	python := python3(t)
 	program := legacySettingsCopy(t)
 	root := t.TempDir()
-	former, current := filepath.Join(root, "claude-cage"), filepath.Join(root, "workbench")
+	former, current := filepath.Join(root, "lee-sandbox"), filepath.Join(root, "workbench")
 	files := map[string]struct {
 		data string
 		mode os.FileMode
@@ -131,7 +131,7 @@ func TestLegacySettingsCopySurvivesMidMigrationInterruptionAndVerifyFailure(t *t
 	python := python3(t)
 	program := legacySettingsCopy(t)
 	root := t.TempDir()
-	former, current := filepath.Join(root, "claude-cage"), filepath.Join(root, "workbench")
+	former, current := filepath.Join(root, "lee-sandbox"), filepath.Join(root, "workbench")
 	if err := os.MkdirAll(former, 0o700); err != nil {
 		t.Fatal(err)
 	}

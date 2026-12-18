@@ -20,7 +20,7 @@ import (
 	"strings"
 )
 
-const module = "github.com/Lee-xeo/Claude-Cage"
+const module = "github.com/leevir7777/Lee-sandbox"
 
 func main() {
 	arch := flag.String("arch", "", "Linux deployment kit architecture (omit for the desktop executable)")

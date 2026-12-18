@@ -10,8 +10,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 type projectGroup = controlapi.ProjectGroup

@@ -127,7 +127,7 @@ export function PasswordVaultSettings({ onConfirm, onDirty }) {
   const askReveal = (entry, mode) => { setRevealed(null); setAccountPassword(""); setVerify({ entry, mode }); setError(""); };
   const entries = store.entries.filter(entry => `${entry.origin} ${entry.username}`.toLowerCase().includes(search.toLowerCase()));
   return <section className="vault-settings">
-    <div className="section-title"><h3>{tr("密码保险箱")}</h3><p>{tr("账号密码加密保存在这台设备，随 Cage 一起解锁和锁定。")}</p></div>
+    <div className="section-title"><h3>{tr("密码保险箱")}</h3><p>{tr("账号密码加密保存在这台设备，随 Lee Sandbox 一起解锁和锁定。")}</p></div>
     {error && <p className="account-error" role="alert">{tr(error)}</p>}
     {message && <p role="status">{message}</p>}
     <div className="vault-toolbar"><label className="vault-search"><span><Search size={14} />{tr("搜索网站或账号")}</span>
@@ -196,7 +196,7 @@ export function PasswordVaultSettings({ onConfirm, onDirty }) {
           </div>
           {verifyingThis && <form className="vault-inline-verify" onSubmit={event => { event.preventDefault(); void run({ action: "reveal", id: verify.entry.id, account_password: accountPassword }); }}>
             <label className="vault-inline-verify-field">
-              <span>{tr("Cage 账户密码")}</span>
+              <span>{tr("Lee Sandbox 账户密码")}</span>
               <input type="password" autoComplete="off" autoFocus required maxLength={1024} placeholder={tr("验证账户密码")} value={accountPassword} onChange={event => setAccountPassword(event.target.value)} />
             </label>
             <div className="vault-inline-verify-actions">

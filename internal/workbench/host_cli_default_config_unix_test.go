@@ -13,7 +13,7 @@ import (
 
 // The archive runs exactly as an ordinary shell's login watch triggers it,
 // against an SSH stand-in for the guest (the fixture is Unix-only). Its stored
-// record then drives the unpinned `cage claude` selection.
+// record then drives the unpinned `lee-sandbox claude` selection.
 func TestCLIKeepsDefaultConfigAfterShellArchivesLogin(t *testing.T) {
 	s := testServer(t)
 	const email, org = "owner@example.org", "home"
@@ -48,7 +48,7 @@ func TestCLIKeepsDefaultConfigAfterShellArchivesLogin(t *testing.T) {
 
 	got, err := s.cliDefaultAccount(context.Background(), filepath.Join(s.profile, "project"))
 	if err != nil || got.ID != account.ID || got.GuestID != "default" || got.Subject != reading.subject() {
-		t.Fatalf("cage claude left the environment's configuration after archiving: %+v, %v", got, err)
+		t.Fatalf("lee-sandbox claude left the environment's configuration after archiving: %+v, %v", got, err)
 	}
 
 	// Once the default directory is signed out, the archived login carries on.

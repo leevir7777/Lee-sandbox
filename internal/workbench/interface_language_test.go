@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/uilocale"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/uilocale"
 )
 
 func TestInterfaceLanguageStaysOnDesktopProfile(t *testing.T) {

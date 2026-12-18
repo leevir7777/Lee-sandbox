@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 var physicalProxyInterface = managedproxy.PhysicalInterface

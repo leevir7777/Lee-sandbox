@@ -14,18 +14,18 @@ import (
 	"strings"
 	"time"
 
-	agentvm "github.com/Lee-xeo/Claude-Cage"
+	agentvm "github.com/leevir7777/Lee-sandbox"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/env"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostimage"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
-	"github.com/Lee-xeo/Claude-Cage/internal/ui"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/env"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/hostimage"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/ui"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 const setupUsage = "Usage: agent-vm setup [--disk GB] [--memory GB] [--cpus N] [--preinstall=LIST]"
@@ -549,7 +549,7 @@ func (e *app) buildBase(ctx context.Context, in install, disk, memory, cpus int)
 		fmt.Fprintf(e.io.Stdout, "Running custom setup from %s...\n", e.state.Path("setup.sh"))
 		shell := "zsh"
 		if os.Getenv(cage.ConfigEnv) != "" {
-			// Cage owns this script and its Bash functions. A guest's default
+			// Lee Sandbox owns this script and its Bash functions. A guest's default
 			// login shell must not change their syntax or reserved variables.
 			shell = "bash"
 			// Preserve progress through a failed desktop install, then remove

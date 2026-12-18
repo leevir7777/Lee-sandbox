@@ -18,7 +18,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 const testBrowserFileID = "34e399c1-78fe-4cf1-93b0-d7fef431b211"

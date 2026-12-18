@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate"
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 func Updater() appupdate.Updater { return appupdate.Updater{OpenManaged: managedClient} }
@@ -19,15 +19,15 @@ func Updater() appupdate.Updater { return appupdate.Updater{OpenManaged: managed
 func managedClient(ctx context.Context, configPath string) (*http.Transport, error) {
 	cfg, err := cage.Load(configPath)
 	if err != nil {
-		return nil, errors.New("Cage 所选代理尚未配置")
+		return nil, errors.New("Lee Sandbox 所选代理尚未配置")
 	}
 	profile := filepath.Dir(configPath)
 	p, err := managedproxy.Applied(profile, cfg.ProxyURL, cfg.ProxyRevision)
 	if err != nil {
-		return nil, &appupdate.ProxyUnavailableError{Message: "Cage 所选代理尚未应用"}
+		return nil, &appupdate.ProxyUnavailableError{Message: "Lee Sandbox 所选代理尚未应用"}
 	}
 	if !managedproxy.Running(ctx, profile, p) {
-		return nil, &appupdate.ProxyUnavailableError{Message: "Cage 所选代理未运行"}
+		return nil, &appupdate.ProxyUnavailableError{Message: "Lee Sandbox 所选代理未运行"}
 	}
 	egress, err := cage.NewEgress(cfg)
 	if err != nil {

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 )
 
 func TestWindowsEntryDropsOpenSSHAncestorDescriptors(t *testing.T) {

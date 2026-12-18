@@ -193,7 +193,7 @@ func TestExternalUseCageStartsWhenWindowsAppsPython3StubPrecedesRealPython(t *te
 	}
 	t.Cleanup(ext.Close)
 	if len(ext.Tools()) == 0 {
-		t.Fatal("use-cage started with zero tools")
+		t.Fatal("use-lee-sandbox started with zero tools")
 	}
 }
 

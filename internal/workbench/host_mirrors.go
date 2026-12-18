@@ -12,7 +12,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 )
 
 // Debian APT sources the guest may use. The probe downloads a package index
@@ -138,7 +138,7 @@ func sampleMirror(ctx context.Context, client *http.Client, target string) (int6
 	return received, float64(received) / elapsed, ""
 }
 
-// mirrorProbeClient reaches the mirrors only through the selected Cage
+// mirrorProbeClient reaches the mirrors only through the selected Lee Sandbox
 // proxy. The egress dialer has no direct fallback and passes host names to
 // the proxy unresolved; environment proxies and redirects are not followed.
 func mirrorProbeClient(cfg cage.Config) (*http.Client, func(), error) {

@@ -120,7 +120,7 @@ function connect(container, options = {}) {
   channel.receive(ascii("RFB 003.008\n"));
   channel.receive([1, 1]); // One security type: None.
   channel.receive(u32(0)); // SecurityResult: OK.
-  const name = ascii("Cage");
+  const name = ascii("Lee Sandbox");
   channel.receive([...u16(WIDTH), ...u16(HEIGHT), 32, 24, 0, 1, ...u16(255), ...u16(255), ...u16(255),
     16, 8, 0, 0, 0, 0, ...u32(name.length), ...name]);
   assert.ok(viewer.connected, "the handshake did not complete");

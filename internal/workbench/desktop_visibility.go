@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 //go:embed linux-desktop-visibility.py

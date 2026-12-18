@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink"
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink/nativeclient"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink/nativeclient"
 )
 
 func DefaultRelay() string { return mobilelink.OfficialRelay }

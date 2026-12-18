@@ -39,7 +39,7 @@ func TestStartHelpDocumentsReset(t *testing.T) {
 		}
 		for _, unwanted := range []string{"--cpus", "--memory", "--ram", "--ssh-port"} {
 			if strings.Contains(text, unwanted) {
-				t.Errorf("%s help offers %q, which Cage does not apply: %s", command, unwanted, text)
+				t.Errorf("%s help offers %q, which Lee Sandbox does not apply: %s", command, unwanted, text)
 			}
 		}
 	}
@@ -47,7 +47,7 @@ func TestStartHelpDocumentsReset(t *testing.T) {
 
 func TestSubcommandHelpText(t *testing.T) {
 	text, ok := subcommandHelp([]string{"stop", "--help"})
-	if !ok || !strings.HasPrefix(text, "cage stop ") || !strings.Contains(text, "background service") || strings.Contains(text, "cage list") {
+	if !ok || !strings.HasPrefix(text, "lee-sandbox stop ") || !strings.Contains(text, "background service") || strings.Contains(text, "cage list") {
 		t.Fatalf("stop help: %q", text)
 	}
 	if up, ok := subcommandHelp([]string{"up", "--help"}); !ok || !strings.Contains(up, "desktop window") || strings.Contains(up, "--reset") {
@@ -60,7 +60,7 @@ func TestSubcommandHelpText(t *testing.T) {
 	// command answers --help itself.
 	for _, args := range [][]string{{"run", "--help"}, {"claude", "-h"}, {"agent", "--help"}, {"run", "ls", "-h"}, {"init"}, {"init", "--force", "--help"}} {
 		if _, ok := subcommandHelp(args); ok {
-			t.Fatalf("%v must not be answered as Cage help", args)
+			t.Fatalf("%v must not be answered as Lee Sandbox help", args)
 		}
 	}
 }

@@ -21,10 +21,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink"
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink/nativeclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/relay"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotelink"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink/nativeclient"
+	"github.com/leevir7777/Lee-sandbox/internal/relay"
+	"github.com/leevir7777/Lee-sandbox/internal/remotelink"
 	"github.com/gorilla/websocket"
 	"golang.org/x/net/http2"
 )
@@ -312,7 +312,7 @@ func TestLocalBrowserSessionAndHostHeaders(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = client.Close() })
 	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "mobile.html"), []byte("Cage mobile test"), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "mobile.html"), []byte("Lee Sandbox mobile test"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	web := httptest.NewUnstartedServer(nil)

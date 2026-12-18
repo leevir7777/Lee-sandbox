@@ -118,7 +118,7 @@ func HostOpenAction(path, action, platform string) (string, error) {
 	// os.Stat would follow the symlink and could launch a script substituted
 	// after safeOpenTarget classified the path as a directory.
 	if info.Mode()&os.ModeSymlink != 0 || !info.IsDir() {
-		return "", errors.New("只能打开 Cage 项目中的文件夹")
+		return "", errors.New("只能打开 Lee Sandbox 项目中的文件夹")
 	}
 	// On macOS a directory with an extension is a bundle (for example .app).
 	// /usr/bin/open would launch its Contents/MacOS executable; files copied

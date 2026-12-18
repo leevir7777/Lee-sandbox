@@ -13,15 +13,15 @@ const guides=guidePages.map(p=>({path:guideURL(p.slug),title:p.title,sections:p.
 <html lang="zh-CN"><head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"/>
   <link rel="icon" href={base+'cage-icon.png'}/><link rel="canonical" href={new URL(base+'ask/',Astro.site)}/>
-  <title>Cage 助手 · Claude Cage</title><GoogleAnalytics/>
+  <title>Cage 助手 · Lee Sandbox</title><GoogleAnalytics/>
 </head><body>
 <div class="workspace" id="workspace">
   <aside class="rail" id="rail" aria-label="会话导航">
-    <a class="brand" href={base}><img src={base+'cage-icon.png'} width="34" height="34" alt=""/>Claude Cage</a>
+    <a class="brand" href={base}><img src={base+'cage-icon.png'} width="34" height="34" alt=""/>Lee Sandbox</a>
     <button class="new" id="new-chat"><SquarePen size={17}/>新对话 <Plus size={15}/></button>
     <div class="rail-label">历史对话</div>
     <nav id="history" aria-label="浏览器本地对话"></nav>
-    <footer class="rail-foot"><a href={base+'plugins/'}><Globe size={17}/> 插件市场 <ArrowUpRight size={14}/></a><a href={base+'docs/'}><BookOpen size={17}/> 使用手册 <ArrowUpRight size={14}/></a><a href="https://github.com/Lee-xeo/Claude-Cage/issues" target="_blank" rel="noopener noreferrer"><CircleDot size={17}/> 项目 Issues <ArrowUpRight size={14}/></a></footer>
+    <footer class="rail-foot"><a href={base+'plugins/'}><Globe size={17}/> 插件市场 <ArrowUpRight size={14}/></a><a href={base+'docs/'}><BookOpen size={17}/> 使用手册 <ArrowUpRight size={14}/></a><a href="https://github.com/leevir7777/Lee-sandbox/issues" target="_blank" rel="noopener noreferrer"><CircleDot size={17}/> 项目 Issues <ArrowUpRight size={14}/></a></footer>
   </aside>
   <button id="backdrop" class="backdrop" hidden aria-label="关闭会话导航"></button>
   <main class="chat" aria-label="Cage 助手">

@@ -13,7 +13,7 @@ import (
 var ErrQEMUNotFound = errors.New("QEMU not found")
 
 // UEFIFirmware is the UEFI code image the bundled Lima gives a new QEMU VM
-// that sets neither firmware.images nor firmware.legacyBIOS, as Cage's Debian
+// that sets neither firmware.images nor firmware.legacyBIOS, as Lee Sandbox's Debian
 // template does. It finds QEMU as Lima does, honoring QEMU_SYSTEM_<ARCH>, so a
 // custom QEMU's own firmware, $HOME/.local/share/qemu and distribution
 // packages (OVMF) all count, and only a file that can be read is accepted.

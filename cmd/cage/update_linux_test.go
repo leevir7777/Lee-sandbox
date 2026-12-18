@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate"
 	"golang.org/x/sys/unix"
 )
 
@@ -68,7 +68,7 @@ func TestLinuxUpdateValidatesDebianPackage(t *testing.T) {
 		if err := os.MkdirAll(control, 0755); err != nil {
 			t.Fatal(err)
 		}
-		metadata := fmt.Sprintf("Package: %s\nVersion: %s\nArchitecture: %s\nMaintainer: Cage Test <test@example.org>\nDescription: Cage test package\n", name, version, arch)
+		metadata := fmt.Sprintf("Package: %s\nVersion: %s\nArchitecture: %s\nMaintainer: Lee Sandbox Test <test@example.org>\nDescription: Lee Sandbox test package\n", name, version, arch)
 		if err := os.WriteFile(filepath.Join(control, "control"), []byte(metadata), 0644); err != nil {
 			t.Fatal(err)
 		}
@@ -83,7 +83,7 @@ func TestLinuxUpdateValidatesDebianPackage(t *testing.T) {
 		return appupdate.State{LatestVersion: release, TotalBytes: int64(len(data)), SHA256: fmt.Sprintf("%x", sha256.Sum256(data)), ArchivePath: path}
 	}
 	t.Run("confirmed file survives cache replacement", func(t *testing.T) {
-		pkg := build(t, "claude-cage", "1.2.3~rc.4", "amd64")
+		pkg := build(t, "lee-sandbox", "1.2.3~rc.4", "amd64")
 		file, err := openLinuxUpdate(t.Context(), pkg, release)
 		if err != nil {
 			t.Fatal(err)
@@ -102,8 +102,8 @@ func TestLinuxUpdateValidatesDebianPackage(t *testing.T) {
 	})
 	for _, tc := range []struct{ name, pkg, version, arch string }{
 		{"name", "other-cage", "1.2.3~rc.4", "amd64"},
-		{"version", "claude-cage", "1.2.3", "amd64"},
-		{"architecture", "claude-cage", "1.2.3~rc.4", "arm64"},
+		{"version", "lee-sandbox", "1.2.3", "amd64"},
+		{"architecture", "lee-sandbox", "1.2.3~rc.4", "arm64"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			pkg := build(t, tc.pkg, tc.version, tc.arch)
@@ -114,14 +114,14 @@ func TestLinuxUpdateValidatesDebianPackage(t *testing.T) {
 		})
 	}
 	t.Run("release changed", func(t *testing.T) {
-		pkg := build(t, "claude-cage", "1.2.3~rc.4", "amd64")
+		pkg := build(t, "lee-sandbox", "1.2.3~rc.4", "amd64")
 		if file, err := openLinuxUpdate(t.Context(), pkg, "1.2.3"); err == nil {
 			file.Close()
 			t.Fatal("accepted a different release")
 		}
 	})
 	t.Run("checksum changed", func(t *testing.T) {
-		pkg := build(t, "claude-cage", "1.2.3~rc.4", "amd64")
+		pkg := build(t, "lee-sandbox", "1.2.3~rc.4", "amd64")
 		pkg.SHA256 = strings.Repeat("0", 64)
 		if file, err := openLinuxUpdate(t.Context(), pkg, release); err == nil {
 			file.Close()

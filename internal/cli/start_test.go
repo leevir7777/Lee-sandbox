@@ -14,12 +14,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm/vmtest"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vm/vmtest"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 // guest answers like a VM: the probe by its shares (lost when the test says
@@ -139,17 +139,17 @@ func TestCageProjectGitWritesAndStoppedMountMigration(t *testing.T) {
 	}
 	t.Setenv("CLAUDE_CAGE_CONFIG", configPath)
 	if code := se.run("run", "true"); code != 0 {
-		t.Fatalf("Cage migration: %d %s", code, se.out())
+		t.Fatalf("Lee Sandbox migration: %d %s", code, se.out())
 	}
 	inst = se.fake.VMs[name]
 	if len(inst.Mounts) != 1 || !inst.Mounts[0].Writable || vm.Confined(inst) != nil {
-		t.Fatal("Cage lost the writable, confined project mount")
+		t.Fatal("Lee Sandbox lost the writable, confined project mount")
 	}
 	if len(inst.Mounts[0].SSHFS.ReadonlyNames) != 0 {
-		t.Fatalf("Cage retained legacy readonly names: %v", inst.Mounts[0].SSHFS.ReadonlyNames)
+		t.Fatalf("Lee Sandbox retained legacy readonly names: %v", inst.Mounts[0].SSHFS.ReadonlyNames)
 	}
 	if code := se.run("run", "true"); code != 0 {
-		t.Fatalf("Cage reuse required confirmation: %d %s", code, se.out())
+		t.Fatalf("Lee Sandbox reuse required confirmation: %d %s", code, se.out())
 	}
 }
 
@@ -713,12 +713,12 @@ func TestCageRunNamesUnmountedShareWithoutRestarting(t *testing.T) {
 	name := vmname.Name(se.proj)
 	code := se.run("run", "true")
 	if code == 0 || se.fake.VMs[name].Status != vm.Running || len(se.g.ran) != 0 {
-		t.Fatalf("cage run restarted or continued: %d %s\n%s", code, se.out(), se.fake.CallLog())
+		t.Fatalf("lee-sandbox run restarted or continued: %d %s\n%s", code, se.out(), se.fake.CallLog())
 	}
 	if strings.Contains("\n"+se.fake.CallLog(), "\nstop ") {
-		t.Fatalf("cage run stopped the VM: %s", se.fake.CallLog())
+		t.Fatalf("lee-sandbox run stopped the VM: %s", se.fake.CallLog())
 	}
-	for _, part := range []string{"基础共享已脱挂", "仍在运行", "不会自动重启", "cage run --repair", "share.unmounted"} {
+	for _, part := range []string{"基础共享已脱挂", "仍在运行", "不会自动重启", "lee-sandbox run --repair", "share.unmounted"} {
 		if !strings.Contains(se.out(), part) {
 			t.Fatalf("missing %q: %s", part, se.out())
 		}

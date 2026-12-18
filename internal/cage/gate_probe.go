@@ -19,9 +19,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 	"github.com/miekg/dns"
 )
 
@@ -421,13 +421,13 @@ func dialFailureError(failure *managedproxy.DialFailure, reported []string, clos
 		switch failure.Cause {
 		case "interface-missing":
 			reason = "代理核心绑定的本机网卡已不存在，连接没有离开本机"
-			next = "常见于网卡被禁用或拔出、拨号或热点断开。Cage 发现网卡变化后会自动重新绑定，请确认本机网络已连接后重新检测。" + notTheNode + closed
+			next = "常见于网卡被禁用或拔出、拨号或热点断开。Lee Sandbox 发现网卡变化后会自动重新绑定，请确认本机网络已连接后重新检测。" + notTheNode + closed
 		case "address-unavailable":
 			reason = "系统拒绝从代理核心绑定的本机网卡发出连接（地址不可用），连接没有离开本机"
 			next = "常见于该网卡没有可用的 IPv4 地址，或本机的其他代理软件、虚拟网卡、网络过滤驱动接管了它。请确认该网卡能正常上网，暂时关闭其他代理软件的 TUN 模式后重新检测。" + notTheNode + closed
 		default:
 			reason = "系统拒绝代理核心经本机网卡发出连接，连接没有离开本机"
-			next = "请检查安全软件或防火墙是否拦截了 Cage 的代理核心，然后重新检测。" + notTheNode + closed
+			next = "请检查安全软件或防火墙是否拦截了 Lee Sandbox 的代理核心，然后重新检测。" + notTheNode + closed
 		}
 	case managedproxy.DialStageResolve:
 		action, cause = "解析代理节点地址", ErrProxyResolveFailed
@@ -436,7 +436,7 @@ func dialFailureError(failure *managedproxy.DialFailure, reported []string, clos
 			next = "请核对该节点的服务器域名是否仍然有效，订阅可能已更换地址，可先更新订阅；若该域名只能由服务商指定的 DNS 解析，请为该订阅填写节点 DNS。" + closed
 		} else {
 			reason = "代理核心解析" + node + "域名时未收到 DNS 应答"
-			next = "请检查网络连接和节点 DNS 地址。若本机能访问这些 DNS，请检查 VPN 或内容过滤器是否拦截了绑定物理网卡的连接。Cage 不会改用系统 DNS。" + closed
+			next = "请检查网络连接和节点 DNS 地址。若本机能访问这些 DNS，请检查 VPN 或内容过滤器是否拦截了绑定物理网卡的连接。Lee Sandbox 不会改用系统 DNS。" + closed
 		}
 	case managedproxy.DialStageConnect:
 		action, cause = "连接代理节点", ErrProxyConnectFailed
@@ -546,7 +546,7 @@ func interfaceDialRefusedError(reported []string) error {
 	if len(reported) > 0 {
 		reason += "；" + strings.Join(reported, "；")
 	}
-	next := "常见原因是代理核心绑定的本机网卡在当前网络下无法发起连接，也可能是节点域名被解析为无效地址（如 0.0.0.0）。如果拨号失败来自所选节点，更换加密 DNS 端点、开启“TLS ClientHello 分段传输兼容模式”或修改 client-fingerprint 都不会有帮助。可在“诊断”中重启 Cage 核心，或重新连接当前网络、改用有线网络后重试；仍失败时请导出诊断包反馈；外网保持关闭。"
+	next := "常见原因是代理核心绑定的本机网卡在当前网络下无法发起连接，也可能是节点域名被解析为无效地址（如 0.0.0.0）。如果拨号失败来自所选节点，更换加密 DNS 端点、开启“TLS ClientHello 分段传输兼容模式”或修改 client-fingerprint 都不会有帮助。可在“诊断”中重启 Lee Sandbox 核心，或重新连接当前网络、改用有线网络后重试；仍失败时请导出诊断包反馈；外网保持关闭。"
 	return usererror.Coded("node."+managedproxy.DialStageBind+".address-unavailable", "本机网卡连接代理节点", reason, next, ErrInterfaceDialRefused)
 }
 

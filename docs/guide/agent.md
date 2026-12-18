@@ -8,7 +8,7 @@ keywords: Agent CLI JSON 自动化 配置 接口 安装 诊断 修复 capabiliti
 
 你可以把下面这段话交给自己的 Agent，让它根据你的目标准备 Cage。你只需提供自己的代理来源、选择工作环境，并在操作系统要求时完成授权。Cage 账户密码、Claude 登录、许可证确认和项目共享范围由你决定。
 
-> 请阅读 https://claude-cage.com/agent.md ，协助我安装、配置并验证 Cage。先在本平台默认位置查找已安装的 Cage CLI 并运行 `agent capabilities`；没有可用 CLI 时，再使用官方 Release 安装包，安装后重新探测。从源码构建前先征得我的同意。完成后告诉我环境是否就绪、网络是否通过检查，以及还需要我完成什么。保留所有现有账户、项目和虚拟机数据。
+> 请阅读 https://lee-sandbox.931200.xyz/agent.md ，协助我安装、配置并验证 Cage。先在本平台默认位置查找已安装的 Cage CLI 并运行 `agent capabilities`；没有可用 CLI 时，再使用官方 Release 安装包，安装后重新探测。从源码构建前先征得我的同意。完成后告诉我环境是否就绪、网络是否通过检查，以及还需要我完成什么。保留所有现有账户、项目和虚拟机数据。
 
 `cage agent` 在 v0.1.7 系列（自 v0.1.7-rc.1 起）引入；其中 Windows 官方安装包 0.2.5 已单独验证过，`cage agent capabilities` 会返回 `protocol: 1` 和 `status: completed`。本页按当前源码编写，所以较早的构建可能缺少后文提到的操作或字段。所装 CLI 的 `agent capabilities` 返回的 `protocol` 和 `data.operations` 在各平台和各版本上都是判断依据，不要只看版本字符串就推断某项接口存在或不存在。
 
@@ -17,21 +17,21 @@ keywords: Agent CLI JSON 自动化 配置 接口 安装 诊断 修复 capabiliti
 1. **探测已有安装。** 按下表找到本平台的默认 CLI，Windows 以注册表记录的安装目录为准，然后运行 `agent capabilities`。满足以下条件时直接使用这个安装，不用重新下载或构建：stdout 是单个 JSON 对象，`status` 为 `completed`，`protocol` 是本页描述的版本（当前为 `1`），并且 `data.operations` 包含后续要用的操作。
 2. **必要时安装官方版本。** 找不到 CLI、命令未知、协议不符或缺少所需操作时，按[下载、校验与安装](#下载校验与安装)用下载助手获取官方 Release 安装包，核对 `SHA256SUMS` 和签名状态后，在用户授权的上下文中安装或升级。升级前先保存并停止任务，保留所有数据。
 3. **重新探测。** 安装后对实际安装路径再运行一次 `agent capabilities`。仍不满足时，向用户报告版本、路径和错误摘要，由用户决定下一步。
-4. **按需从源码构建。** 当用户要求从源码构建，或所需功能还没进入已发布版本且用户同意时，按[构建说明](https://github.com/Lee-xeo/Claude-Cage/blob/main/.github/CONTRIBUTING.md#工作台构建)操作。构建完成后同样先运行 `agent capabilities`。
+4. **按需从源码构建。** 当用户要求从源码构建，或所需功能还没进入已发布版本且用户同意时，按[构建说明](https://github.com/leevir7777/Lee-sandbox/blob/main/.github/CONTRIBUTING.md#工作台构建)操作。构建完成后同样先运行 `agent capabilities`。
 
 ## Agent 从哪里开始
 
-下文的 `cage agent` 是供外部 Agent 配置和检查 Cage 的 JSON 接口，安装包中的实际命令见下表。在本机终端向 Claude Code 提问、传入管道或恢复会话，请用 `cage claude` 启动默认账号的会话，用 `cage claude -p` 读取管道或用 `cage claude -r` 恢复会话。脚本要选指定账号时，可用 `cage sarah -p`，其中 `sarah` 是已登记的名称。Linux 安装包的命令名为 `claude-cage`。[主机终端使用示例](workbench.md#在本机终端使用-claude-code)
+下文的 `cage agent` 是供外部 Agent 配置和检查 Cage 的 JSON 接口，安装包中的实际命令见下表。在本机终端向 Claude Code 提问、传入管道或恢复会话，请用 `cage claude` 启动默认账号的会话，用 `cage claude -p` 读取管道或用 `cage claude -r` 恢复会话。脚本要选指定账号时，可用 `cage sarah -p`，其中 `sarah` 是已登记的名称。Linux 安装包的命令名为 `lee-sandbox`。[主机终端使用示例](workbench.md#在本机终端使用-claude-code)
 
 | 平台 | 默认 CLI 位置 | 调用示例 |
 | --- | --- | --- |
 | macOS | `/Applications/Cage.app/Contents/Resources/cage` | `"/Applications/Cage.app/Contents/Resources/cage" agent capabilities` |
-| Windows | 安装目录下的 `resources\cage.exe`。首次安装时若固定盘 D: 的根目录可创建暂存目录，则默认 `D:\Cage`，否则 `%LOCALAPPDATA%\Programs\Cage`；升级沿用原目录，以注册表记录为准 | `& (Join-Path (Get-ItemPropertyValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeCage' InstallLocation) 'resources\cage.exe') agent capabilities` |
-| Linux | `/usr/bin/claude-cage` | `claude-cage agent capabilities` |
+| Windows | 安装目录下的 `resources\cage.exe`。首次安装时若固定盘 D: 的根目录可创建暂存目录，则默认 `D:\Cage`，否则 `%LOCALAPPDATA%\Programs\Cage`；升级沿用原目录，以注册表记录为准 | `& (Join-Path (Get-ItemPropertyValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox' InstallLocation) 'resources\cage.exe') agent capabilities` |
+| Linux | `/usr/bin/lee-sandbox` | `lee-sandbox agent capabilities` |
 
 `agent capabilities` 输出本构建的协议版本、操作清单、输入字段和退出码，不启动后台或创建配置。首次配置与每次升级后都先读取一次。机器阅读入口为 `/agent.md`、`/llms.txt`、`/llms-full.txt`，使用 Cage 的外部 Agent 从本页开始。
 
-所有 `agent` 命令自动输出 JSON，`--json` 可省略。示例把 `cage` 作为占位命令；执行时替换为上表路径。`--config /absolute/path/config.json` 明确选择配置；省略时使用 `CLAUDE_CAGE_CONFIG`，两者都未设置时，完整版使用 `~/.claude-cage/config.json`，轻量客户端使用 `~/.claude-cage/client/config.json`。每次输出中的 `config_path` 是实际目标。桌面配置的远端选择不会改变这个目标；管理服务器时，也可通过下文的 desktop / selected 范围管理桌面连接，或在授权的 SSH 通道内运行服务器接口。
+所有 `agent` 命令自动输出 JSON，`--json` 可省略。示例把 `cage` 作为占位命令；执行时替换为上表路径。`--config /absolute/path/config.json` 明确选择配置；省略时使用 `CLAUDE_CAGE_CONFIG`，两者都未设置时，完整版使用 `~/.lee-sandbox/config.json`，轻量客户端使用 `~/.lee-sandbox/client/config.json`。每次输出中的 `config_path` 是实际目标。桌面配置的远端选择不会改变这个目标；管理服务器时，也可通过下文的 desktop / selected 范围管理桌面连接，或在授权的 SSH 通道内运行服务器接口。
 
 ## 下载、校验与安装
 
@@ -41,7 +41,7 @@ macOS/Linux 也可先获取 `/cage-install.sh` 再运行，参数与下载助手
 
 ```sh
 curl --proto '=https' --proto-redir '=https' -fL \
-  https://claude-cage.com/agent-bootstrap.mjs -o agent-bootstrap.mjs
+  https://lee-sandbox.931200.xyz/agent-bootstrap.mjs -o agent-bootstrap.mjs
 node agent-bootstrap.mjs plan --platform darwin-arm64
 node agent-bootstrap.mjs download --platform darwin-arm64 \
   --version v0.1.6-alpha-preview --destination /absolute/path/downloads
@@ -57,11 +57,11 @@ Intel Mac 的平台参数为 `darwin-amd64`；Windows 可用 PowerShell 下载�
 | --- | --- |
 | macOS | 只读挂载 DMG，检查应用签名与 Gatekeeper 结果，按[安装指南](installation.md)放入应用程序目录。更新前保存任务并停止旧环境；保留可恢复的旧应用，安装失败时回滚应用文件。不要移除隔离属性或关闭系统校验来继续安装。 |
 | Windows | 检查下载包的签名状态；在用户授权的安装上下文运行安装器。`/S` 支持静默安装；已有自定义安装目录以安装记录为准。系统安全提示、启用“Windows 虚拟机监控程序平台”与重启可能需要用户操作。 |
-| Linux | 在用户授权的权限上下文执行 `sudo apt-get install -- /absolute/path/Cage-版本-linux-amd64.deb`，由包管理器检查依赖。公共命令名是 `claude-cage`。 |
+| Linux | 在用户授权的权限上下文执行 `sudo apt-get install -- /absolute/path/Cage-版本-linux-amd64.deb`，由包管理器检查依赖。公共命令名是 `lee-sandbox`。 |
 
-安装、更新与卸载只处理应用文件。保留 `.claude-cage`、用户指定的数据目录、共享项目与持久虚拟机磁盘。已有账户重新出现创建界面时，首先核对 `config_path` 与原数据位置；不要创建替代账户或初始化旧数据目录。下载成功与应用已安装是两个状态；安装后验证真实 CLI 文件和 `agent capabilities`，再开始配置。
+安装、更新与卸载只处理应用文件。保留 `.lee-sandbox`、用户指定的数据目录、共享项目与持久虚拟机磁盘。已有账户重新出现创建界面时，首先核对 `config_path` 与原数据位置；不要创建替代账户或初始化旧数据目录。下载成功与应用已安装是两个状态；安装后验证真实 CLI 文件和 `agent capabilities`，再开始配置。
 
-通过 SSH 在 Windows 上从源码构建或打包时，进程位于会话 0，工作台自检无法创建窗口，构建脚本会在开始时停止。请在用户已登录的桌面会话中运行，或用交互式登录的一次性计划任务运行，并把输出写入日志文件以便读取结果。计划任务示例见 [Windows 源码构建](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/windows.md#windows-源码构建)。
+通过 SSH 在 Windows 上从源码构建或打包时，进程位于会话 0，工作台自检无法创建窗口，构建脚本会在开始时停止。请在用户已登录的桌面会话中运行，或用交互式登录的一次性计划任务运行，并把输出写入日志文件以便读取结果。计划任务示例见 [Windows 源码构建](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/windows.md#windows-源码构建)。
 
 ## 第一次配置的完整顺序
 
@@ -76,7 +76,7 @@ cage agent call account.status
 cage agent host.inspect
 ```
 
-在 Linux x86_64 主机上，`host.inspect` 检查 QEMU、`/dev/kvm` 的读写权限，以及本机 Debian 环境 UEFI 启动所需的可读取 OVMF 固件，任一项缺失时 `hostCheckPassed` 为 `false`。[Linux 指南](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/linux.md#安装前准备)
+在 Linux x86_64 主机上，`host.inspect` 检查 QEMU、`/dev/kvm` 的读写权限，以及本机 Debian 环境 UEFI 启动所需的可读取 OVMF 固件，任一项缺失时 `hostCheckPassed` 为 `false`。[Linux 指南](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/linux.md#安装前准备)
 
 `cage agent doctor` 在安装环境之前也会复用同一探测，给出 `host_virtualization_*` 检查：`ok` 表示本机可以运行 Debian 环境；`blocked` 附带 `host.inspect` 的原因与处理方法（Cage 不会修改系统功能或启动设置）；`unknown` 表示当前上下文无法观测主机（如受限沙箱），不是不支持的结论；轻量客户端与容器运行时为 `not_applicable`。`--scope desktop|selected` 读取所选目标的快照，不以本机探测代替目标主机的检查。`host.inspect` 在无法观测主机时返回 `undetermined: true`。
 

@@ -6,18 +6,18 @@ import { dirname, join, resolve } from 'node:path';
 import { isMainModule } from './is-main-module.mjs';
 
 const entries = [
-  '.claude-cage/config.json',
-  '.claude-cage/environment.json',
-  '.claude-cage/account.json',
-  '.claude-cage/password-vault.json',
-  '.claude-cage/favorites.json',
-  '.claude-cage/projects.json',
-  '.claude-cage/workbench.json',
-  '.claude-cage/appearance.json',
-  '.claude-cage/webview2/Default/Local Storage/leveldb/000001.log',
-  '.claude-cage/webkit/data/WebsiteData/LocalStorage/storage.sqlite3',
-  '.claude-cage/state/lima/persistent/disk',
-  '.claude-cage-workspace/project.txt',
+  '.lee-sandbox/config.json',
+  '.lee-sandbox/environment.json',
+  '.lee-sandbox/account.json',
+  '.lee-sandbox/password-vault.json',
+  '.lee-sandbox/favorites.json',
+  '.lee-sandbox/projects.json',
+  '.lee-sandbox/workbench.json',
+  '.lee-sandbox/appearance.json',
+  '.lee-sandbox/webview2/Default/Local Storage/leveldb/000001.log',
+  '.lee-sandbox/webkit/data/WebsiteData/LocalStorage/storage.sqlite3',
+  '.lee-sandbox/state/lima/persistent/disk',
+  '.lee-sandbox-workspace/project.txt',
 ];
 const digest = (data) => createHash('sha256').update(data).digest('hex');
 

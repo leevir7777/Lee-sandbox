@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 	"go.yaml.in/yaml/v3"
 )
 

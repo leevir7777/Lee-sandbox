@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
 )
 
 // The real resolution, through a custom QEMU named by QEMU_SYSTEM_<ARCH> as

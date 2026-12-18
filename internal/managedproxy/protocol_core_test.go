@@ -128,7 +128,7 @@ password: ` + protocolPassword,
 	},
 }
 
-// Every protocol goes through Cage's importer and generated configuration,
+// Every protocol goes through Lee Sandbox's importer and generated configuration,
 // then through the bundled core to a server run by that same core. A core
 // upgrade that stops carrying one of them fails here before it ships. This
 // does not show what another server implementation, or a network between the

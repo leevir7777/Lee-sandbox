@@ -795,7 +795,7 @@ export function AppearanceSettings() {
                 fontSize: appearance.codeFontSize,
               }}
             >
-              const workspace = "Cage";
+              const workspace = "Lee Sandbox";
             </code>
           </div>
         </div>

@@ -27,7 +27,7 @@ function Publish-WindowsBuild {
     $previousOutput = $null
     if (Test-Path -LiteralPath $OutputDirectory) {
         $marker = Join-Path $OutputDirectory 'Cage.install-id'
-        if (-not (Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw) -ne 'io.github.lee-xeo.claude-cage') {
+        if (-not (Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw) -ne 'io.github.leevir7777.lee-sandbox') {
             throw 'Output directory exists and is not a Cage build.'
         }
         $previousOutput = $OutputDirectory + '.previous-' + [guid]::NewGuid().ToString('N')
@@ -158,7 +158,7 @@ function Assert-WindowsBuildDirectoryIntegrity {
         try {
             $lines = @(& $icacls $Directory 2>$null)
             if ($LASTEXITCODE -eq 0 -and (Test-WindowsLowIntegrityText $lines)) {
-                throw "Build directory '$Directory' carries Windows Low Mandatory Level (Low IL). Executables built here inherit Low IL and cannot write to %TEMP% (causing 'cage.exe verify-vm-assets' to fail with Access is denied). Copy the repository to a normal local directory without a Low Mandatory Level label (for example C:\src\Claude-Cage) and rebuild. See docs/windows.md#windows-源码构建."
+                throw "Build directory '$Directory' carries Windows Low Mandatory Level (Low IL). Executables built here inherit Low IL and cannot write to %TEMP% (causing 'cage.exe verify-vm-assets' to fail with Access is denied). Copy the repository to a normal local directory without a Low Mandatory Level label (for example C:\src\Lee-sandbox) and rebuild. See docs/windows.md#windows-源码构建."
             }
         } finally { $PSNativeCommandUseErrorActionPreference = $savedNative }
     }
@@ -169,7 +169,7 @@ function Assert-WindowsBuildDirectoryIntegrity {
         try {
             $groups = @(& $whoami '/groups' 2>$null)
             if ($LASTEXITCODE -eq 0 -and (Test-WindowsLowIntegrityText $groups)) {
-                throw 'The current build shell runs at Windows Low Mandatory Level (Low IL), which prevents built executables from writing to %TEMP%. Run the build from a normal Medium-integrity shell in a standard local directory (for example C:\src\Claude-Cage). See docs/windows.md#windows-源码构建.'
+                throw 'The current build shell runs at Windows Low Mandatory Level (Low IL), which prevents built executables from writing to %TEMP%. Run the build from a normal Medium-integrity shell in a standard local directory (for example C:\src\Lee-sandbox). See docs/windows.md#windows-源码构建.'
             }
         } finally { $PSNativeCommandUseErrorActionPreference = $savedNative }
     }

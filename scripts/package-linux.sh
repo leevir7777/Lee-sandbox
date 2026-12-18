@@ -17,23 +17,23 @@ output="$PWD/_output/releases/$version/linux"
 mkdir -p "$output"
 stage=$(mktemp -d "$build_dir/package.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
-mkdir -p "$stage"/{DEBIAN,usr/bin,usr/lib/claude-cage,usr/share/applications,usr/share/icons/hicolor/512x512/apps,usr/share/doc/claude-cage}
-cp -a "$build_dir/app/." "$stage/usr/lib/claude-cage/"
+mkdir -p "$stage"/{DEBIAN,usr/bin,usr/lib/lee-sandbox,usr/share/applications,usr/share/icons/hicolor/512x512/apps,usr/share/doc/lee-sandbox}
+cp -a "$build_dir/app/." "$stage/usr/lib/lee-sandbox/"
 # The distro already owns /usr/bin/cage (a Wayland compositor).
 # Keep the backend adjacent to Mihomo, with a distinct public command.
-ln -s ../lib/claude-cage/cage "$stage/usr/bin/claude-cage"
-ln -s ../lib/claude-cage/cage-desktop "$stage/usr/bin/cage-desktop"
+ln -s ../lib/lee-sandbox/cage "$stage/usr/bin/lee-sandbox"
+ln -s ../lib/lee-sandbox/cage-desktop "$stage/usr/bin/cage-desktop"
 install -m 644 packaging/linux/io.github.lee_xeo.Cage.desktop "$stage/usr/share/applications/"
 install -m 644 logo.png "$stage/usr/share/icons/hicolor/512x512/apps/io.github.lee_xeo.Cage.png"
-install -m 644 docs/linux.md "$stage/usr/share/doc/claude-cage/README.md"
-install -m 755 packaging/linux/install-update "$stage/usr/lib/claude-cage/install-update"
+install -m 644 docs/linux.md "$stage/usr/share/doc/lee-sandbox/README.md"
+install -m 755 packaging/linux/install-update "$stage/usr/lib/lee-sandbox/install-update"
 install -m 755 packaging/linux/preinst "$stage/DEBIAN/preinst"
 install -m 755 packaging/linux/preinst "$stage/DEBIAN/prerm"
 # dpkg-shlibdeps derives glibc/GTK dependencies from the build distribution.
 # Use Ubuntu 22.04 for releases; a newer build must not claim an older ABI.
 mkdir -p "$stage/debian"
-printf 'Source: claude-cage\nSection: devel\nPriority: optional\nMaintainer: Cage contributors <noreply@github.com>\n\nPackage: claude-cage\nArchitecture: %s\nDescription: Cage desktop\n' "$arch" > "$stage/debian/control"
-dependencies=$(cd "$stage" && dpkg-shlibdeps -O usr/lib/claude-cage/cage-desktop | sed -n 's/^shlibs:Depends=//p')
+printf 'Source: lee-sandbox\nSection: devel\nPriority: optional\nMaintainer: Cage contributors <noreply@github.com>\n\nPackage: lee-sandbox\nArchitecture: %s\nDescription: Cage desktop\n' "$arch" > "$stage/debian/control"
+dependencies=$(cd "$stage" && dpkg-shlibdeps -O usr/lib/lee-sandbox/cage-desktop | sed -n 's/^shlibs:Depends=//p')
 [[ -n "$dependencies" ]] || { echo 'Cannot determine native dependencies.' >&2; exit 1; }
 rm -rf "$stage/debian"
 # Debian Policy 5.6.20: regular files and symlinks round up to whole KiB each
@@ -50,7 +50,7 @@ installed_size=$(cd "$stage" && find . -path ./DEBIAN -prune -o -printf '%D:%i %
   ')
 [[ "$installed_size" =~ ^[1-9][0-9]*$ ]] || { echo 'Cannot determine installed size.' >&2; exit 1; }
 cat > "$stage/DEBIAN/control" <<EOF
-Package: claude-cage
+Package: lee-sandbox
 Version: $deb_version
 Installed-Size: $installed_size
 Section: devel
@@ -60,7 +60,7 @@ Maintainer: Cage contributors <noreply@github.com>
 Depends: $dependencies, libwebkit2gtk-4.1-0 (>= 2.40), libglib2.0-bin, ca-certificates, systemd
 Suggests: $vm_packages, openssh-client, iproute2, git
 Recommends: dbus-user-session, fonts-noto-core, fonts-noto-cjk, libnotify-bin, zenity | kdialog
-Homepage: https://github.com/Lee-xeo/Claude-Cage
+Homepage: https://github.com/leevir7777/Lee-sandbox
 Description: Isolated coding workspace with a persistent Linux VM
  Cage combines projects, terminals, a browser and an editor in a native
  desktop window. Select a local virtual machine or connect to a Cage server over SSH.

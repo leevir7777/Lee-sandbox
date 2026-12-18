@@ -4,11 +4,11 @@ import { win32 as path } from 'node:path';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
-const appID = 'io.github.lee-xeo.claude-cage';
+const appID = 'io.github.leevir7777.lee-sandbox';
 const registryLocation = String.raw`
 $base = [Microsoft.Win32.RegistryKey]::OpenBaseKey('CurrentUser', 'Registry64')
 try {
-  $key = $base.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeCage')
+  $key = $base.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox')
   if ($key) {
     try { [Console]::Write([string]$key.GetValue('InstallLocation', '')) } finally { $key.Dispose() }
   }

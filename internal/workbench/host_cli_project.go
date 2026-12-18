@@ -8,9 +8,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 // A process holds additional mounts until it exits, including a detached PTY.
@@ -44,7 +44,7 @@ func (s *Server) checkCLIAccountUse(account claudeSelection, changing bool) erro
 }
 
 // Caller holds the environment operation lock. A lock during a mount must
-// not turn into a persisted directory grant after the user has locked Cage.
+// not turn into a persisted directory grant after the user has locked Lee Sandbox.
 func (s *Server) shareCLIProject(ctx context.Context, dir string) error {
 	s.mu.Lock()
 	previous := s.projectShares[dir]

@@ -16,7 +16,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 var uuidPattern = regexp.MustCompile(`^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`)
@@ -133,7 +133,7 @@ func normalizeProfile(p HostProfile) (HostProfile, error) {
 		}
 	}
 	if (p.Executable != "cage" && !absolute(p.Executable)) || hasControl(p.Executable) || len(p.Executable) > 4096 {
-		return p, failure("invalid_profile", "云端 Cage 程序需要使用绝对路径或 cage")
+		return p, failure("invalid_profile", "云端 Lee Sandbox 程序需要使用绝对路径或 cage")
 	}
 	if (p.ConfigPath != "" && !absolute(p.ConfigPath)) || hasControl(p.ConfigPath) || len(p.ConfigPath) > 4096 {
 		return p, failure("invalid_profile", "云端配置文件需要使用绝对路径")

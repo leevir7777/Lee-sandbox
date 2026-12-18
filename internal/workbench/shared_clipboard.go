@@ -18,9 +18,9 @@ import (
 	"al.essio.dev/pkg/shellescape"
 	"github.com/google/uuid"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/clipboardfiles"
-	"github.com/Lee-xeo/Claude-Cage/internal/transfermeta"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/clipboardfiles"
+	"github.com/leevir7777/Lee-sandbox/internal/transfermeta"
 )
 
 const clipboardWireLimit = 30 << 20

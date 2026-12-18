@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
 )
 
 func TestExecutionFailureExplainsContainerShareWithoutGuessingFromEOF(t *testing.T) {
@@ -60,7 +60,7 @@ func TestExecutionFailureNamesAPTResolverVariants(t *testing.T) {
 }
 
 func TestExecutionFailureNamesUnconfirmedStop(t *testing.T) {
-	output := "Stopping VM 'claude-cage-downloads-1234'...\nError: VM 'claude-cage-downloads-1234' is still running, or Lima cannot say. See 'claude-cage list'.\n"
+	output := "Stopping VM 'lee-sandbox-downloads-1234'...\nError: VM 'lee-sandbox-downloads-1234' is still running, or Lima cannot say. See 'lee-sandbox list'.\n"
 	message := executionFailure("停止环境", errors.New("exit status 1"), output).Error()
 	if !strings.Contains(message, "无法确认环境已停止") || strings.Contains(message, "可识别") {
 		t.Fatalf("%q", message)
@@ -68,7 +68,7 @@ func TestExecutionFailureNamesUnconfirmedStop(t *testing.T) {
 }
 
 func TestExecutionFailureNamesUnmountablePath(t *testing.T) {
-	output := "Error: project path contains whitespace, which Lima cannot mount:\n  C:/Users/Jae Young/.claude-cage-downloads\nRename the directory, then retry.\n"
+	output := "Error: project path contains whitespace, which Lima cannot mount:\n  C:/Users/Jae Young/.lee-sandbox-downloads\nRename the directory, then retry.\n"
 	message := executionFailure("启动环境", errors.New("exit status 1"), output).Error()
 	if !strings.Contains(message, "含有空格") || strings.Contains(message, "可识别") {
 		t.Fatalf("%q", message)
@@ -146,7 +146,7 @@ func TestLinuxPrerequisitesExplainMissingQEMUAndKVM(t *testing.T) {
 				t.Errorf("missing %q from %q", value, message)
 			}
 		}
-		for _, value := range []string{"PATHEXT", ".EXE", "重新运行 Cage 安装程序", "private-value"} {
+		for _, value := range []string{"PATHEXT", ".EXE", "重新运行 Lee Sandbox 安装程序", "private-value"} {
 			if strings.Contains(message, value) {
 				t.Errorf("unexpected %q in %q", value, message)
 			}
@@ -171,10 +171,10 @@ func TestLinuxPrerequisitesExplainMissingQEMUAndKVM(t *testing.T) {
 
 func TestExecutionFailureNamesLimaHomeConflict(t *testing.T) {
 	rawSamples := []string{
-		`Error: could not query Lima: agent-vm's Lima home C:\Users\alice\.claude-cage\state\lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
-		`agent-vm's Lima home /Users/alice/.claude-cage/state/lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
-		`agent-vm's Lima home /home/alice/.claude-cage/state/lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
-		`agent-vm's Lima home /data/.claude-cage/state/lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
+		`Error: could not query Lima: agent-vm's Lima home C:\Users\alice\.lee-sandbox\state\lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
+		`agent-vm's Lima home /Users/alice/.lee-sandbox/state/lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
+		`agent-vm's Lima home /home/alice/.lee-sandbox/state/lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
+		`agent-vm's Lima home /data/.lee-sandbox/state/lima is also your own Lima's home: set AGENT_VM_LIMA_HOME to a folder for agent-vm alone`,
 	}
 	for _, raw := range rawSamples {
 		for _, output := range []string{raw, diagnostics.Redact(raw)} {

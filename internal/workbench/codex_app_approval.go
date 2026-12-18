@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 // Accept only the bundled Computer Use app-access form. Other requests can
@@ -116,7 +116,7 @@ func runCodexConfirmationOutput(ctx context.Context, input []byte, args ...strin
 	}
 	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, filepath.Join(contents, "MacOS", "Cage"), args...)
+	cmd := exec.CommandContext(ctx, filepath.Join(contents, "MacOS", "Lee Sandbox"), args...)
 	cmd.Stdin = bytes.NewReader(input)
 	out, err := cmd.Output()
 	if err != nil || ctx.Err() != nil {

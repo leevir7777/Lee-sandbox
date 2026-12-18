@@ -16,10 +16,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 // hostViewCallWait is how long a page's tool call may take.
@@ -241,7 +241,7 @@ func (s *Server) callHostTool(w http.ResponseWriter, r *http.Request) {
 	// plugin inside the environment acts where any signed-in workbench
 	// already does.
 	if plugin.Manifest.Kind != hostbridge.KindGuest && !s.hasPluginControlView(r) {
-		hostCallError(w, http.StatusForbidden, hostCallNotAllowed, "请在受信任的 Cage 窗口里使用这个页面")
+		hostCallError(w, http.StatusForbidden, hostCallNotAllowed, "请在受信任的 Lee Sandbox 窗口里使用这个页面")
 		return
 	}
 	switch body.Method {

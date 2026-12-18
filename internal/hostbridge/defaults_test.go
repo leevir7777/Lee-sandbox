@@ -299,7 +299,7 @@ func TestCagePluginSearchAndCreateEndToEndAndNeutrality(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ValidateDraftDir: %v", err)
 	}
-	if manifest.Kind != KindGuest || manifest.Engines == nil || manifest.Engines.Cage != DefaultDraftEngineRange {
+	if manifest.Kind != KindGuest || manifest.Engines == nil || manifest.Engines.Lee Sandbox != DefaultDraftEngineRange {
 		t.Fatalf("unexpected translated manifest: %+v", manifest)
 	}
 	if !strings.Contains(string(manifestBytes), `"kind": "guest"`) {
@@ -348,13 +348,13 @@ func TestTranslateDraftManifestEngineFollowsViewPresentation(t *testing.T) {
 		return draft
 	}
 	page, _, err := TranslateDraftManifest(parse(`{"id":"hud","title":"HUD","entry":"view/index.html"}`), "", "")
-	if err != nil || page.Engines.Cage != DefaultDraftEngineRange {
+	if err != nil || page.Engines.Lee Sandbox != DefaultDraftEngineRange {
 		t.Fatalf("page draft: %+v %v", page.Engines, err)
 	}
 	// 0.2.0 does not read view presentation, so a floating draft must not
 	// claim to run there.
 	floating, _, err := TranslateDraftManifest(parse(`{"id":"hud","title":"HUD","entry":"view/index.html","presentation":"floating","width":312}`), "", "")
-	if err != nil || floating.Engines.Cage != ">=0.2.1" {
+	if err != nil || floating.Engines.Lee Sandbox != ">=0.2.1" {
 		t.Fatalf("floating draft: %+v %v", floating.Engines, err)
 	}
 	if _, _, err := TranslateDraftManifest(parse(`{"id":"hud","title":"HUD","entry":"view/index.html","presentation":"floating"}`), "", ">=0.2.0"); err == nil {

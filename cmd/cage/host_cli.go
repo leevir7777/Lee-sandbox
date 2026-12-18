@@ -3,14 +3,14 @@ package main
 import (
 	"errors"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cagecmd"
-	"github.com/Lee-xeo/Claude-Cage/internal/workbench"
+	"github.com/leevir7777/Lee-sandbox/internal/cagecmd"
+	"github.com/leevir7777/Lee-sandbox/internal/workbench"
 )
 
 const closeOnDisconnectFlag = "--cage-close-on-disconnect"
 
-// claudeHostOptions takes Cage's own option only as the first word after
-// `cage claude`. Every other word, including a literal "--" and anything
+// claudeHostOptions takes Lee Sandbox's own option only as the first word after
+// `lee-sandbox claude`. Every other word, including a literal "--" and anything
 // after it, is a Claude argument and reaches the guest unchanged.
 func claudeHostOptions(args []string) (workbench.HostCLIOptions, []string) {
 	if len(args) > 0 && args[0] == closeOnDisconnectFlag {
@@ -39,7 +39,7 @@ func cageArgs(args []string) (command []string, named bool, err error) {
 		}
 	}
 	if !cagecmd.ValidAccountName(args[0]) {
-		return nil, false, errors.New("使用默认账号请运行 cage claude [参数]，指定账号请运行 cage <名称> [参数]。运行 cage 查看帮助。")
+		return nil, false, errors.New("使用默认账号请运行 lee-sandbox claude [参数]，指定账号请运行 cage <名称> [参数]。运行 cage 查看帮助。")
 	}
 	return args, true, nil
 }

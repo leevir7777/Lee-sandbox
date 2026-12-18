@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cliconversation"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/cliconversation"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 	"github.com/google/uuid"
 )
 

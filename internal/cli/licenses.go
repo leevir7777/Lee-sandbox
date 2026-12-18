@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	agentvm "github.com/Lee-xeo/Claude-Cage"
+	agentvm "github.com/leevir7777/Lee-sandbox"
 )
 
 // `licenses`: agent-vm's license, the notice about what is built into it,

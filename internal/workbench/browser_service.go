@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 var (

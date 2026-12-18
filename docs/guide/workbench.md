@@ -39,7 +39,7 @@ keywords: 项目 Claude Code 主机终端 CLI cage start cage login cage up cage
 
 ## 在本机终端使用 Claude Code
 
-主机 CLI 是 v0.2.2 完整版功能。有 Node.js 20 或更高版本时，可从 npm 安装。已有桌面版也可直接启用终端命令。macOS 在 **Cage → 安装终端命令…** 中安装 `cage`，然后打开新终端。Windows 安装完整版后，在新开的 PowerShell 或命令提示符中使用 `cage`。Linux 可直接用 `claude-cage` 替换下文的 `cage`。短名空闲时可用 `claude-cage install-cli` 安装。[从 npm 安装](installation.md#从-npm-安装)
+主机 CLI 是 v0.2.2 完整版功能。有 Node.js 20 或更高版本时，可从 npm 安装。已有桌面版也可直接启用终端命令。macOS 在 **Cage → 安装终端命令…** 中安装 `cage`，然后打开新终端。Windows 安装完整版后，在新开的 PowerShell 或命令提示符中使用 `cage`。Linux 可直接用 `lee-sandbox` 替换下文的 `cage`。短名空闲时可用 `lee-sandbox install-cli` 安装。[从 npm 安装](installation.md#从-npm-安装)
 
 ```sh
 cage login
@@ -99,20 +99,20 @@ cage claude mcp --help                # 查看 Claude 的 MCP 子命令
 macOS 在终端运行：
 
 ```sh
-open -n -a Cage --env "CLAUDE_CAGE_CONFIG=$HOME/.claude-cage-second/config.json"
+open -n -a Cage --env "CLAUDE_CAGE_CONFIG=$HOME/.lee-sandbox-second/config.json"
 ```
 
 Windows 在 PowerShell 运行。程序装在其他位置时，替换下面的 `Cage.exe` 路径。
 
 ```powershell
-$env:CLAUDE_CAGE_CONFIG = Join-Path $HOME '.claude-cage-second\config.json'
+$env:CLAUDE_CAGE_CONFIG = Join-Path $HOME '.lee-sandbox-second\config.json'
 Start-Process "$env:LOCALAPPDATA\Programs\Cage\Cage.exe"
 ```
 
 Linux 在终端运行：
 
 ```sh
-env CLAUDE_CAGE_CONFIG="$HOME/.claude-cage-second/config.json" cage-desktop
+env CLAUDE_CAGE_CONFIG="$HOME/.lee-sandbox-second/config.json" cage-desktop
 ```
 
 每个工作台连接自己的浏览器画面。首次应用内置代理时会自动分配端口。旧版配置使用原默认端口 `17896` 时，启动停止的环境会优先沿用该端口，遇到占用时会自动分配一个空闲端口。可以在「网络与代理」中手动指定端口。
@@ -140,7 +140,7 @@ cage claude                           # 仍使用当前默认账号
 
 ### 从命令行在项目中运行其他程序
 
-通过 SSH 登录运行 Cage 的电脑等纯终端场景，可以在本机项目目录中直接使用 Cage 的命令行（各平台的位置见[让 Agent 配置 Cage](agent.md#agent-从哪里开始)，Linux 上为 `claude-cage`）：
+通过 SSH 登录运行 Cage 的电脑等纯终端场景，可以在本机项目目录中直接使用 Cage 的命令行（各平台的位置见[让 Agent 配置 Cage](agent.md#agent-从哪里开始)，Linux 上为 `lee-sandbox`）：
 
 ```sh
 cd ~/Projects/my-project/src
@@ -237,7 +237,7 @@ Cage 的共享 Claude 会话会先显示“正在准备 Claude 会话…”，�
 
 在工作台新建 Claude 终端后，可以说「请 Codex 在当前项目里检查这个测试」，收到回答后再追问。第一次派活时，Cage 为这个终端创建专用 Codex 会话。每个终端一次处理一条委派，Claude 通过 MCP 取回对应的最终回答。关闭终端或锁定 Cage 会结束这段 Codex 会话。解锁后新开 Claude 终端可以再次派活。
 
-预览需要宿主机上的 Codex 已登录，并支持 App Server 的命名权限配置和外部工具消息。启用时，在宿主机的 Cage 配置目录（默认 `~/.claude-cage`）创建空文件 `codex-window.enabled`，使用随此构建提供的环境组件并新开 Claude 终端即可。停用时移除该文件并关闭相关终端。无需打开 Codex 桌面窗口或选择聊天。
+预览需要宿主机上的 Codex 已登录，并支持 App Server 的命名权限配置和外部工具消息。启用时，在宿主机的 Cage 配置目录（默认 `~/.lee-sandbox`）创建空文件 `codex-window.enabled`，使用随此构建提供的环境组件并新开 Claude 终端即可。停用时移除该文件并关闭相关终端。无需打开 Codex 桌面窗口或选择聊天。
 
 Codex 可以在授权项目内读取和修改文件。专用会话关闭了命令联网和个人 MCP 工具；需要额外授权的操作可能失败。Claude 可以看到 Codex 写入最终回答的内容，用户在其他 Codex 聊天中的消息不会被送入通信窗口。
 

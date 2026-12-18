@@ -200,12 +200,12 @@ func routableIPv4(iface net.Interface) bool {
 func egressNICError(name string, kind egressNICFailure) error {
 	switch kind {
 	case egressNICMissing:
-		return fmt.Errorf("所选出口网卡（%s）不存在，外网保持关闭。请在设置中重新选择或改回自动；Cage 不会改用其他网卡", name)
+		return fmt.Errorf("所选出口网卡（%s）不存在，外网保持关闭。请在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡", name)
 	case egressNICDisabled:
-		return fmt.Errorf("所选出口网卡（%s）未启用，外网保持关闭。请启用该网卡，或在设置中重新选择或改回自动；Cage 不会改用其他网卡", name)
+		return fmt.Errorf("所选出口网卡（%s）未启用，外网保持关闭。请启用该网卡，或在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡", name)
 	case egressNICNoIPv4:
-		return fmt.Errorf("所选出口网卡（%s）没有可用的 IPv4 地址，外网保持关闭。请为该网卡配置 IPv4，或在设置中重新选择或改回自动；Cage 不会改用其他网卡", name)
+		return fmt.Errorf("所选出口网卡（%s）没有可用的 IPv4 地址，外网保持关闭。请为该网卡配置 IPv4，或在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡", name)
 	default:
-		return fmt.Errorf("所选出口网卡（%s）不能作为出口，外网保持关闭。请在设置中重新选择或改回自动；Cage 不会改用其他网卡", name)
+		return fmt.Errorf("所选出口网卡（%s）不能作为出口，外网保持关闭。请在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡", name)
 	}
 }

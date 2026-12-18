@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 // The copy of limactl's hostagent command differs from it only as its

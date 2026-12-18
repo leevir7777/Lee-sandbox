@@ -15,8 +15,8 @@ import (
 	"github.com/lima-vm/lima/v2/pkg/limatype/filenames"
 	"github.com/lima-vm/lima/v2/pkg/osutil"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 func TestEnvironmentIdentitySurvivesProjectSelectionAndLegacyUpgrade(t *testing.T) {

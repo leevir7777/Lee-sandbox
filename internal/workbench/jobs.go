@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 type ProxyImportResult = controlapi.ProxyImportResult
@@ -22,7 +22,7 @@ type Job = controlapi.Job
 
 var (
 	errJobBusy    = errors.New("另一个操作仍在进行，请稍候")
-	errJobsClosed = errors.New("后台正在更新，请重新打开 Cage。")
+	errJobsClosed = errors.New("后台正在更新，请重新打开 Lee Sandbox。")
 )
 
 // jobManager owns accepted work independently of HTTP requests. The operation
@@ -243,7 +243,7 @@ func (m *jobManager) finishLocked(execution *jobExecution, err error) {
 			if r := m.state.ProxyImport; r != nil && r.Skipped > 0 {
 				m.state.Message = fmt.Sprintf("已导入 %d 个节点，跳过 %d 个", r.Imported, r.Skipped)
 			} else if m.state.ProxyCheckPending {
-				m.state.Message = "节点已应用；启动 Cage 环境后完成联网检查"
+				m.state.Message = "节点已应用；启动 Lee Sandbox 环境后完成联网检查"
 			}
 		}
 		diagnostics.Log("info", "task", m.state.Kind+" completed")

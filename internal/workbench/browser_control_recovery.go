@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 // browserControlError marks an attach that reached the environment while the

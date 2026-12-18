@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Claude Cage contributors
+// SPDX-FileCopyrightText: 2026 Lee Sandbox contributors
 // SPDX-License-Identifier: MIT
 
 package processid

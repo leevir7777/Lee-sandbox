@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -158,7 +158,7 @@ func TestGuestConnectionSnapshotDetectsInterruptedStart(t *testing.T) {
  return "$status"
 }
 `
-			cmd := exec.Command("bash", "-c", prelude+strings.NewReplacer("/etc/workbench", dir, "/etc/claude-cage", filepath.Join(dir, "legacy-etc")).Replace(guestConnectionSnapshot))
+			cmd := exec.Command("bash", "-c", prelude+strings.NewReplacer("/etc/workbench", dir, "/etc/lee-sandbox", filepath.Join(dir, "legacy-etc")).Replace(guestConnectionSnapshot))
 			cmd.Env = append(os.Environ(), "HOME="+dir, "MANIFEST_DIR="+dir, "STATE="+state)
 			out, err := cmd.CombinedOutput()
 			if err != nil {
@@ -200,8 +200,8 @@ func TestGuestConnectionRecoversAfterLegacyUpdateWasInterrupted(t *testing.T) {
 		t.Skip("the guest update script runs on Linux")
 	}
 	root := t.TempDir()
-	current, legacy := filepath.Join(root, "workbench"), filepath.Join(root, "claude-cage")
-	legacyUser := filepath.Join(root, ".config", "claude-cage")
+	current, legacy := filepath.Join(root, "workbench"), filepath.Join(root, "lee-sandbox")
+	legacyUser := filepath.Join(root, ".config", "lee-sandbox")
 	for _, dir := range []string{legacy, legacyUser} {
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			t.Fatal(err)
@@ -223,7 +223,7 @@ func TestGuestConnectionRecoversAfterLegacyUpdateWasInterrupted(t *testing.T) {
 	}
 	run := func(script string) []byte {
 		t.Helper()
-		paths := strings.NewReplacer("/etc/workbench", current, "/etc/claude-cage", legacy)
+		paths := strings.NewReplacer("/etc/workbench", current, "/etc/lee-sandbox", legacy)
 		cmd := exec.Command("bash", "-c", "sudo() { \"$@\"; }\n"+paths.Replace(script))
 		cmd.Env = append(os.Environ(), "HOME="+root)
 		out, err := cmd.CombinedOutput()

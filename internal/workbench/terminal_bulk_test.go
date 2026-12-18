@@ -16,7 +16,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
 )
 
 func startControlledRequest(t *testing.T, manager *terminalManager, input terminalRequest, kind string) (*terminalSession, *controlledTerminal) {

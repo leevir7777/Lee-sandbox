@@ -11,14 +11,14 @@ import (
 	"testing"
 	"time"
 
-	agentvm "github.com/Lee-xeo/Claude-Cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm/vmtest"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	agentvm "github.com/leevir7777/Lee-sandbox"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vm/vmtest"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 // setupRun runs setup against a fake, with the host's prerequisites taken
@@ -367,7 +367,7 @@ func TestCageCustomSetupUsesBashRegardlessOfGuestLoginShell(t *testing.T) {
 		t.Fatalf("%d: %s", result, te.out())
 	}
 	if len(commands) != 2 || commands[1] != "bash -l" {
-		t.Fatalf("Cage script ran in the guest login shell: %v", commands)
+		t.Fatalf("Lee Sandbox script ran in the guest login shell: %v", commands)
 	}
 }
 

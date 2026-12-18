@@ -53,7 +53,7 @@ async function bundleOnline(target, arch, containerOnly) {
       if (!fs.existsSync(path.resolve("internal/tailnetassets/assets/cage-tailnet-linux-" + tailnetArch + ".gz"))) throw Error("Build Tailscale guest assets before packaging the cloud kit");
     }
     const tags = containerOnly ? ["-tags", "cage_cloud"] : [];
-    execFileSync("go", ["build", ...tags, "-trimpath", "-ldflags", "-s -w -X github.com/Lee-xeo/Claude-Cage/internal/version.Version=" + version, "-o", binary, "./cmd/cage"], {
+    execFileSync("go", ["build", ...tags, "-trimpath", "-ldflags", "-s -w -X github.com/leevir7777/Lee-sandbox/internal/version.Version=" + version, "-o", binary, "./cmd/cage"], {
       env: {...process.env, CGO_ENABLED:"0", GOOS:"linux", GOARCH:arch}, stdio:"inherit"
     });
     await pipeline(fs.createReadStream(binary), createGzip(), fs.createWriteStream(binary + ".gz"));

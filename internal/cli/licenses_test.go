@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	agentvm "github.com/Lee-xeo/Claude-Cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm/vmtest"
+	agentvm "github.com/leevir7777/Lee-sandbox"
+	"github.com/leevir7777/Lee-sandbox/internal/vm/vmtest"
 )
 
 func TestLicenses(t *testing.T) {

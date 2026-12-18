@@ -16,9 +16,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/exitpolicy"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/exitpolicy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 const primaryLocationJSON = `{"success":true,"ip":"8.8.8.8","country":"United States","country_code":"US","region":"California","city":"Mountain View","timezone":{"id":"America/Los_Angeles"}}`

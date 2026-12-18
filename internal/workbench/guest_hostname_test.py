@@ -43,7 +43,7 @@ class GuestHostnameTest(unittest.TestCase):
 
     def test_script_uses_neutral_paths_and_wording(self):
         source = Path(guest_hostname.__file__).read_text(encoding="utf-8").lower()
-        for forbidden in ("claude-cage", "cage", "guest", "vm"):
+        for forbidden in ("lee-sandbox", "cage", "guest", "vm"):
             self.assertNotIn(forbidden, source)
         self.assertEqual(guest_hostname.BACKUP, Path("/var/lib/misc/hostname-change.json"))
         self.assertEqual(guest_hostname.LOCK, Path("/run/lock/hostname-change.lock"))

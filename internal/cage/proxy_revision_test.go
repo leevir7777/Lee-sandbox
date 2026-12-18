@@ -3,8 +3,8 @@ package cage
 import (
 	"context"
 	"encoding/json"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 	"os"
 	"path/filepath"
 	"testing"

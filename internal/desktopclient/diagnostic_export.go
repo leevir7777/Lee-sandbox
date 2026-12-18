@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 // ExportDiagnostics works without a running controller. A reachable
@@ -90,7 +90,7 @@ func (ft NativeFiles) exportDiagnostics(destination string, agentLocal bool) err
 		}
 		defer response.Body.Close()
 		if response.StatusCode != 200 {
-			return errors.New("诊断包导出未完成，请重新打开 Cage 后重试")
+			return errors.New("诊断包导出未完成，请重新打开 Lee Sandbox 后重试")
 		}
 		if response.Header.Get("Content-Type") != "application/zip" {
 			return errors.New("当前后台尚不支持诊断导出，请重启应用")

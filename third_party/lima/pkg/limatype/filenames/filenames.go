@@ -7,7 +7,7 @@
 // See https://lima-vm.io/docs/dev/internals/
 package filenames
 
-import "github.com/Lee-xeo/Claude-Cage/shared/socketpath"
+import "github.com/leevir7777/Lee-sandbox/shared/socketpath"
 
 // Instance names starting with an underscore are reserved for lima internal usage
 

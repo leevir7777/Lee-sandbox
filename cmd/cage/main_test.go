@@ -15,15 +15,15 @@ import (
 	"testing"
 	"unicode/utf16"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/cli"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cli"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func TestEntryDropsInheritedUnsafeSwitchesBeforeDispatch(t *testing.T) {
 	// A benign early-return command exercises the entry boundary without a VM,
-	// Git configuration changes, or access to the user's Cage profile.
+	// Git configuration changes, or access to the user's Lee Sandbox profile.
 	unsafe := []string{
 		"AGENT_VM_UNSAFE_OPEN_NETWORK",
 		"AGENT_VM_UNSAFE_DISABLE_SECURITY_PROMPTS",
@@ -40,7 +40,7 @@ func TestEntryDropsInheritedUnsafeSwitchesBeforeDispatch(t *testing.T) {
 	}
 	for _, name := range unsafe {
 		if _, exists := os.LookupEnv(name); exists {
-			t.Errorf("%s survived the Cage entry point", name)
+			t.Errorf("%s survived the Lee Sandbox entry point", name)
 		}
 	}
 	if got := os.Getenv("CLAUDE_CAGE_CONFIG"); got != "/not-accessed-by-help/config.json" {
@@ -99,7 +99,7 @@ func TestGuestServiceScriptCaptureProcess(t *testing.T) {
 
 // TestStatelessCommandsNeedNoProfile covers what an installer or a packaging
 // script runs before a profile exists: these commands must answer without
-// reading, creating or logging into the Cage profile.
+// reading, creating or logging into the Lee Sandbox profile.
 func TestStatelessCommandsNeedNoProfile(t *testing.T) {
 	if version.Version == "" {
 		t.Fatal("this test build has no version")
@@ -111,23 +111,23 @@ func TestStatelessCommandsNeedNoProfile(t *testing.T) {
 		wantStdout string
 		wantStderr string
 	}{
-		{name: "help", args: []string{"help"}, wantStdout: "Claude Cage"},
+		{name: "help", args: []string{"help"}, wantStdout: "Lee Sandbox"},
 		{name: "bare command", wantStdout: "cage <name> [args...]"},
-		{name: "implicit print", args: []string{"-p", "hello"}, wantCode: 2, wantStderr: "cage claude"},
-		{name: "implicit multiword prompt", args: []string{"review my changes"}, wantCode: 2, wantStderr: "cage claude"},
-		{name: "empty account name", args: []string{"", "hello"}, wantCode: 2, wantStderr: "cage claude"},
+		{name: "implicit print", args: []string{"-p", "hello"}, wantCode: 2, wantStderr: "lee-sandbox claude"},
+		{name: "implicit multiword prompt", args: []string{"review my changes"}, wantCode: 2, wantStderr: "lee-sandbox claude"},
+		{name: "empty account name", args: []string{"", "hello"}, wantCode: 2, wantStderr: "lee-sandbox claude"},
 		{name: "reserved auto", args: []string{"auto", "--help"}, wantCode: 2, wantStderr: "cage <名称>"},
-		{name: "short help", args: []string{"-h"}, wantStdout: "Claude Cage"},
+		{name: "short help", args: []string{"-h"}, wantStdout: "Lee Sandbox"},
 		{name: "version", args: []string{"version"}, wantStdout: version.Version},
 		{name: "long version", args: []string{"--version"}, wantStdout: version.Version},
 		{name: "short version", args: []string{"-V"}, wantStdout: version.Version},
 		{name: "version gate met", args: []string{"version", "--min", "0.0.0"}},
-		{name: "version gate missed", args: []string{"version", "--min", "99.0.0"}, wantCode: 1, wantStderr: "run 'cage update'"},
-		{name: "update help", args: []string{"update", "--help"}, wantStdout: "cage update [--check] [--yes]"},
-		{name: "update takes no package path", args: []string{"update", "/tmp/custom-installer"}, wantCode: 2, wantStderr: "Usage: cage update"},
-		{name: "update help with extra args", args: []string{"update", "--help", "x"}, wantCode: 2, wantStderr: "Usage: cage update"},
+		{name: "version gate missed", args: []string{"version", "--min", "99.0.0"}, wantCode: 1, wantStderr: "run 'lee-sandbox update'"},
+		{name: "update help", args: []string{"update", "--help"}, wantStdout: "lee-sandbox update [--check] [--yes]"},
+		{name: "update takes no package path", args: []string{"update", "/tmp/custom-installer"}, wantCode: 2, wantStderr: "Usage: lee-sandbox update"},
+		{name: "update help with extra args", args: []string{"update", "--help", "x"}, wantCode: 2, wantStderr: "Usage: lee-sandbox update"},
 		{name: "licenses", args: []string{"licenses"}, wantStdout: "MIT License"},
-		{name: "licenses usage", args: []string{"licenses", "x"}, wantCode: 2, wantStderr: "Usage: claude-cage licenses"},
+		{name: "licenses usage", args: []string{"licenses", "x"}, wantCode: 2, wantStderr: "Usage: lee-sandbox licenses"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -152,12 +152,12 @@ func TestStatelessCommandsNeedNoProfile(t *testing.T) {
 			}
 			// The license texts name agent-vm as an upstream; messages must not.
 			if strings.Contains(stderr, "agent-vm") {
-				t.Errorf("a Cage message names agent-vm: %q", stderr)
+				t.Errorf("a Lee Sandbox message names agent-vm: %q", stderr)
 			}
 			if _, err := os.Stat(profileDir); !errors.Is(err, os.ErrNotExist) {
 				t.Errorf("profile directory was created: %v", err)
 			}
-			if _, err := os.Stat(filepath.Join(home, ".claude-cage")); !errors.Is(err, os.ErrNotExist) {
+			if _, err := os.Stat(filepath.Join(home, ".lee-sandbox")); !errors.Is(err, os.ErrNotExist) {
 				t.Errorf("home profile was created")
 			}
 		})

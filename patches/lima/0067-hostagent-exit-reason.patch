@@ -57,7 +57,7 @@ index 00000000..a2f6257c
 +func (d failingStartDriver) Start(context.Context) (chan error, error) { return nil, d.err }
 +
 +// The start command reads why the host agent ended from its last event:
-+// a driver that cannot start the VM puts its error there (Claude-Cage #1653).
++// a driver that cannot start the VM puts its error there (Lee-sandbox #1653).
 +func TestRunReportsWhyItExitedInTheExitingEvent(t *testing.T) {
 +	var buf bytes.Buffer
 +	disabled := false

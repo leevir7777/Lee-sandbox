@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
 )
 
 // launchWindowSession performs /api/launch then /api/session the way a
@@ -68,7 +68,7 @@ func TestTrustedViewTicketIsOnlyIssuedToDesktopEntryWindows(t *testing.T) {
 			t.Fatalf("unsafe cookie attributes: %+v", c)
 		}
 	}
-	// A browser opened by `cage desktop` and remote-desktop tickets stay untrusted.
+	// A browser opened by `lee-sandbox desktop` and remote-desktop tickets stay untrusted.
 	if browser := launchWindowSession(t, s, `{"token":"`+s.token+`"}`); cookiesTrusted(s, browser) {
 		t.Fatal("plain launch ticket received the trusted-view proof")
 	}

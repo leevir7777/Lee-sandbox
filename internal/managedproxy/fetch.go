@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/hostproxy"
 	"github.com/miekg/dns"
 )
 

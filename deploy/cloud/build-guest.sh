@@ -9,7 +9,7 @@ case "$(uname -s)/$(uname -m)" in
   *) echo 'Build the guest image on x86_64 or aarch64 Linux.' >&2; exit 1 ;;
 esac
 cage_binary="${CAGE_SERVER_BINARY:-$PWD/_output/bin/cage}"
-cage_engine="${CAGE_CONTAINER_ENGINE:-$HOME/.claude-cage/container-engine/tools/docker}"
+cage_engine="${CAGE_CONTAINER_ENGINE:-$HOME/.lee-sandbox/container-engine/tools/docker}"
 cage_socket="${DOCKER_HOST:-unix:///run/user/$(id -u)/cage-container-engine/docker.sock}"
 cage_tag="${CAGE_GUEST_IMAGE_TAG:-cage-guest:development}"
 [[ "$cage_binary" == /* && -x "$cage_binary" && "$cage_engine" == /* && -x "$cage_engine" ]] || {
@@ -128,7 +128,7 @@ test ! -e /etc/workbench/browser-control.json
 test ! -e /home/cage/.config/workbench/browser-password
 test ! -e /home/cage/.claude/.credentials.json
 test ! -e /home/cage/.claude.json
-test ! -e /home/cage/.claude-cage/account.json
+test ! -e /home/cage/.lee-sandbox/account.json
 sh /usr/local/lib/cage-image-restore-sources
 systemctl stop ssh
 # systemctl stop exits 5 when a unit is not loaded; only that status is
@@ -151,7 +151,7 @@ cage_image_id=$(cat "$cage_stage/image-id")
 [[ "$cage_image_id" =~ ^sha256:[a-f0-9]{64}$ ]] || { echo 'Invalid committed image identity.' >&2; exit 1; }
 engine run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
   --cgroup-parent "$cage_slice" --cpus 1 --memory 256m --pids-limit 64 --entrypoint /bin/sh "$cage_image_id" -ec \
-  'test ! -s /etc/machine-id; test ! -e /var/lib/dbus/machine-id; test ! -L /var/lib/dbus/machine-id; test -z "$(find /etc/ssh -maxdepth 1 -name "ssh_host_*" -print -quit)"; test ! -e /etc/ssh/cage_authorized_keys; test ! -e /etc/workbench/browser-control.json; test ! -e /home/cage/.config/workbench/browser-password; test ! -e /home/cage/.claude/.credentials.json; test ! -e /home/cage/.claude-cage; test ! -e /home/cage/.config/workbench/code-server.yaml; test ! -e /home/cage/.config/pulse/cookie; test ! -e /etc/systemd/system/cage-memory.service; test ! -e /usr/local/lib/cage-runtime; test ! -e /usr/local/lib/container-runtime; test -s /usr/local/lib/browser-agent.mjs; grep -qx "URIs: http://deb.debian.org/debian" /etc/apt/sources.list.d/debian.sources; grep -qx "URIs: http://deb.debian.org/debian-security" /etc/apt/sources.list.d/debian.sources; test "$(grep -c "^URIs:" /etc/apt/sources.list.d/debian.sources)" = 2; printf "image identity and software source checks passed\n"' \
+  'test ! -s /etc/machine-id; test ! -e /var/lib/dbus/machine-id; test ! -L /var/lib/dbus/machine-id; test -z "$(find /etc/ssh -maxdepth 1 -name "ssh_host_*" -print -quit)"; test ! -e /etc/ssh/cage_authorized_keys; test ! -e /etc/workbench/browser-control.json; test ! -e /home/cage/.config/workbench/browser-password; test ! -e /home/cage/.claude/.credentials.json; test ! -e /home/cage/.lee-sandbox; test ! -e /home/cage/.config/workbench/code-server.yaml; test ! -e /home/cage/.config/pulse/cookie; test ! -e /etc/systemd/system/cage-memory.service; test ! -e /usr/local/lib/cage-runtime; test ! -e /usr/local/lib/container-runtime; test -s /usr/local/lib/browser-agent.mjs; grep -qx "URIs: http://deb.debian.org/debian" /etc/apt/sources.list.d/debian.sources; grep -qx "URIs: http://deb.debian.org/debian-security" /etc/apt/sources.list.d/debian.sources; test "$(grep -c "^URIs:" /etc/apt/sources.list.d/debian.sources)" = 2; printf "image identity and software source checks passed\n"' \
   > "$cage_stage/image-check.log"
 if [[ -n "${CAGE_IMAGE_ID_OUTPUT:-}" ]]; then
   cp "$cage_stage/image-id" "$CAGE_IMAGE_ID_OUTPUT"

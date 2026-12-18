@@ -12,8 +12,8 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 func validTrustedID(id string) bool {
@@ -40,7 +40,7 @@ func (s *Server) localTrustedLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	defer finish()
 	if in.Action == "create" {
-		jsonReply(w, desktopclient.TrustedLoginReply{Error: "请先注册 Cage 用户名和密码，再开始安装"})
+		jsonReply(w, desktopclient.TrustedLoginReply{Error: "请先注册 Lee Sandbox 用户名和密码，再开始安装"})
 		return
 	}
 	base, err := os.UserConfigDir()
@@ -51,7 +51,7 @@ func (s *Server) localTrustedLogin(w http.ResponseWriter, r *http.Request) {
 		err = errors.New("无法确定本机系统用户配置目录")
 	}
 	if err == nil {
-		err = s.account.trustedLogin(in.Action, in.Password, filepath.Join(base, "Cage", "trusted-local"))
+		err = s.account.trustedLogin(in.Action, in.Password, filepath.Join(base, "Lee Sandbox", "trusted-local"))
 	}
 	reply := desktopclient.TrustedLoginReply{}
 	if err != nil {
@@ -142,7 +142,7 @@ func (a *localAccount) trustedLogin(action, password, devices string) error {
 		}
 	case "disable":
 		if a.record == nil || len(a.key) != 32 {
-			return errors.New("请先解锁 Cage")
+			return errors.New("请先解锁 Lee Sandbox")
 		}
 		if a.record.TrustedUnlock == nil && a.record.Devices["automatic"].ID == "" {
 			return nil

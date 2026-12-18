@@ -8,9 +8,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
 )
 
 const AgentProtocol = 1

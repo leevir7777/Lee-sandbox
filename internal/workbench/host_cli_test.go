@@ -19,11 +19,11 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 // The opt-in travels only when set, so default requests keep their exact
-// wire form, and it is refused for commands other than cage claude.
+// wire form, and it is refused for commands other than lee-sandbox claude.
 func TestHostCLICloseOnDisconnectRequest(t *testing.T) {
 	plain, err := json.Marshal(hostCLIRequest{Action: "run", Args: []string{"--", "-c"}, TTY: true})
 	if err != nil || bytes.Contains(plain, []byte("CloseOnDisconnect")) {
@@ -263,7 +263,7 @@ func TestHostCLIStatusReportsRunningVMLocked(t *testing.T) {
 func TestHostCLIConcurrentLaunchersSpawnOneService(t *testing.T) {
 	exe := os.Getenv("CAGE_TEST_CAGE_CLI")
 	if !filepath.IsAbs(exe) {
-		t.Skip("set CAGE_TEST_CAGE_CLI to a built Cage executable")
+		t.Skip("set CAGE_TEST_CAGE_CLI to a built Lee Sandbox executable")
 	}
 	config := filepath.Join(t.TempDir(), "profile", "config.json")
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)

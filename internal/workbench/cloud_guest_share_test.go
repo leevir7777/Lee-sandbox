@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 // A client project has no directory on the cloud host. It must be usable by

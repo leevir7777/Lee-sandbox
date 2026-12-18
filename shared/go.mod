@@ -1,4 +1,4 @@
-module github.com/Lee-xeo/Claude-Cage/shared
+module github.com/leevir7777/Lee-sandbox/shared
 
 go 1.26.0
 

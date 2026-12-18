@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 func TestClassifyDialFailure(t *testing.T) {

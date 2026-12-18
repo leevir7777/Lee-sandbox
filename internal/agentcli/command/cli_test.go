@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 func TestAgentWaitTimeoutKeepsOriginalJobID(t *testing.T) {

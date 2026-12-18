@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 // Before the first launch and on older images the service can be absent
@@ -65,7 +65,7 @@ CAGE_DESKTOP_STATE`
 
 func (s *Server) claudeDesktopStatus(w http.ResponseWriter, r *http.Request) {
 	if !s.vmRunning() {
-		http.Error(w, "请先启动 Cage 环境", 409)
+		http.Error(w, "请先启动 Lee Sandbox 环境", 409)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 8*time.Second)
@@ -99,7 +99,7 @@ func (s *Server) claudeDesktopAction(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !s.vmRunning() {
-		http.Error(w, "请先启动 Cage 环境", 409)
+		http.Error(w, "请先启动 Lee Sandbox 环境", 409)
 		return
 	}
 	s.launchRequest(w, r, "claude-desktop-"+action, func() error {
@@ -400,7 +400,7 @@ func (s *Server) claudeDesktopCredentials(w http.ResponseWriter, r *http.Request
 	defer cancel()
 	b, err := s.guestQuick(ctx, `set -eu
 systemctl is-active --quiet desktop-session.service
-password=$(cat "$HOME/.config/workbench/desktop-password" 2>/dev/null || cat "$HOME/.config/claude-cage/desktop-password")
+password=$(cat "$HOME/.config/workbench/desktop-password" 2>/dev/null || cat "$HOME/.config/lee-sandbox/desktop-password")
 printf '%s\n' "$password"
 if test -f /run/desktop-session/base-display-scale; then cat /run/desktop-session/base-display-scale
 elif test -f /run/desktop-session/display-scale; then cat /run/desktop-session/display-scale

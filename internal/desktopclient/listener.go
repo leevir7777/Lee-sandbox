@@ -14,8 +14,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 // Listener owns the loopback address and exclusive profile lock until the

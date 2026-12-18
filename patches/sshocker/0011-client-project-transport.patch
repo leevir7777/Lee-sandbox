@@ -315,7 +315,7 @@ index 0000000..478459c
 +	for _, name := range strings.Split(rel, "/") {
 +		n := FoldName(name)
 +		switch n {
-+		case ".git", ".hg", ".sl", ".jj", ".ssh", ".gnupg", ".aws", ".kube", ".azure", ".docker", ".config", ".claude-cage", ".agent-vm", ".lima",
++		case ".git", ".hg", ".sl", ".jj", ".ssh", ".gnupg", ".aws", ".kube", ".azure", ".docker", ".config", ".lee-sandbox", ".agent-vm", ".lima",
 +			".env", ".envrc", ".netrc", "_netrc", ".npmrc", ".pypirc", ".git-credentials", ".gitconfig", ".gitmodules",
 +			".claude", ".codex", ".cursor", ".vscode", ".idea", ".zed", ".gemini", ".devcontainer", ".devcontainer.json",
 +			".dir-locals.el", ".mcp.json", ".githooks", ".husky", ".pre-commit-config.yaml",

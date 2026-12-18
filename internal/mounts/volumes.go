@@ -9,8 +9,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/env"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/env"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // Entry is a usable line of ~/.agent-vm/volumes.

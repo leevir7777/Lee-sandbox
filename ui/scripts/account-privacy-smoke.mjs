@@ -174,7 +174,7 @@ try {
   const sid = "12345678-1234-4321-aaaa-123456789abc";
   const source = "0123456789abcdef01234567", target = "fedcba9876543210fedcba98";
   const failure = "guest: Work alias (work@example.invalid) 登录已变化";
-  const session = { id: sid, workspace: "/Users/fixture/.claude-cage-workspace", title: "隐私验证", terminal_available: true,
+  const session = { id: sid, workspace: "/Users/fixture/.lee-sandbox-workspace", title: "隐私验证", terminal_available: true,
     desktop_terminal_id: "first", can_send: true, revision: 1, account_id: source, account_label: "Personal alias", switch_policy: "ask", turns: [],
     account_switch: { id: "request-1", phase: "preparing", target_label: "Work alias", error: failure } };
   const view = { session, source_id: "12345678-1234-4321-aaaa-123456789abd", switch_policy: "ask", supported: true, candidates: [{ id: target, label: "Work alias" }] };
@@ -192,14 +192,14 @@ try {
       else phoneWrites.push(body);
       return route.fulfill({ json: view });
     }
-    if (path.endsWith("/projects")) return route.fulfill({ json: { host: "测试电脑", ready: true, shared_sessions: true, projects: [{ path: session.workspace, name: ".claude-cage-workspace" }] } });
+    if (path.endsWith("/projects")) return route.fulfill({ json: { host: "测试电脑", ready: true, shared_sessions: true, projects: [{ path: session.workspace, name: ".lee-sandbox-workspace" }] } });
     if (path.endsWith("/sessions")) return route.fulfill({ json: { sessions: [session] } });
     return route.fulfill({ json: session });
   });
   await phone.goto((process.env.CAGE_UI_URL || "http://127.0.0.1:5198") + "/mobile.html");
   const drawer = phone.getByRole("dialog", { name: "工作区侧栏" });
   await drawer.waitFor();
-  const folder = drawer.getByRole("button", { name: "项目 .claude-cage-workspace", exact: true });
+  const folder = drawer.getByRole("button", { name: "项目 .lee-sandbox-workspace", exact: true });
   if (await folder.getAttribute("aria-expanded") === "false") await folder.click();
   await phone.getByRole("button", { name: "隐私验证", exact: true }).click();
   await phone.getByRole("button", { name: "Personal alias · 正在交接", exact: true }).click();

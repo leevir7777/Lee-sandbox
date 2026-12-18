@@ -19,7 +19,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -75,11 +75,11 @@ const (
 	VortexCache
 )
 
-const encryptedConfigError = "配置文件使用 age 加密，Cage 不会解密私有配置，无法直接导入。请从原客户端或服务商导出明文 Clash/Mihomo YAML 后通过“添加来源”导入，或手动添加节点"
+const encryptedConfigError = "配置文件使用 age 加密，Lee Sandbox 不会解密私有配置，无法直接导入。请从原客户端或服务商导出明文 Clash/Mihomo YAML 后通过“添加来源”导入，或手动添加节点"
 
-const flenConfigError = "FlClash for oixCloud 的配置以私有加密格式保存，Cage 不会解密，无法直接导入。请从服务商用户中心或客户端的导出入口取得兼容的 Clash/Mihomo 订阅或 YAML 后通过“添加来源”导入，或手动添加节点"
+const flenConfigError = "FlClash for oixCloud 的配置以私有加密格式保存，Lee Sandbox 不会解密，无法直接导入。请从服务商用户中心或客户端的导出入口取得兼容的 Clash/Mihomo 订阅或 YAML 后通过“添加来源”导入，或手动添加节点"
 
-const sakuraCatConfigError = "SakuraCat 的配置使用私有格式保存，Cage 不会读取或解密，也不能把它的本机代理端口当作节点。请通过 SakuraCat 支持的导出入口或服务商用户中心取得个人 Clash/Mihomo 订阅、YAML 或节点分享链接，再通过“添加来源”导入"
+const sakuraCatConfigError = "SakuraCat 的配置使用私有格式保存，Lee Sandbox 不会读取或解密，也不能把它的本机代理端口当作节点。请通过 SakuraCat 支持的导出入口或服务商用户中心取得个人 Clash/Mihomo 订阅、YAML 或节点分享链接，再通过“添加来源”导入"
 
 type Location struct {
 	Client, Directory string
@@ -229,7 +229,7 @@ func Scan(locations []Location, key []byte) []Config {
 					if errors.Is(err, managedproxy.ErrLocalProxyNode) || loc.Layout == Surge {
 						c.Error = err.Error()
 					} else if errors.Is(err, managedproxy.ErrSourceNodeDNS) {
-						c.Error = err.Error() + "。请在原软件中把节点 DNS（dns.proxy-server-nameserver）改为远程 HTTPS DoH 地址后重新导出，或在 Cage 中手动添加节点"
+						c.Error = err.Error() + "。请在原软件中把节点 DNS（dns.proxy-server-nameserver）改为远程 HTTPS DoH 地址后重新导出，或在 Lee Sandbox 中手动添加节点"
 					}
 				} else {
 					c.Nodes = len(preview.Sources[0].Nodes)
@@ -714,7 +714,7 @@ func signConfig(c *Config, identity string, key []byte, extra ...string) {
 	c.ID = hex.EncodeToString(mac.Sum(nil))
 }
 
-// isAgeEncrypted inspects only the public age format header; Cage never
+// isAgeEncrypted inspects only the public age format header; Lee Sandbox never
 // decrypts client profiles or reads private keys.
 func isAgeEncrypted(data []byte) bool {
 	trimmed := bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF})
@@ -728,7 +728,7 @@ func isAgeEncrypted(data []byte) bool {
 }
 
 // isFlenContainer only matches the four-byte "FLEN" marker; the container's
-// cipher is undocumented and Cage never attempts to decode it.
+// cipher is undocumented and Lee Sandbox never attempts to decode it.
 func isFlenContainer(data []byte) bool {
 	return bytes.HasPrefix(data, []byte("FLEN"))
 }

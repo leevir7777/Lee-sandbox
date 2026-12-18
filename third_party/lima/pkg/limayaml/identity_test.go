@@ -7,7 +7,7 @@ import (
 	"github.com/goccy/go-yaml"
 	"github.com/lima-vm/lima/v2/pkg/limatype"
 
-	"github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+	"github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 )
 
 func TestGuestIdentityYAMLRoundTripAndFallback(t *testing.T) {

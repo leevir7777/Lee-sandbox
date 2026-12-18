@@ -312,8 +312,8 @@ function App() {
       {phoneWorkspace
         ? <button type="button" className="icon-button" aria-haspopup={wideWorkspace ? undefined : "dialog"} aria-expanded={wideWorkspace ? sidebarOpen : drawer}
           aria-label={wideWorkspace ? (sidebarOpen ? mobileText("收起侧栏") : mobileText("展开侧栏")) : mobileText("展开侧栏")}
-          onClick={() => wideWorkspace ? setSidebarOpen(open => !open) : setDrawer(true)}><img className="brand-mark" src={cageLogo} alt="Cage" /></button>
-        : <a className="icon-button" href="/" aria-label={mobileText("返回工作台")}><img className="brand-mark" src={cageLogo} alt="Cage" /></a>}
+          onClick={() => wideWorkspace ? setSidebarOpen(open => !open) : setDrawer(true)}><img className="brand-mark" src={cageLogo} alt="Lee Sandbox" /></button>
+        : <a className="icon-button" href="/" aria-label={mobileText("返回工作台")}><img className="brand-mark" src={cageLogo} alt="Lee Sandbox" /></a>}
       {phoneWorkspace ? (
         current.tool === "browser" || current.tool === "claude"
           ? <div className="workspace-address-slot" ref={setAddressSlot} />
@@ -823,7 +823,7 @@ function Chat({ id, drafts, ready, visible, refresh, headerSlot, onOpenWeb, onDe
     <form className="compose" onSubmit={send}>
       {actionError && <Notice onRetry={uncertain ? () => retry(false) : undefined} label={mobileText("再次连接")}>{tr(actionError)}</Notice>}
       {session?.single_turn && <p className="note">{mobileText("当前凭据或路由只能验证本轮。请返回会话列表，新建会话后继续。")}</p>}
-      {!ready && <p className="note">{mobileText("请在电脑上启动 Cage 环境。")}</p>}
+      {!ready && <p className="note">{mobileText("请在电脑上启动 Lee Sandbox 环境。")}</p>}
       {session?.paused && <PausedSession id={id} request={request} disabled={!ready || busy}
         onContinued={snapshot => accept(snapshot, session.generation)} />}
       <div className="composer-field" onClick={event => {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // Any volumes file: no panic, and every entry kept is one that may be

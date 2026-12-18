@@ -10,7 +10,7 @@ import (
 	"golang.org/x/mod/semver"
 )
 
-const Repository = "Lee-xeo/Claude-Cage"
+const Repository = "leevir7777/Lee-sandbox"
 const ReleasesURL = "https://api.github.com/repos/" + Repository + "/releases?per_page=100"
 
 // Releases must stay below the limit of every published App that still updates
@@ -50,7 +50,7 @@ func archiveName(version, goos, goarch string) (string, error) {
 	case goos == "android" && goarch == "arm64":
 		return "Cage-" + version + "-android-arm64.apk", nil
 	default:
-		return "", errors.New("此平台尚无 Cage 应用内更新发行包")
+		return "", errors.New("此平台尚无 Lee Sandbox 应用内更新发行包")
 	}
 }
 

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 )
 
 type fakeRunShares struct {
@@ -184,11 +184,11 @@ func TestRunDirectoryReadsTheStatusTheWorkbenchServes(t *testing.T) {
 		t.Fatalf("status: %d %s", response.Code, response.Body.String())
 	}
 	if !state.Ready || !slices.Contains(state.Projects, project) {
-		t.Fatalf("status as read by cage run: %+v", state)
+		t.Fatalf("status as read by lee-sandbox run: %+v", state)
 	}
 }
 
-// cage run falls back to the environment directory on each of these; it
+// lee-sandbox run falls back to the environment directory on each of these; it
 // needs a short reason and whether sharing the folder would help.
 func TestRunDirectoryFailuresCarryAShortReason(t *testing.T) {
 	profile, base := runDirectoryFixture(t)

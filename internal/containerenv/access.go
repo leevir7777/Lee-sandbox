@@ -8,15 +8,15 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -44,7 +44,7 @@ func (r *Runtime) ensureSSHKey() ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	block, err := ssh.MarshalPrivateKey(private, "Cage container")
+	block, err := ssh.MarshalPrivateKey(private, "Lee Sandbox container")
 	if err != nil {
 		return nil, err
 	}

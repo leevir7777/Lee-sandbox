@@ -124,7 +124,7 @@ print('elapsed=%d' % now[0])`
 func TestIdleDebianServicesStartOnFirstConnection(t *testing.T) {
 	config := os.Getenv("CAGE_TEST_IDLE_GUEST_SSH_CONFIG")
 	if config == "" {
-		t.Skip("requires a disposable, idle Cage Debian guest")
+		t.Skip("requires a disposable, idle Lee Sandbox Debian guest")
 	}
 	data, err := os.ReadFile(config)
 	if err != nil {

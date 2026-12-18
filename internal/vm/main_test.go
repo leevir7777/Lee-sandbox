@@ -7,7 +7,7 @@ import (
 
 	limaversion "github.com/lima-vm/lima/v2/pkg/version"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/limaembed"
+	"github.com/leevir7777/Lee-sandbox/internal/limaembed"
 )
 
 // Lima starts its hostagent as this executable: the test binary, here.

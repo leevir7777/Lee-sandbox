@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/exitpolicy"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/exitpolicy"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 const (
@@ -52,7 +52,7 @@ func AgentConnectTarget(ctx context.Context, configPath string, target AgentTarg
 	}
 	c, err := ConnectController(filepath.Dir(path))
 	if err != nil {
-		return nil, &AgentError{Code: "service_unavailable", Message: "Open the Cage desktop before managing client configuration.", NextAction: "open_desktop"}
+		return nil, &AgentError{Code: "service_unavailable", Message: "Open the Lee Sandbox desktop before managing client configuration.", NextAction: "open_desktop"}
 	}
 	want, err := CurrentController()
 	if err != nil || !want.Matches(c.Launch.Controller) || (target.Scope != "client" && !c.Launch.DesktopGateway) || (target.Scope == "client" && !c.Launch.ClientOnly) || !SameControllerConfig(c.Launch.ConfigPath, path) {

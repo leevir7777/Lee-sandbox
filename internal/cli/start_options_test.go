@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 func TestStartArgsResetAndReuse(t *testing.T) {
@@ -43,7 +43,7 @@ func TestStartArgsResetAndReuse(t *testing.T) {
 func TestStartArgsRejectResourceOptions(t *testing.T) {
 	for _, args := range [][]string{{"--cpus", "2"}, {"--memory=4"}, {"--ram", "4"}, {"--reset", "--cpus=1"}} {
 		got, err := StartArgs(args)
-		if err == nil || got != nil || !strings.Contains(err.Error(), "resource settings in the Cage app") {
+		if err == nil || got != nil || !strings.Contains(err.Error(), "resource settings in the Lee Sandbox app") {
 			t.Errorf("%q: %q, %v", args, got, err)
 		}
 	}

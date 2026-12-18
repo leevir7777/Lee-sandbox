@@ -33,7 +33,7 @@ func (s *Server) cliPinnedAccount() (string, error) {
 
 func resolveCLIAccount(list claudeAccountList, selector string) (string, error) {
 	if strings.TrimSpace(selector) == "" {
-		return "", errors.New("请提供 cage account list 中的账号编号")
+		return "", errors.New("请提供 lee-sandbox account list 中的账号编号")
 	}
 	// IDs and human-readable numbers remain stable across renames. Accept
 	// the zero-padded number shown by the desktop as well as the CLI spelling.
@@ -53,12 +53,12 @@ func resolveCLIAccount(list claudeAccountList, selector string) (string, error) 
 			continue
 		}
 		if id != "" {
-			return "", errors.New("有多个同名账号，请使用 cage account list 中的编号")
+			return "", errors.New("有多个同名账号，请使用 lee-sandbox account list 中的编号")
 		}
 		id = a.ID
 	}
 	if id == "" {
-		return "", errors.New("找不到该 Claude 账号，请运行 cage account list")
+		return "", errors.New("找不到该 Claude 账号，请运行 lee-sandbox account list")
 	}
 	return id, nil
 }
@@ -69,7 +69,7 @@ func namedCLIAccount(list claudeAccountList, name, expectedID string) (claudeSel
 		return claudeSelection{}, err
 	}
 	if expectedID != "" && expectedID != id {
-		return claudeSelection{}, errors.New("这个名称对应的账号已变化，请核对 cage account list 后重试")
+		return claudeSelection{}, errors.New("这个名称对应的账号已变化，请核对 lee-sandbox account list 后重试")
 	}
 	return list.explicitCodeAccount(id)
 }
@@ -122,7 +122,7 @@ func (s *Server) cliAccountCommand(ctx context.Context, c *hostCLIConn, in hostC
 		if err := s.renameHostCLIAccount(ctx, in.Account, in.Name); err != nil {
 			return err
 		}
-		return c.event(hostCLIEvent{Type: "exit", Message: "Cage 账号名称已保存。"})
+		return c.event(hostCLIEvent{Type: "exit", Message: "Lee Sandbox 账号名称已保存。"})
 	}
 	list, err := s.cliAccountRoster()
 	if err != nil {
@@ -176,7 +176,7 @@ func (s *Server) cliAccountCommand(ctx context.Context, c *hostCLIConn, in hostC
 		b.WriteString("CLI 使用工作台的账号分配规则。\n")
 	}
 	if len(list.Accounts) == 0 {
-		b.WriteString("尚未登记 Claude 账号，可运行 cage login。\n")
+		b.WriteString("尚未登记 Claude 账号，可运行 lee-sandbox login。\n")
 	}
 	table := tabwriter.NewWriter(&b, 0, 4, 2, ' ', 0)
 	if len(list.Accounts) > 0 {

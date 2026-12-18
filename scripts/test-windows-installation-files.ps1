@@ -35,7 +35,7 @@ function Remove-TestTree([string]$Path) {
     }
 }
 function App([string]$Path, [string]$Version) {
-    Write-File (Join-Path $Path 'Cage.install-id') 'io.github.lee-xeo.claude-cage'
+    Write-File (Join-Path $Path 'Cage.install-id') 'io.github.leevir7777.lee-sandbox'
     Write-File (Join-Path $Path 'program.txt') $Version
     Write-File (Join-Path $Path 'resources/customizable.txt') ('default-' + $Version)
     Write-File (Join-Path $Path 'Uninstall.exe') ('uninstaller-' + $Version)
@@ -75,7 +75,7 @@ function Commit([string]$Old, [string]$Stage, [string]$Receipt) {
 }
 function Test-InstallerTransaction {
     if (!$windows -or $PSVersionTable.PSVersion.Major -lt 7) { throw 'The optional NSIS fixture requires PowerShell 7 on a disposable Windows user.' }
-    $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeCage'
+    $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox'
     $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Cage.lnk'
     $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Cage'
     if ((Test-Path $key) -or (Test-Path -LiteralPath $desktop) -or (Test-Path -LiteralPath $menu)) { throw 'The NSIS fixture refuses an existing Cage registration or shortcuts.' }

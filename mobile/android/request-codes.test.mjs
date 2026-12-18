@@ -7,7 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const sourceDir = join(here, "src/io/github/leexeo/cage/mobile");
+const sourceDir = join(here, "src/io/github/leevir7777/cage/mobile");
 
 function stripJava(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
@@ -181,9 +181,9 @@ test("RequestCodes initialization rejects the old 43/43 collision", () => {
       "-encoding", "UTF-8",
       "-d", out,
       join(sourceDir, "RequestCodes.java"),
-      join(here, "test/io/github/leexeo/cage/mobile/RequestCodesTest.java"),
+      join(here, "test/io/github/leevir7777/cage/mobile/RequestCodesTest.java"),
     ], { stdio: "pipe" });
-    const output = execFileSync("java", ["-cp", out, "io.github.leexeo.cage.mobile.RequestCodesTest"], { encoding: "utf8" });
+    const output = execFileSync("java", ["-cp", out, "io.github.leevir7777.cage.mobile.RequestCodesTest"], { encoding: "utf8" });
     assert.match(output, /^ok\n?$/);
   } finally {
     rmSync(out, { recursive: true, force: true });

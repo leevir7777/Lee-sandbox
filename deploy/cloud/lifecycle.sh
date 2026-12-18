@@ -4,7 +4,7 @@ umask 077
 action=$1
 exe=$2
 # 自动部署留空时沿用原有的受管配置路径。
-config=${3:-"$HOME/.claude-cage/config.json"}
+config=${3:-"$HOME/.lee-sandbox/config.json"}
 export CLAUDE_CAGE_CONFIG="$config"
 profile=$(dirname -- "$config")
 root="$profile/cloud-host"
@@ -188,8 +188,8 @@ install)
   # Check both units before changing the previous kit or binaries.
   check_unit() {
     local name=$1 src=$2
-    sed -e "s|%h/.claude-cage/container-engine|$eng|g" \
-        -e "s|%h/.claude-cage/config.json|$config|g" -e "s|%h/.local/lib/cage|$root/bin|g" \
+    sed -e "s|%h/.lee-sandbox/container-engine|$eng|g" \
+        -e "s|%h/.lee-sandbox/config.json|$config|g" -e "s|%h/.local/lib/cage|$root/bin|g" \
         -e "s|cage-container-engine|$engine|g" "$src" > "$stage/$name"
     if ! exists "$units/$name"; then return 0; fi
     [[ -f "$units/$name" && ! -L "$units/$name" ]] || exit 65

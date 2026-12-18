@@ -49,7 +49,7 @@ enum UpdatesTests {
             let bundle = try fixtureBundle("NativeParent")
             let native = bundle.appendingPathComponent("Contents/MacOS/Cage")
             try FileManager.default.copyItem(at: ownExecutable, to: native)
-            let info = ["CFBundleExecutable":"Cage","CFBundleIdentifier":"io.github.lee-xeo.cli-update-qa","CFBundlePackageType":"APPL"]
+            let info = ["CFBundleExecutable":"Cage","CFBundleIdentifier":"io.github.leevir7777.cli-update-qa","CFBundlePackageType":"APPL"]
             try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0).write(to: bundle.appendingPathComponent("Contents/Info.plist"))
             _ = try CageUpdateFiles.run(native.path, ["--test-cli-parent", ownExecutable.path, bundle.path])
             for text in ["", "INSTALL", "INSTALL\r\n", "install\n", "YES\n", " INSTALL\n", "INSTALL\n"] {
@@ -119,7 +119,7 @@ enum UpdatesTests {
                 if let saved { setenv("CLAUDE_CAGE_CONFIG", saved, 1) } else { unsetenv("CLAUDE_CAGE_CONFIG") }
             }
             setenv("CLAUDE_CAGE_CONFIG", "", 1)
-            try expect(CageProfile.configURL() == FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude-cage/config.json"), "empty profile agrees with backend default")
+            try expect(CageProfile.configURL() == FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".lee-sandbox/config.json"), "empty profile agrees with backend default")
             try expect(FileManager.default.changeCurrentDirectoryPath(root.path), "enter isolated launch directory")
             let launchDirectory = FileManager.default.currentDirectoryPath
             setenv("CLAUDE_CAGE_CONFIG", "selected profile/config.json", 1)

@@ -12,11 +12,11 @@ import (
 	"runtime"
 	"syscall"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/cli"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/workbench"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cli"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/workbench"
 )
 
 func configureContainer(configPath string) error {
@@ -61,7 +61,7 @@ func containerOperation(configPath string, args []string, cfg cage.Config, keepP
 		return true, errors.New("容器运行环境只能在 Linux 服务端使用")
 	}
 	if args[0] == "access" {
-		return true, errors.New("容器工作环境使用 Cage 工作台的受认证入口，不提供旧版独立查看器凭据")
+		return true, errors.New("容器工作环境使用 Lee Sandbox 工作台的受认证入口，不提供旧版独立查看器凭据")
 	}
 	if args[0] != "run" && args[0] != "claude" && len(args) != 1 {
 		return true, errors.New("该容器管理命令不接受额外参数")
@@ -129,7 +129,7 @@ func containerOperation(configPath string, args []string, cfg cage.Config, keepP
 	}
 	switch args[0] {
 	case "up":
-		fmt.Println("Cage 容器服务已启动；工作台完成网络检查后才会放行外网。")
+		fmt.Println("Lee Sandbox 容器服务已启动；工作台完成网络检查后才会放行外网。")
 		return true, nil
 	case "update-tools":
 		return true, workbench.RunMaintenanceScript(ctx, configPath, cage.ToolsUpdateScriptFor(os.Getenv(cage.InstallTLS12Env) == "1"), os.Stdout, os.Stderr)
@@ -148,7 +148,7 @@ func containerOperation(configPath string, args []string, cfg cage.Config, keepP
 			return true, errors.New("容器工作环境不接受虚拟机选项")
 		}
 		if len(command) == 0 {
-			return true, errors.New("cage run 需要指定命令")
+			return true, errors.New("lee-sandbox run 需要指定命令")
 		}
 		if workdir == "" {
 			return true, workbench.RunEnvironmentCommand(ctx, configPath, command, os.Stdin, os.Stdout, os.Stderr, tty)

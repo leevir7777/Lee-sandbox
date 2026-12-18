@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/keepawake"
+	"github.com/leevir7777/Lee-sandbox/internal/keepawake"
 )
 
 // A live foreground Codex TUI observed by the guest. Its rollout can say a

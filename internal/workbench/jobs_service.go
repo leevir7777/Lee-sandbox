@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 func (s *Server) busy() bool { return s.jobs.snapshot().Running }

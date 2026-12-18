@@ -201,7 +201,7 @@ index 00000000..2a63432b
 +)
 +
 +func TestSocketDirKeepsASCIIPaths(t *testing.T) {
-+	for _, dir := range []string{`C:\Users\dev\.claude-cage\state\lima\a`, "/home/dev/.lima/a"} {
++	for _, dir := range []string{`C:\Users\dev\.lee-sandbox\state\lima\a`, "/home/dev/.lima/a"} {
 +		if got := socketDir(dir); got != dir {
 +			t.Errorf("%q -> %q", dir, got)
 +		}

@@ -1,6 +1,6 @@
 <!--
 请先确认已完成贡献方案审核并按 .github/CONTRIBUTING.md 的流程从最新 main 创建独立分支。
-提交插件请直接前往插件市场仓库：https://github.com/Lee-xeo/cage-plugins
+提交插件请直接前往插件市场仓库：https://github.com/leevir7777/cage-plugins
 -->
 
 ## 关联 Issue
@@ -38,7 +38,7 @@ Closes #
 
 ## 影响范围与已知限制
 
-<!-- 是否影响已有配置、个人数据（~/.claude-cage）、升级回滚或其他平台行为 -->
+<!-- 是否影响已有配置、个人数据（~/.lee-sandbox）、升级回滚或其他平台行为 -->
 
 ## 提交前自查清单
 

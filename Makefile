@@ -3,7 +3,7 @@
 # build-windows.ps1), which call into these targets.
 #
 #   make              the same as make cage
-#   make cage         _output/bin/cage, the Claude Cage backend
+#   make cage         _output/bin/cage, the Lee Sandbox backend
 #   make cage-core    the bundled proxy core that 'make cage' leaves out
 #   make limactl      Lima's own limactl from third_party/, for debugging
 #   make test         the Go tests
@@ -31,7 +31,7 @@ endif
 
 ASSETS := internal/limaembed/assets
 LDFLAGS := -s -w \
-	-X github.com/Lee-xeo/Claude-Cage/internal/version.Version=$(VERSION) \
+	-X github.com/leevir7777/Lee-sandbox/internal/version.Version=$(VERSION) \
 	-X github.com/lima-vm/lima/v2/pkg/version.Version=$(LIMA_VERSION)
 # yq only edits Lima's YAML here: without its other formats (Lua, HCL, TOML,
 # XML...), 10% smaller. Tests run with the same tags.
@@ -50,7 +50,7 @@ GO_BUILD := CGO_ENABLED=$(CGO_ENABLED) $(GO) build -trimpath -tags $(TAGS) -ldfl
 
 all: cage
 
-# Claude Cage ships a separate entry point with a mandatory proxy profile.
+# Lee Sandbox ships a separate entry point with a mandatory proxy profile.
 cage: cage-ui assets tailnet-assets
 	$(GO_BUILD) -o _output/bin/cage$(EXE) ./cmd/cage
 ifeq ($(GOOS),darwin)
@@ -114,7 +114,7 @@ assets:
 test: test-go
 
 test-go:
-	$(GO) test -tags $(TAGS) . ./cmd/... ./internal/... github.com/Lee-xeo/Claude-Cage/shared/...
+	$(GO) test -tags $(TAGS) . ./cmd/... ./internal/... github.com/leevir7777/Lee-sandbox/shared/...
 ifeq ($(GOOS)-$(CGO_ENABLED),darwin-1)
 	$(GO) test github.com/Code-Hex/vz/v3
 endif

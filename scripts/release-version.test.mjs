@@ -11,7 +11,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'cage-release-version-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   writeFileSync(join(root, 'VERSION'), '1.2.3-alpha.9\r\n');
-  writeFileSync(join(root, 'package.json'), '{"name":"claude-cage", "version": "1.2.3-alpha.9"}\n');
+  writeFileSync(join(root, 'package.json'), '{"name":"lee-sandbox", "version": "1.2.3-alpha.9"}\n');
   for (const directory of ['ui', 'www']) {
     mkdirSync(join(root, directory));
     writeFileSync(join(root, directory, 'package.json'), '{\r\n\t"name" : "fixture",\r\n\t"version": "1.2.3-alpha.9",\r\n\t"dependencies": {"same-version": "1.2.3-alpha.9"},\r\n\t"number": 900719925474099312345\r\n}\r\n');

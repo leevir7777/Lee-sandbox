@@ -2,7 +2,7 @@ package workbench
 
 import (
 	"encoding/json"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
 	"net/http/httptest"
 	"strings"
 	"testing"

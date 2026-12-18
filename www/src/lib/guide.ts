@@ -12,7 +12,7 @@ export const guideURL = (slug: string) => `${import.meta.env.BASE_URL}docs/${slu
 export function guideHTML(html: string) {
   // The same Markdown links work in the repository and under a custom website base.
   return html.replace(/(src|href)="\.\.\/\.\.\/www\/public\/([^\"]+)"/g, (_, attribute: string, asset: string) => `${attribute}="${import.meta.env.BASE_URL}${asset}"`)
-    .replaceAll('href="https://claude-cage.com/', `href="${import.meta.env.BASE_URL}`).replace(/href="([^"#]+)\.md(#[^"]*)?"/g, (original, name: string, hash = '') => {
+    .replaceAll('href="https://lee-sandbox.931200.xyz/', `href="${import.meta.env.BASE_URL}`).replace(/href="([^"#]+)\.md(#[^"]*)?"/g, (original, name: string, hash = '') => {
     const page = guidePages.find(page => page.slug === name.replace(/^\.\//, ''));
     return page ? `href="${guideURL(page.slug)}${hash}"` : original;
   });

@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
 )
 
 func TestDesktopAppInstanceIsNeutralAndStable(t *testing.T) {

@@ -63,7 +63,7 @@ func TestOnlyExplicitOwnerPolicyCanEnterFeishu(t *testing.T) {
 func TestProviderOutageQuotesOnlyRelevantProjectText(t *testing.T) {
 	refs := []source{
 		{Title: "项目维护者答复", Text: "可以为企业用户提供指导。"},
-		{Title: "打开项目", URL: "https://claude-cage.com/docs/workbench/", Text: "在项目选择窗口选中项目，点击编辑名称与文件夹，可以添加或解绑文件夹。"},
+		{Title: "打开项目", URL: "https://lee-sandbox.931200.xyz/docs/workbench/", Text: "在项目选择窗口选中项目，点击编辑名称与文件夹，可以添加或解绑文件夹。"},
 	}
 	got := referenceOnly("项目选择窗口能否解绑文件夹？", refs)
 	if !strings.Contains(got, refs[1].Text) || !strings.Contains(got, "[2]") {

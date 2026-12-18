@@ -17,10 +17,10 @@ import (
 
 	"al.essio.dev/pkg/shellescape"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/transfermeta"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/transfermeta"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 // The broker belongs to Claude Desktop, not to the VM. An unopened desktop
@@ -288,7 +288,7 @@ func (s *Server) pollAllDesktopFiles(ctx context.Context) (map[string]any, error
 			return nil, pipeErr
 		}
 		if err = cmd.Start(); err != nil {
-			return nil, usererror.Wrap("连接文件传递服务", err, "请确认 Cage 安装完整，环境已经启动；持续失败时在设置中导出诊断包。")
+			return nil, usererror.Wrap("连接文件传递服务", err, "请确认 Lee Sandbox 安装完整，环境已经启动；持续失败时在设置中导出诊断包。")
 		}
 		data, readErr = io.ReadAll(io.LimitReader(pipe, limit+64))
 		if readErr != nil || len(data) > limit+64 {
@@ -366,7 +366,7 @@ func (s *Server) guestFilesForDesktop(ctx context.Context, desktopID, target, me
 			return nil, pipeErr
 		}
 		if err = cmd.Start(); err != nil {
-			return nil, usererror.Wrap("连接文件传递服务", err, "请确认 Cage 安装完整，环境已经启动；持续失败时在设置中导出诊断包。")
+			return nil, usererror.Wrap("连接文件传递服务", err, "请确认 Lee Sandbox 安装完整，环境已经启动；持续失败时在设置中导出诊断包。")
 		}
 		data, readErr = io.ReadAll(io.LimitReader(pipe, 65537+64))
 		if readErr != nil || len(data) > 65536+64 {

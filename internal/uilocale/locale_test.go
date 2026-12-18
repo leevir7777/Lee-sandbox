@@ -48,7 +48,7 @@ func TestNativeCatalogMatchesSourceKeys(t *testing.T) {
 	// Verify every native UI string literal in macOS, Windows, and Linux shells is in native.json.
 	callRe := regexp.MustCompile(`\b(?:CageLanguage\.(?:text|format)|InterfaceLanguage\.(?:Text|Format)|ui_text|ui_format)\(\s*("(?:[^"\\]|\\.)*")`)
 	shellFiles := []string{
-		filepath.Join("..", "..", "desktop", "Cage.swift"),
+		filepath.Join("..", "..", "desktop", "Lee Sandbox.swift"),
 		filepath.Join("..", "..", "desktop", "windows", "MainWindow.cs"),
 		filepath.Join("..", "..", "desktop", "linux", "cage-desktop.c"),
 	}

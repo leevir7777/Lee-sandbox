@@ -11,7 +11,7 @@ on:
       - 'www/**'
       - 'docs/guide/**'
       - 'docs/releases/**'
-      - 'assets/claude-cage-character.png'
+      - 'assets/lee-sandbox-character.png'
       - 'assets/community-browser-check-cropped.png'
       - 'assets/community-browser-check.png'
       - 'assets/community-qq.png'

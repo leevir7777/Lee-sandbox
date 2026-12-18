@@ -9,8 +9,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/durable"
-	"github.com/Lee-xeo/Claude-Cage/shared/processid"
+	"github.com/leevir7777/Lee-sandbox/internal/durable"
+	"github.com/leevir7777/Lee-sandbox/shared/processid"
 )
 
 func processStartToken(pid int) string { return processid.StartToken(pid) }
@@ -26,7 +26,7 @@ type runningProfile struct {
 // at a different time than the record. After a reboot or crash the recorded
 // PID can be reused by an unrelated process. Records from older versions carry
 // no start time and keep the previous PID-only behavior. Where the platform
-// exposes start times, Cage can always read those of its own processes; an
+// exposes start times, Lee Sandbox can always read those of its own processes; an
 // unreadable one belongs to another account or a protected system process,
 // such as a Windows service that took over the PID after a reboot.
 func ProcessStartMatches(pid int, started string) bool {
@@ -157,7 +157,7 @@ func (c Config) CheckRunning(state string) error {
 			continue
 		}
 		if r.alive() && r.Fingerprint != c.Fingerprint() {
-			return fmt.Errorf("cage configuration changed while a VM is running; run cage stop before restarting")
+			return fmt.Errorf("cage configuration changed while a VM is running; run lee-sandbox stop before restarting")
 		}
 	}
 	return nil

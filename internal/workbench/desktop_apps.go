@@ -18,10 +18,10 @@ import (
 	"time"
 
 	"al.essio.dev/pkg/shellescape"
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 //go:embed linux-app-desktop.sh
@@ -393,7 +393,7 @@ func (s *Server) desktopApp(w http.ResponseWriter, r *http.Request) {
 	}
 	target, ok := s.desktopAppTarget(r.PathValue("plugin"), r.PathValue("app"))
 	if !ok {
-		http.Error(w, "插件未启用，或这个版本的 Cage 还不能运行它的应用", http.StatusNotFound)
+		http.Error(w, "插件未启用，或这个版本的 Lee Sandbox 还不能运行它的应用", http.StatusNotFound)
 		return
 	}
 	var size displaySize
@@ -413,7 +413,7 @@ func (s *Server) desktopApp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !s.vmRunning() {
-		http.Error(w, "请先启动 Cage 环境", 409)
+		http.Error(w, "请先启动 Lee Sandbox 环境", 409)
 		return
 	}
 	run := "/run/desktop-" + target.id
@@ -505,7 +505,7 @@ func (s *Server) changeDesktopApp(t desktopAppTarget, action string) error {
 			return err
 		}
 		if plan.unreviewedPlugin != "" {
-			_, _ = fmt.Fprintf(s.jobs.execution(), "提示：插件 %s 的当前版本或内容未经此版 Cage 审核，额外官方下载源未开放；若下载被拦截，请在插件市场更新插件或升级 Cage。\n", plan.unreviewedPlugin)
+			_, _ = fmt.Fprintf(s.jobs.execution(), "提示：插件 %s 的当前版本或内容未经此版 Lee Sandbox 审核，额外官方下载源未开放；若下载被拦截，请在插件市场更新插件或升级 Lee Sandbox。\n", plan.unreviewedPlugin)
 		}
 		script := plan.script
 		if action == "update" {

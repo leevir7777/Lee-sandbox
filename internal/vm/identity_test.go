@@ -12,9 +12,9 @@ import (
 	"github.com/lima-vm/lima/v2/pkg/limayaml"
 	"github.com/lima-vm/lima/v2/pkg/yqutil"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 )
 
 func TestLimaManualHostnameAndAccounts(t *testing.T) {

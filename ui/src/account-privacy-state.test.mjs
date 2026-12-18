@@ -17,7 +17,7 @@ const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const privateValues = ["Personal alias", "private@example.invalid"];
 const exposes = (text) => privateValues.some((value) => String(text).includes(value));
 
-test("hidden account captions keep only the Cage number", () => {
+test("hidden account captions keep only the Lee Sandbox number", () => {
   const profile = { number: 12, label: "Personal alias", email: "private@example.invalid" };
   assert.equal(accountCaption(profile, false, tr), "#12 Personal alias");
   assert.equal(accountCaption({ ...profile, label: "" }, false, tr), "#12 private@example.invalid");

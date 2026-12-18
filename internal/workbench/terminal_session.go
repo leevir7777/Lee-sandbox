@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 var errTerminalInputFull = errors.New("terminal input queue is full")

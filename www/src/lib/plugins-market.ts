@@ -1,7 +1,7 @@
-export const MARKET_INDEX_URL = 'https://raw.githubusercontent.com/Lee-xeo/cage-plugins/main/index.json';
-export const MARKET_ARCHIVE_PREFIX = 'https://raw.githubusercontent.com/Lee-xeo/cage-plugins/main/dist/';
-export const MARKET_ICON_PREFIX = 'https://raw.githubusercontent.com/Lee-xeo/cage-plugins/main/plugins/';
-export const MARKET_REPO_URL = 'https://github.com/Lee-xeo/cage-plugins';
+export const MARKET_INDEX_URL = 'https://raw.githubusercontent.com/leevir7777/cage-plugins/main/index.json';
+export const MARKET_ARCHIVE_PREFIX = 'https://raw.githubusercontent.com/leevir7777/cage-plugins/main/dist/';
+export const MARKET_ICON_PREFIX = 'https://raw.githubusercontent.com/leevir7777/cage-plugins/main/plugins/';
+export const MARKET_REPO_URL = 'https://github.com/leevir7777/cage-plugins';
 
 export interface RawMarketSource {
   project: string;

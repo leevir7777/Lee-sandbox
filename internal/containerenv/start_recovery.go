@@ -21,14 +21,14 @@ type containerScopes interface {
 var dockerIDPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
 
 // Longer than the user manager's default 90 s stop timeout, so a leftover
-// that ignores SIGTERM still reaches systemd's SIGKILL before Cage gives up.
+// that ignores SIGTERM still reaches systemd's SIGKILL before Lee Sandbox gives up.
 const scopeStopTimeout = 100 * time.Second
 
 // startExisting starts the stopped, already verified container. After a
 // kernel OOM kill, rootless Docker can leave processes in the container's own
 // systemd scope, and runc then refuses every start with "container's cgroup
 // is not empty". Only when the engine reports this exact container as exited
-// by OOM and systemd places its scope inside Cage's slice does Cage stop that
+// by OOM and systemd places its scope inside Lee Sandbox's slice does Lee Sandbox stop that
 // one scope and retry once. It never removes or recreates the container,
 // signals processes by PID, or touches any other unit.
 func (r *Runtime) startExisting(ctx context.Context, id string, log io.Writer) error {
@@ -65,15 +65,15 @@ func (r *Runtime) stopOOMScope(ctx context.Context, id, unit string) error {
 		return err
 	}
 	parent, _ := slice["ControlGroup"].(string)
-	if slice["Description"] != "Cage container "+r.identity || slice["ActiveState"] != "active" || !strings.HasPrefix(parent, "/") || path.Clean(parent) != parent || path.Base(parent) != r.resourceSlice() {
-		return fmt.Errorf("Cage 资源 slice %s 未处于预期的活动状态", r.resourceSlice())
+	if slice["Description"] != "Lee Sandbox container "+r.identity || slice["ActiveState"] != "active" || !strings.HasPrefix(parent, "/") || path.Clean(parent) != parent || path.Base(parent) != r.resourceSlice() {
+		return fmt.Errorf("Lee Sandbox 资源 slice %s 未处于预期的活动状态", r.resourceSlice())
 	}
 	scope, err := scopes.Properties(ctx, unit)
 	if err != nil {
 		return err
 	}
 	if scope["Slice"] != r.resourceSlice() || scope["ControlGroup"] != parent+"/"+unit || scope["ActiveState"] != "active" {
-		return fmt.Errorf("scope 不在 Cage 资源 slice 内或不是活动状态（slice=%v active=%v cgroup=%v）", scope["Slice"], scope["ActiveState"], scope["ControlGroup"])
+		return fmt.Errorf("scope 不在 Lee Sandbox 资源 slice 内或不是活动状态（slice=%v active=%v cgroup=%v）", scope["Slice"], scope["ActiveState"], scope["ControlGroup"])
 	}
 	// Refresh Docker's view after the systemd queries, just before the stop.
 	container, err := r.inspectContainer(ctx)

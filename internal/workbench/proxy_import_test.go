@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 func TestProxyImportAPIReportsPartialSuccessAndProtectsRefresh(t *testing.T) {
@@ -393,7 +393,7 @@ proxy-groups:
 }
 
 // #1656: before any node is selected, a subscription url cannot be downloaded
-// through the Cage proxy. The error names the host download instead of asking
+// through the Lee Sandbox proxy. The error names the host download instead of asking
 // for a source, and a Base64 share-link list from the url then imports the
 // same way as pasted content.
 func TestProxyImportURLWithoutAppliedProxyAndBase64Subscription(t *testing.T) {

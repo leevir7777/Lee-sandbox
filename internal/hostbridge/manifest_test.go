@@ -268,7 +268,7 @@ func TestLoadPluginsCanLeaveHostPluginsOut(t *testing.T) {
 func TestEngineSatisfiedEnforcesFeatureFloors(t *testing.T) {
 	floating := Manifest{
 		Kind:    KindGuest,
-		Engines: &Engines{Cage: ">=0.2.0"},
+		Engines: &Engines{Lee Sandbox: ">=0.2.0"},
 		Contributes: &Contributes{
 			Views: []View{{ID: "status", Title: "Status", Entry: "view/index.html", Presentation: ViewPresentationFloating, Width: 316, Height: 286}},
 		},
@@ -294,7 +294,7 @@ func TestEngineSatisfiedEnforcesFeatureFloors(t *testing.T) {
 	}
 	desktopApp := Manifest{
 		Kind:    KindGuest,
-		Engines: &Engines{Cage: ">=0.2.0"},
+		Engines: &Engines{Lee Sandbox: ">=0.2.0"},
 		Contributes: &Contributes{
 			DesktopApps: []DesktopApp{{ID: "demo", Title: "Demo"}},
 		},

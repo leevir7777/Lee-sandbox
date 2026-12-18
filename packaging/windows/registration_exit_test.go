@@ -25,14 +25,14 @@ func TestUpdateKeepsFilesWhenRegistrationIsIncomplete(t *testing.T) {
 		t.Fatalf("registration exit code %q collides with success or rollback", match[1])
 	}
 
-	script, err := os.ReadFile("Cage.nsi")
+	script, err := os.ReadFile("Lee Sandbox.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(script), `!include "installer-exit-codes.nsh"`) {
 		t.Fatal("the installer does not compile the shared exit code")
 	}
-	section := sectionBody(t, string(script), `Section "Cage" Main`)
+	section := sectionBody(t, string(script), `Section "Lee Sandbox" Main`)
 	registration := strings.Index(section, `InstallPhase "registering_installation"`)
 	if registration < 0 {
 		t.Fatal("missing registering_installation")
@@ -75,15 +75,15 @@ func TestUpdateKeepsFilesWhenRegistrationIsIncomplete(t *testing.T) {
 	}
 
 	for _, project := range []string{
-		"../../desktop/windows/Cage.Windows.csproj",
+		"../../desktop/windows/Lee Sandbox.Windows.csproj",
 		"../../desktop/windows.update-tests/UpdateFlow.csproj",
-		"../../desktop/windows.tests/Cage.Windows.Tests.csproj",
+		"../../desktop/windows.tests/Lee Sandbox.Windows.Tests.csproj",
 	} {
 		body, err := os.ReadFile(project)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !strings.Contains(string(body), `installer-exit-codes.nsh" LogicalName="Cage.InstallerExitCodes.nsh"`) {
+		if !strings.Contains(string(body), `installer-exit-codes.nsh" LogicalName="Lee Sandbox.InstallerExitCodes.nsh"`) {
 			t.Fatalf("%s does not embed the shared exit code", project)
 		}
 	}

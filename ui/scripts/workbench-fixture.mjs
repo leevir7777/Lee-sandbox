@@ -57,7 +57,7 @@ export async function createWorkbench({
     accountPassword: "fixture-password",
     failAccountSave: false,
     settings: {
-      workspace: "/Users/shihao/.claude-cage-workspace",
+      workspace: "/Users/shihao/.lee-sandbox-workspace",
       browser_home_url: "https://www.bing.com/",
       dns_url: "https://cloudflare-dns.com/dns-query",
       timezone: "Asia/Shanghai",
@@ -69,9 +69,9 @@ export async function createWorkbench({
       exit_policy: { mode: "dynamic", scope: "country", country_code: "US" },
     },
     status: {
-      environment_directory: "/Users/shihao/.claude-cage-workspace",
+      environment_directory: "/Users/shihao/.lee-sandbox-workspace",
       environment_workspace: true,
-      projects: ["/Users/shihao/.claude-cage-workspace"],
+      projects: ["/Users/shihao/.lee-sandbox-workspace"],
       ready: false,
       vm_running: false,
       keyboard: "mac",
@@ -262,7 +262,7 @@ export async function createWorkbench({
           if (!state.status.projects.includes(body.workspace))
             state.status.projects.push(body.workspace);
           state.status.environment_workspace = body.workspace.endsWith(
-            "/.claude-cage-workspace",
+            "/.lee-sandbox-workspace",
           );
         }
       }
@@ -275,7 +275,7 @@ export async function createWorkbench({
       result = { id };
     } else if (path === "/start") {
       state.status.job = { id: "start", kind: "start", running: false };
-      state.settings.workspace = "/Users/shihao/.claude-cage-workspace";
+      state.settings.workspace = "/Users/shihao/.lee-sandbox-workspace";
       state.status.environment_workspace = true;
       state.status.ready = true;
       state.status.vm_running = true;
@@ -401,7 +401,7 @@ export async function createWorkbench({
   });
   if (beforeNavigate) await beforeNavigate(page, state);
   await page.goto(url || process.env.CAGE_UI_URL || "http://127.0.0.1:5198");
-  if (waitForReady && !startupFailure && !state.status.vm_running && clientContext.mode !== "none") await page.getByRole("heading", { name: state.initialization.required ? state.initialization.started ? "安装并检查客机环境" : "为 Cage 准备独立环境" : /^(先启动 Cage 环境|Claude Cage)$/ }).waitFor();
+  if (waitForReady && !startupFailure && !state.status.vm_running && clientContext.mode !== "none") await page.getByRole("heading", { name: state.initialization.required ? state.initialization.started ? "安装并检查客机环境" : "为 Cage 准备独立环境" : /^(先启动 Cage 环境|Lee Sandbox)$/ }).waitFor();
   return { browser, context, page, state, errors };
 }
 

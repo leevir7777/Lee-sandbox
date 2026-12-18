@@ -36,15 +36,15 @@ import (
 	"github.com/mattn/go-isatty"
 	"github.com/sirupsen/logrus"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/durable"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/limaembed"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
-	"github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/durable"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/limaembed"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 )
 
 // Lima runs VMs with the Lima built into agent-vm, as limactl's commands

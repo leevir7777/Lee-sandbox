@@ -1,4 +1,4 @@
-module github.com/Lee-xeo/Claude-Cage
+module github.com/leevir7777/Lee-sandbox
 
 go 1.26.10
 
@@ -7,7 +7,7 @@ go 1.26.10
 // agent-vm: releases ship binaries.
 replace (
 	github.com/Code-Hex/vz/v3 => ./third_party/vz
-	github.com/Lee-xeo/Claude-Cage/shared => ./shared
+	github.com/leevir7777/Lee-sandbox/shared => ./shared
 	github.com/containers/gvisor-tap-vsock => ./third_party/gvisor-tap-vsock
 	github.com/lima-vm/lima/v2 => ./third_party/lima
 	github.com/lima-vm/sshocker => ./third_party/sshocker
@@ -21,7 +21,7 @@ tool (
 
 require (
 	al.essio.dev/pkg/shellescape v1.6.1
-	github.com/Lee-xeo/Claude-Cage/shared v0.0.0
+	github.com/leevir7777/Lee-sandbox/shared v0.0.0
 	github.com/containerd/continuity v0.5.0
 	github.com/coreos/go-semver v0.3.1
 	github.com/docker/go-units v0.5.0

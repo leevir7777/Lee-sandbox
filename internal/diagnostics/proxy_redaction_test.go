@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 const proxyFailure = `time="2026-11-14T10:20:30+08:00" level=warning msg="[TCP] dial CAGE (match Match/) 192.0.2.8:63839 --> api.github.com:443 error: static.example-provider.io:1337 connect error: dns resolve failed: context deadline exceeded"`
@@ -25,12 +25,12 @@ func TestRedactBacktickQuotedLimaSocketPaths(t *testing.T) {
 	const prefix = "Error: instance name `base-building` too long: `"
 	const suffix = "` must be less than UNIX_PATH_MAX=108 characters, but is 175"
 	for _, path := range []string{
-		`C:\Users\Test User\Cage\state\lima\base-building\ssh.sock.1234`,
-		`C:/Users/Test User/Cage/state/lima/base-building/ssh.sock.1234`,
-		`\\example\share\Test User\Cage\state\lima\base-building\ssh.sock.1234`,
-		"/Users/alice/Cage Data/state/lima/base-building/ssh.sock.1234",
-		"/home/alice/Cage Data/state/lima/base-building/ssh.sock.1234",
-		"/data/alice's Cage:work/state/lima/base-building/ssh.sock.1234",
+		`C:\Users\Test User\Lee Sandbox\state\lima\base-building\ssh.sock.1234`,
+		`C:/Users/Test User/Lee Sandbox/state/lima/base-building/ssh.sock.1234`,
+		`\\example\share\Test User\Lee Sandbox\state\lima\base-building\ssh.sock.1234`,
+		"/Users/alice/Lee Sandbox Data/state/lima/base-building/ssh.sock.1234",
+		"/home/alice/Lee Sandbox Data/state/lima/base-building/ssh.sock.1234",
+		"/data/alice's Lee Sandbox:work/state/lima/base-building/ssh.sock.1234",
 	} {
 		got := Redact(prefix + path + suffix)
 		if want := prefix + "[home path]" + suffix; got != want || Redact(got) != want {
@@ -39,7 +39,7 @@ func TestRedactBacktickQuotedLimaSocketPaths(t *testing.T) {
 	}
 }
 
-const setupHint = "run 'cage agent call network.check --wait 5m' Locale=en_US.UTF-8"
+const setupHint = "run 'lee-sandbox agent call network.check --wait 5m' Locale=en_US.UTF-8"
 
 func TestRedactProxyAddresses(t *testing.T) {
 	for _, tc := range []struct{ input, want string }{
@@ -51,7 +51,7 @@ func TestRedactProxyAddresses(t *testing.T) {
 		{"writing lima.yaml and setup.sh", "writing lima.yaml and setup.sh"},
 		{"panic at main.go:699", "panic at main.go:699"},
 		{"dial setup.sh and main.go:699", "dial [host] and [host]"},
-		{"cage agent call network.check.example:80 then proxy.select:443", "cage agent call [host] then [host]"},
+		{"lee-sandbox agent call network.check.example:80 then proxy.select:443", "lee-sandbox agent call [host] then [host]"},
 		{"worker.network.check en_US.UTF-8:443 en_US.UTF-8.example", "[host] [host] [host]"},
 		{"writing setup.sh.example at https://lima.yaml/secret", "writing [host] at [url]"},
 		{"static.example-provider.io:1337 api.github.com", "[host] [host]"},

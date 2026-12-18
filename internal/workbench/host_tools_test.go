@@ -19,8 +19,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func TestHostToolDirsListsTheCurrentProjectFirst(t *testing.T) {
@@ -259,7 +259,7 @@ func TestMarketViewKeepsListingAttribution(t *testing.T) {
 	s.hostMarket.entries = []hostbridge.MarketEntry{
 		{
 			Name:   "official",
-			Author: &hostbridge.MarketAuthor{Name: "Lee-xeo", Official: true},
+			Author: &hostbridge.MarketAuthor{Name: "leevir7777", Official: true},
 			I18n:   map[string]hostbridge.LocalizedText{"zh-CN": {DisplayName: "官方插件", Description: "官方说明"}},
 		},
 		{Name: "community", Author: &hostbridge.MarketAuthor{Name: "Lin"}},
@@ -448,7 +448,7 @@ func TestMarketFloatingViewFloorRejectsUpdateBeforeDownload(t *testing.T) {
 		Version:     "0.2.0",
 		Kind:        hostbridge.KindGuest,
 		Permissions: []string{},
-		Engines:     &hostbridge.Engines{Cage: ">=0.2.0"},
+		Engines:     &hostbridge.Engines{Lee Sandbox: ">=0.2.0"},
 		Contributes: &hostbridge.Contributes{
 			Views: []hostbridge.View{{
 				ID:           "status",

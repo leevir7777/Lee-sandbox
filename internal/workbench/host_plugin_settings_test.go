@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
 )
 
 func installSettingsPlugin(t *testing.T, s *Server, kind string) hostbridge.Manifest {

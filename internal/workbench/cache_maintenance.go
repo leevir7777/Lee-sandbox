@@ -13,7 +13,7 @@ import (
 
 	"al.essio.dev/pkg/shellescape"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 //go:embed cache_maintenance.py

@@ -3,7 +3,7 @@ package appupdate
 import (
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate/catalog"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate/catalog"
 )
 
 func TestPlatformReleaseNeverInstallsAnotherPlatform(t *testing.T) {

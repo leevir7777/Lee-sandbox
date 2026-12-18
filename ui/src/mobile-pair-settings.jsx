@@ -147,7 +147,7 @@ export function MobilePairSettings({ relay, savedRelay, onChange, onConfirm, onO
       </div>
       <section className="remote-pair-card" aria-label={tr("手机配对")}>
         <h4>
-          {paired ? tr("已配对设备") : tr("用手机连接 Cage")}
+          {paired ? tr("已配对设备") : tr("用手机连接 Lee Sandbox")}
           {paired && (
             <span className="remote-pair-count">
               {devices.length}/{maxDevices}
@@ -167,7 +167,7 @@ export function MobilePairSettings({ relay, savedRelay, onChange, onConfirm, onO
                   ) : mobileAccessBlocked ? (
                     <span>{tr("当前账户模式暂不支持手机访问，请在「设置 → 账户」设置密码或开启「记住登录」后重新连接。")}</span>
                   ) : (
-                    <span>{tr("型号待获取，请更新手机端 Cage 后重新连接。")}</span>
+                    <span>{tr("型号待获取，请更新手机端 Lee Sandbox 后重新连接。")}</span>
                   )}
                 </div>
                 <button type="button" disabled={busy} onClick={() => remove(item)}>
@@ -186,7 +186,7 @@ export function MobilePairSettings({ relay, savedRelay, onChange, onConfirm, onO
           <p role="status">{tr("在手机上点「重新连接」即可打开工作台。")}</p>
         ) : (
           <p className="remote-pair-instruction">
-            {tr("打开手机 Cage，选择「连接电脑」，用「扫码连接」扫描二维码，或选择「使用配对码」粘贴电脑上复制的配对码。")}
+            {tr("打开手机 Lee Sandbox，选择「连接电脑」，用「扫码连接」扫描二维码，或选择「使用配对码」粘贴电脑上复制的配对码。")}
           </p>
         )}
         {paired && power?.active && <p className="note">{tr("已配对手机正在让主机保持唤醒，屏幕可正常熄灭。")}</p>}
@@ -283,7 +283,7 @@ export function MobilePairSettings({ relay, savedRelay, onChange, onConfirm, onO
                 setCode(null);
               }}
             >
-              {tr("Cage 官方中继")}
+              {tr("Lee Sandbox 官方中继")}
             </button>
             <button
               type="button"

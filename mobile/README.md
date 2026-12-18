@@ -2,7 +2,7 @@
 
 手机 Cage 是远程客户端。点首页中央的「连接电脑」，用二维码或配对码连接主机，即可查看项目、接续 Claude Code 会话和处理工具审批。配对后还可在手机上操作主机里的浏览器和 Claude Desktop。代理、时区和语言在远程主机的 Cage 中设置。右上角的设置提供主题和电脑连接选项。
 
-Android arm64 APK 可从[官网下载入口](https://claude-cage.com/#download)获取，支持 Android 8.0+。iOS 17+ 设备版由用户通过 Xcode 在本地构建并签名安装。
+Android arm64 APK 可从[官网下载入口](https://lee-sandbox.931200.xyz/#download)获取，支持 Android 8.0+。iOS 17+ 设备版由用户通过 Xcode 在本地构建并签名安装。
 
 Android 界面支持简体中文和俄语，默认跟随系统语言。Android 13 及以上也可在系统的应用语言设置中单独为 Cage 选择语言。手机的界面语言只影响本机显示。
 
@@ -22,7 +22,7 @@ bash mobile/build.sh ios
 open mobile/ios/CageMobile.xcodeproj
 ```
 
-命令会生成 `mobile/.build/ios/Cagemobile.xcframework` 和未签名的设备构建。在 Xcode 选择 `CageMobile` scheme 和自己的开发团队，若使用个人团队（Personal Team）或其他外部团队，需同时把 `CAGE_APP_ID` / Bundle Identifier 改成自己团队下唯一的反向域名标识（默认 `io.github.lee-xeo.claude-cage.mobile` 已被上游团队占用）；连接 iPhone，按系统提示启用开发者模式，再通过 Run 签名安装。
+命令会生成 `mobile/.build/ios/Cagemobile.xcframework` 和未签名的设备构建。在 Xcode 选择 `CageMobile` scheme 和自己的开发团队，若使用个人团队（Personal Team）或其他外部团队，需同时把 `CAGE_APP_ID` / Bundle Identifier 改成自己团队下唯一的反向域名标识（默认 `io.github.leevir7777.lee-sandbox.mobile` 已被上游团队占用）；连接 iPhone，按系统提示启用开发者模式，再通过 Run 签名安装。
 
 导出开发 IPA 前，先在 Xcode 的“设置 → 账户”中登录团队的 Apple ID，并确认钥匙串中有可用的 Apple Development 证书。如果这台 iPhone 尚未在团队注册，在 Xcode 中将它选为运行目标，按提示完成注册。然后将下面的 `TEAM_ID` 替换为自己的十位 Apple Team ID；使用个人团队或其他非上游团队时，附加第三个参数 `BUNDLE_ID` 或设置环境变量 `CAGE_APP_ID` 指定唯一的 Bundle ID（如 `com.example.cage`），两者同时指定时以命令参数为准。
 

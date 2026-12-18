@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/durable"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/durable"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // Dir is the state folder.

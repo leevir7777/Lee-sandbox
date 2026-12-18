@@ -17,8 +17,8 @@ import (
 
 	"github.com/pkg/sftp"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
 )
 
 // Exercise the real HTTP Upgrade and file protocol with a deliberately

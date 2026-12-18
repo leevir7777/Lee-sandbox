@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/clipboardfiles"
-	"github.com/Lee-xeo/Claude-Cage/internal/transfermeta"
+	"github.com/leevir7777/Lee-sandbox/internal/clipboardfiles"
+	"github.com/leevir7777/Lee-sandbox/internal/transfermeta"
 )
 
 func WriteClipboardArchive(output io.Writer, paths []string, options ...transfermeta.Options) error {

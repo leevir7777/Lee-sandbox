@@ -10,14 +10,14 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/agentcli/command"
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestos"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/workbench"
+	"github.com/leevir7777/Lee-sandbox/internal/agentcli/command"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/guestos"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/workbench"
 )
 
 // Main is the full application's agent. Only this binary can initialize,
@@ -107,7 +107,7 @@ func environmentCheck(state json.RawMessage) (code, status, next string) {
 	return "environment_ready", "ok", ""
 }
 
-// inspectHost is the same read-only probe as cage agent host.inspect. Tests
+// inspectHost is the same read-only probe as lee-sandbox agent host.inspect. Tests
 // replace it to cover every host outcome on one platform.
 var inspectHost = guestos.Inspect
 
@@ -134,14 +134,14 @@ func hostVirtualizationCheck(ctx context.Context, profile string) map[string]any
 		return check("host_virtualization_ready", "ok", "", r.Detail)
 	case r.Undetermined:
 		return check("host_virtualization_unknown", "unknown", "host.inspect",
-			r.Detail+" 当前上下文无法确认本机虚拟化，这不是主机不支持的结论；请在宿主普通终端运行 cage agent host.inspect 复核。")
+			r.Detail+" 当前上下文无法确认本机虚拟化，这不是主机不支持的结论；请在宿主普通终端运行 lee-sandbox agent host.inspect 复核。")
 	default:
 		detail := r.Detail
 		if detail == "" {
 			detail = "本机虚拟化检查未通过。"
 		}
 		return check("host_virtualization_unavailable", "blocked", "fix_host_virtualization",
-			detail+"\nCage 不会修改系统功能或启动设置；按上述说明由用户或管理员处理并重启后，重新运行 cage agent doctor。")
+			detail+"\nLee Sandbox 不会修改系统功能或启动设置；按上述说明由用户或管理员处理并重启后，重新运行 lee-sandbox agent doctor。")
 	}
 }
 

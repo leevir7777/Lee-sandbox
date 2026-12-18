@@ -16,7 +16,7 @@ const shaPattern = /^[0-9a-f]{40}$/;
 const platforms = ['macos', 'macos-intel', 'windows', 'linux'];
 
 function checkContext(context) {
-  if (context.repository !== 'Lee-xeo/Claude-Cage' || !shaPattern.test(context.sourceSha) || !/^\d+$/.test(context.runId) || context.defaultBranch !== 'main') {
+  if (context.repository !== 'leevir7777/Lee-sandbox' || !shaPattern.test(context.sourceSha) || !/^\d+$/.test(context.runId) || context.defaultBranch !== 'main') {
     throw new Error('Invalid release repository, source commit, run ID or default branch.');
   }
 }

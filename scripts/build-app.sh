@@ -10,7 +10,7 @@ case "$(uname -m)" in
   x86_64) native_goarch=amd64 ;;
   *) printf 'Unsupported Mac architecture: %s\n' "$(uname -m)" >&2; exit 1 ;;
 esac
-bundle_id=io.github.lee-xeo.claude-cage
+bundle_id=io.github.leevir7777.lee-sandbox
 app_name=Cage
 if [[ "${1:-}" == --intel-macos-test ]]; then
   [[ $(uname -m) == x86_64 ]] || { echo 'Intel test packages require an Intel Mac.' >&2; exit 2; }
@@ -214,7 +214,7 @@ if [[ "${1:-}" == --install ]]; then
   printf 'Installed: %s\n' "$app_destination"
   node scripts/cleanup-apps.mjs --keep "$app_destination" \
     --root "$build_output" --root "$PWD/_output" --root "$HOME/Applications" \
-    --root /Applications --root "$HOME/.claude-cage-validation"
+    --root /Applications --root "$HOME/.lee-sandbox-validation"
 else
   printf 'Built: %s\n' "$app_destination"
   if [[ -z "${CAGE_BUILD_OUTPUT:-}" && "${1:-}" != --intel-macos-test ]]; then

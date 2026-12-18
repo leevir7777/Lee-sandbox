@@ -15,7 +15,7 @@ import (
 // have to be marked before each instruction, and a silent run without
 // /DIAGNOSTICS= still has to leave the same JSON record.
 func TestSilentInstallerDistinguishesUnpackFromUninstaller(t *testing.T) {
-	source, err := os.ReadFile("Cage.nsi")
+	source, err := os.ReadFile("Lee Sandbox.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -35,7 +35,7 @@ func TestSilentInstallerDistinguishesUnpackFromUninstaller(t *testing.T) {
 		t.Fatal("diagnostic record no longer reports phase, status, and helperExit")
 	}
 
-	section := sectionBody(t, text, `Section "Cage" Main`)
+	section := sectionBody(t, text, `Section "Lee Sandbox" Main`)
 	unpack := strings.Index(section, `StrCpy $HelperExit "unpack_files"`)
 	fileWindows := strings.Index(section, `File /r "${APP_DIR}\*"`)
 	fileUnix := strings.Index(section, `File /r "${APP_DIR}/*"`)
@@ -71,11 +71,11 @@ func TestSilentInstallerDistinguishesUnpackFromUninstaller(t *testing.T) {
 // #1646: the isolated Windows installer fixture checks the actual error codes.
 // Keep that result in the real installer's silent diagnostic, before Abort.
 func TestInstallerReportsStagingFailure(t *testing.T) {
-	source, err := os.ReadFile("Cage.nsi")
+	source, err := os.ReadFile("Lee Sandbox.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
-	main := sectionBody(t, string(source), `Section "Cage" Main`)
+	main := sectionBody(t, string(source), `Section "Lee Sandbox" Main`)
 	_, main, ok := strings.Cut(main, `InstallPhase "creating_staging_directory"`)
 	failure, _, abort := strings.Cut(main, `Abort "$(CageSetupStage) ($CageStageError)"`)
 	if !ok || !abort || !strings.Contains(failure, `StrCpy $HelperExit "cannot_create_staging_directory/$CageStageError"`) ||
@@ -90,11 +90,11 @@ func TestInstallerReportsStagingFailure(t *testing.T) {
 // code was discarded. Files stay in place; the diagnostic must name the
 // registration failure instead of reporting overall success.
 func TestRegistrationFailureIsNotReportedAsSuccess(t *testing.T) {
-	source, err := os.ReadFile("Cage.nsi")
+	source, err := os.ReadFile("Lee Sandbox.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
-	section := sectionBody(t, string(source), `Section "Cage" Main`)
+	section := sectionBody(t, string(source), `Section "Lee Sandbox" Main`)
 	phase := strings.Index(section, `InstallPhase "registering_installation"`)
 	completed := strings.Index(section, `InstallPhase "completed"`)
 	if phase < 0 || completed < phase {
@@ -165,12 +165,12 @@ func TestRegistrationFailureIsNotReportedAsSuccess(t *testing.T) {
 
 // Issue #1539: an update to 0.2.5 stopped at checking_destination with
 // application_file_in_use while another process held the bundled
-// resources\runtime\qemu\qemu-system-x86_64.exe. Cage's VMs were already
-// stopped, yet the only advice was to stop Cage. The record and the abort text
+// resources\runtime\qemu\qemu-system-x86_64.exe. Lee Sandbox's VMs were already
+// stopped, yet the only advice was to stop Lee Sandbox. The record and the abort text
 // now name the known relative image; the probe cannot identify an owner, so no
 // process is named, and the three-field record is unchanged otherwise.
 func TestBusyApplicationImageIsReported(t *testing.T) {
-	source, err := os.ReadFile("Cage.nsi")
+	source, err := os.ReadFile("Lee Sandbox.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -266,7 +266,7 @@ func TestBusyApplicationImageIsReported(t *testing.T) {
 		}
 	}
 
-	section := sectionBody(t, text, `Section "Cage" Main`)
+	section := sectionBody(t, text, `Section "Lee Sandbox" Main`)
 	recheck := strings.Index(section, `!insertmacro InstallPhase "rechecking_running_application"`)
 	probeAgain := strings.Index(section, "!insertmacro ProbeApplicationStopped")
 	inUse := strings.Index(section, `StrCpy $HelperExit "application_file_in_use"`)
@@ -292,7 +292,7 @@ func TestBusyApplicationImageIsReported(t *testing.T) {
 	for _, line := range strings.Split(string(languages), "\n") {
 		if strings.HasPrefix(line, "LangString CageSetupStop ") {
 			stops++
-			if strings.Count(line, "$BusyImage") != 1 || !strings.Contains(line, "Cage") {
+			if strings.Count(line, "$BusyImage") != 1 || !strings.Contains(line, "Lee Sandbox") {
 				t.Fatalf("CageSetupStop must name the busy image once: %s", line)
 			}
 		}

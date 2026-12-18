@@ -20,68 +20,68 @@ import (
 	"syscall"
 	"time"
 
-	agentvm "github.com/Lee-xeo/Claude-Cage"
+	agentvm "github.com/leevir7777/Lee-sandbox"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate/managed"
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/cli"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/uilocale"
-	"github.com/Lee-xeo/Claude-Cage/internal/workbench"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate/managed"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cli"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/hostproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/uilocale"
+	"github.com/leevir7777/Lee-sandbox/internal/workbench"
 )
 
-const help = `Claude Cage — local isolated Claude development
+const help = `Lee Sandbox — local isolated Claude development
 
-cage               Show this command overview
-cage claude [args...]   Run Claude Code with the default account in the current
+lee-sandbox               Show this command overview
+lee-sandbox claude [args...]   Run Claude Code with the default account in the current
                    project. Pass Claude prompts, options and subcommands directly.
-                   git diff | cage claude -p "Review this diff" --output-format json
-                   --cage-close-on-disconnect, given first, ends this interactive
+                   git diff | lee-sandbox claude -p "Review this diff" --output-format json
+                   --lee-sandbox-close-on-disconnect, given first, ends this interactive
                    session when the terminal disconnects instead of keeping it
                    for the workbench
-cage <name> [args...]   Use the named Cage account for this invocation.
-                   Example: cage sarah -p "Review this project"
+lee-sandbox <name> [args...]   Use the named Lee Sandbox account for this invocation.
+                   Example: lee-sandbox sarah -p "Review this project"
                    Project invocations share the current folder automatically.
-cage start         Start Cage in the background and wait for its local environment
+lee-sandbox start         Start Lee Sandbox in the background and wait for its local environment
                    --reset re-clones the VM; files and logins on its disk are lost
                    A project share that unmounted while the environment is
                    still running is remounted by restarting that VM: start
-                   asked for a usable environment. cage run does not do this
+                   asked for a usable environment. lee-sandbox run does not do this
                    unless a terminal confirms or --repair is passed.
-cage status        Show the state of the background service and the environment
-cage account list  Show account numbers, stable IDs, names, Claude emails and status
-cage account use SELECTOR|auto    Select a default CLI account or use workbench scheduling
-cage account run SELECTOR [--] ARGS   Use an account just for this invocation
-cage account rename SELECTOR NAME     Change the local name used by cage <name>
-cage restart       Restart the local Cage service and environment using the existing disk
+lee-sandbox status        Show the state of the background service and the environment
+lee-sandbox account list  Show account numbers, stable IDs, names, Claude emails and status
+lee-sandbox account use SELECTOR|auto    Select a default CLI account or use workbench scheduling
+lee-sandbox account run SELECTOR [--] ARGS   Use an account just for this invocation
+lee-sandbox account rename SELECTOR NAME     Change the local name used by lee-sandbox <name>
+lee-sandbox restart       Restart the local Lee Sandbox service and environment using the existing disk
                    Running tasks are interrupted.
-cage update [--check] [--yes]   Update the installed Cage application
+lee-sandbox update [--check] [--yes]   Update the installed Lee Sandbox application
                    --check only checks for a release. --yes confirms installation.
-                   Save your work and run cage stop yourself if the environment is in use.
-cage update-tools  Update the tools installed inside the environment
-cage install-cli   Install the terminal command for this user
-cage desktop       Open the unified Cage workbench (desktop launcher)
-cage agent         Discover and use the versioned, JSON-only external Agent interface
-cage serve         Run the private localhost control service in the foreground
-cage server-entry --json  Issue a private SSH remote connection entry
-cage container-configure --json  Configure a Linux container from JSON stdin
-cage init          Create a private profile; add and select nodes in Cage settings
-cage check         Verify proxy transport (no VM required)
-cage guest-os --json  Check host prerequisites for a same-system guest
-cage proxy-start   Start Cage's bundled proxy core with the applied node
-cage proxy-stop    Stop Cage's core and close external networking
-cage setup         Build the isolated base VM through the specified proxy
-cage up            Open or bring forward the Cage desktop window
-cage login         Sign in to your Claude account in Cage's browser for Claude Code
+                   Save your work and run lee-sandbox stop yourself if the environment is in use.
+lee-sandbox update-tools  Update the tools installed inside the environment
+lee-sandbox install-cli   Install the terminal command for this user
+lee-sandbox desktop       Open the unified Lee Sandbox workbench (desktop launcher)
+lee-sandbox agent         Discover and use the versioned, JSON-only external Agent interface
+lee-sandbox serve         Run the private localhost control service in the foreground
+lee-sandbox server-entry --json  Issue a private SSH remote connection entry
+lee-sandbox container-configure --json  Configure a Linux container from JSON stdin
+lee-sandbox init          Create a private profile; add and select nodes in Lee Sandbox settings
+lee-sandbox check         Verify proxy transport (no VM required)
+lee-sandbox guest-os --json  Check host prerequisites for a same-system guest
+lee-sandbox proxy-start   Start Lee Sandbox's bundled proxy core with the applied node
+lee-sandbox proxy-stop    Stop Lee Sandbox's core and close external networking
+lee-sandbox setup         Build the isolated base VM through the specified proxy
+lee-sandbox up            Open or bring forward the Lee Sandbox desktop window
+lee-sandbox login         Sign in to your Claude account in Lee Sandbox's browser for Claude Code
                    --reset re-clones the VM before Claude sign-in; files and logins on its disk are lost
-cage access        Inspect legacy viewer credentials (diagnostics only)
-cage shell         Open a shell in the shared environment
-cage run COMMAND   Execute a command in the shared environment: from the current
+lee-sandbox access        Inspect legacy viewer credentials (diagnostics only)
+lee-sandbox shell         Open a shell in the shared environment
+lee-sandbox run COMMAND   Execute a command in the shared environment: from the current
                    directory's place when it is in a shared project, otherwise
                    from the environment directory (with a notice on stderr).
                    --here requires the current directory (asks before sharing
@@ -91,15 +91,15 @@ cage run COMMAND   Execute a command in the shared environment: from the current
                    asks before stopping it to remount the share. --repair does
                    so without asking. With no terminal and without --repair,
                    the command fails and the environment keeps running
-cage stop          Stop the local environment, its tasks, proxy and background service
-cage list          List this cage profile's VMs
-cage doctor        Diagnose the VM
-cage diagnostics --json PATH.zip   Export a redacted diagnostic bundle
-cage version       Print this build's version. --min VERSION fails if older
-cage licenses      Print third-party license notices
+lee-sandbox stop          Stop the local environment, its tasks, proxy and background service
+lee-sandbox list          List this lee-sandbox profile's VMs
+lee-sandbox doctor        Diagnose the VM
+lee-sandbox diagnostics --json PATH.zip   Export a redacted diagnostic bundle
+lee-sandbox version       Print this build's version. --min VERSION fails if older
+lee-sandbox licenses      Print third-party license notices
 
-Configuration: ~/.claude-cage/config.json (override CLAUDE_CAGE_CONFIG).
-Each configuration directory is an independent cage profile.
+Configuration: ~/.lee-sandbox/config.json (override CLAUDE_CAGE_CONFIG).
+Each configuration directory is an independent lee-sandbox profile.
 Project commands share their current folder. Management commands do not.
 `
 
@@ -119,7 +119,7 @@ func main() {
 func run() int {
 	hostproxy.CaptureEnvironment()
 	// Apply this before desktop/serve dispatch: the control service and every
-	// child process must keep Cage's isolation even when launched from a shell
+	// child process must keep Lee Sandbox's isolation even when launched from a shell
 	// configured to relax agent-vm's protections.
 	for _, name := range []string{
 		"AGENT_VM_UNSAFE_OPEN_NETWORK",
@@ -128,10 +128,10 @@ func run() int {
 		os.Unsetenv(name)
 	}
 	// The shared commands otherwise name agent-vm and suggest its installer.
-	cli.Command = "claude-cage"
-	cli.UpdateHint = "run 'cage update' to update Cage"
+	cli.Command = "lee-sandbox"
+	cli.UpdateHint = "run 'lee-sandbox update' to update Lee Sandbox"
 	// --reset deletes the environment's disk with the user's files and logins.
-	cli.StaleBaseHint = "提示：Cage 的基础镜像比当前环境新。当前环境的磁盘会保留，不需要重建；请在 Cage 的“设置 > 环境与恢复”中更新环境组件或环境工具，也可以运行 cage update-tools。"
+	cli.StaleBaseHint = "提示：Lee Sandbox 的基础镜像比当前环境新。当前环境的磁盘会保留，不需要重建；请在 Lee Sandbox 的“设置 > 环境与恢复”中更新环境组件或环境工具，也可以运行 lee-sandbox update-tools。"
 	args, namedAccount, err := cageArgs(os.Args[1:])
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -159,7 +159,7 @@ func run() int {
 	if args[0] == "up" && len(args) != 1 {
 		fmt.Fprintln(os.Stderr, "Usage: cage up")
 		if slices.Contains(args[1:], "--reset") {
-			fmt.Fprintln(os.Stderr, "To rebuild the VM, use cage start --reset. Files and logins on its disk will be lost.")
+			fmt.Fprintln(os.Stderr, "To rebuild the VM, use lee-sandbox start --reset. Files and logins on its disk will be lost.")
 		}
 		return 2
 	}
@@ -209,7 +209,7 @@ func run() int {
 	path := os.Getenv(cage.ConfigEnv)
 	if path == "" {
 		home, _ := os.UserHomeDir()
-		path = filepath.Join(home, ".claude-cage", "config.json")
+		path = filepath.Join(home, ".lee-sandbox", "config.json")
 	}
 	path, err = filepath.Abs(path)
 	if err != nil {
@@ -551,7 +551,7 @@ func run() int {
 			if err := openWorkbench(entry.URL); err != nil {
 				return fail(err)
 			}
-			fmt.Println("Cage workbench opened.")
+			fmt.Println("Lee Sandbox workbench opened.")
 		}
 		return 0
 	}
@@ -731,7 +731,7 @@ func startEnvironment(args []string, stdio cli.IO, invoke func([]string, cli.IO)
 	if err := startServices(); err != nil {
 		return fail(err)
 	}
-	fmt.Fprintln(stdio.Stdout, "Cage local services are ready. External networking requires workbench verification.")
+	fmt.Fprintln(stdio.Stdout, "Lee Sandbox local services are ready. External networking requires workbench verification.")
 	return 0
 }
 
@@ -774,7 +774,7 @@ func requireWorkbenchTools(args []string) []string {
 }
 
 // Commands whose remaining arguments belong to a program in the environment,
-// such as `cage run ls -h`, or that answer --help themselves.
+// such as `lee-sandbox run ls -h`, or that answer --help themselves.
 var helpPassthrough = map[string]bool{
 	"agent": true, "run": true, "shell": true, "sh": true, "claude": true, "code": true,
 	"opencode": true, "codex": true, "vibe": true, "pi": true,
@@ -924,7 +924,7 @@ func verifyVMAssets(mktemp func(string, string) (string, error), writeShare func
 	dir, err := mktemp("", "cage-vm-assets-")
 	if err != nil {
 		if errors.Is(err, os.ErrPermission) {
-			return fmt.Errorf("%w (ensure TEMP/TMP points to a writable directory; on Windows, executables built in a Low Mandatory Level / sandboxed checkout directory cannot write to %%TEMP%% — move the repository to a normal local directory such as C:\\src\\Claude-Cage)", err)
+			return fmt.Errorf("%w (ensure TEMP/TMP points to a writable directory; on Windows, executables built in a Low Mandatory Level / sandboxed checkout directory cannot write to %%TEMP%% — move the repository to a normal local directory such as C:\\src\\Lee-sandbox)", err)
 		}
 		return err
 	}

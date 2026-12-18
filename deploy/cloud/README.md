@@ -39,14 +39,14 @@ Ubuntu 24.04 等系统的 [AppArmor 策略](https://documentation.ubuntu.com/sec
 
 服务器启用 AppArmor、安装了 `/etc/apparmor.d/fusermount3`，且没有相应的 `disable` 或 `force-complain` 标记时，下载目录和服务器项目使用容器内的 `mount.fuse3` 挂载。文件共享进程以普通用户运行，挂载保留 `nodev,nosuid` 限制。Cage 不修改服务器的 AppArmor 规则。
 
-每个用户的数据根默认为 `~/.claude-cage`。容器引擎的数据固定在 `~/.claude-cage/container-engine/data`，与版本号和可执行文件目录分开。显式使用其他 `CLAUDE_CAGE_CONFIG` 时，须同步修改两个用户服务中的绝对配置路径和引擎数据根；后续升级继续使用同一组路径。
+每个用户的数据根默认为 `~/.lee-sandbox`。容器引擎的数据固定在 `~/.lee-sandbox/container-engine/data`，与版本号和可执行文件目录分开。显式使用其他 `CLAUDE_CAGE_CONFIG` 时，须同步修改两个用户服务中的绝对配置路径和引擎数据根；后续升级继续使用同一组路径。
 
 ## 准备独立的 rootless 引擎
 
 [runtime-artifacts.json](runtime-artifacts.json) 按架构固定官方静态发行物及其 SHA-256。Docker 主程序与 rootless extras 必须使用同一版本和架构。以下是 amd64 的首次安装示例；在 ARM64 上将两份下载 URL 和摘要一并替换为 `artifacts.arm64` 项。以普通用户执行，安装在自己的配置目录，不修改已运行的系统 Docker。已有 Cage 引擎先按文末的停止与更新流程处理，不能在运行期间直接解包覆盖程序。
 
 ```sh
-cage_engine_root="$HOME/.claude-cage/container-engine"
+cage_engine_root="$HOME/.lee-sandbox/container-engine"
 install -d -m 700 "$cage_engine_root/tools" "$cage_engine_root/downloads" \
   "$cage_engine_root/data" "$cage_engine_root/client"
 curl --fail --location --proto '=https' --tlsv1.2 \
@@ -79,8 +79,8 @@ systemctl --user enable --now cage-container-engine.service
 
 ```sh
 export DOCKER_HOST="unix:///run/user/$(id -u)/cage-container-engine/docker.sock"
-export DOCKER_CONFIG="$HOME/.claude-cage/container-engine/client"
-cage_engine="$HOME/.claude-cage/container-engine/tools/docker"
+export DOCKER_CONFIG="$HOME/.lee-sandbox/container-engine/client"
+cage_engine="$HOME/.lee-sandbox/container-engine/tools/docker"
 "$cage_engine" info --format '{{json .SecurityOptions}} {{.CgroupDriver}} {{.CgroupVersion}}'
 ```
 
@@ -140,7 +140,7 @@ exec /sbin/init
 
 下面的示例从 `build-guest.sh` 输出的 `Artifacts` 目录读取 `image-id`。如果在另一台机器构建，先把该目录中的 `image-id`、`cage-guest.tar`、`SHA256SUMS` 复制到服务器；示例会校验归档并加载到私有引擎。
 
-默认使用 `~/.claude-cage/config.json`，已经显式设置的 `CLAUDE_CAGE_CONFIG` 会保留。`init` 只在配置不存在时执行，其文件创建也使用排他模式；已有配置不覆盖。`container-configure` 通过标准输入接收 JSON，已有容器配置仅接受完全相同的参数，换镜像或资源配置需要按迁移流程处理。已有 VM 数据的配置目录会被拒绝，不能用此流程覆盖本地环境。
+默认使用 `~/.lee-sandbox/config.json`，已经显式设置的 `CLAUDE_CAGE_CONFIG` 会保留。`init` 只在配置不存在时执行，其文件创建也使用排他模式；已有配置不覆盖。`container-configure` 通过标准输入接收 JSON，已有容器配置仅接受完全相同的参数，换镜像或资源配置需要按迁移流程处理。已有 VM 数据的配置目录会被拒绝，不能用此流程覆盖本地环境。
 
 ```sh
 (
@@ -150,12 +150,12 @@ exec /sbin/init
   case "$cage_build_output" in /*) ;; *) echo '需要绝对目录。' >&2; exit 1 ;; esac
 
   cage_binary="$HOME/.local/lib/cage/cage"
-  cage_engine="$HOME/.claude-cage/container-engine/tools/docker"
+  cage_engine="$HOME/.lee-sandbox/container-engine/tools/docker"
   cage_socket="unix:///run/user/$(id -u)/cage-container-engine/docker.sock"
   export DOCKER_HOST="$cage_socket"
-  export DOCKER_CONFIG="$HOME/.claude-cage/container-engine/client"
+  export DOCKER_CONFIG="$HOME/.lee-sandbox/container-engine/client"
   unset DOCKER_CONTEXT
-  export CLAUDE_CAGE_CONFIG="${CLAUDE_CAGE_CONFIG:-$HOME/.claude-cage/config.json}"
+  export CLAUDE_CAGE_CONFIG="${CLAUDE_CAGE_CONFIG:-$HOME/.lee-sandbox/config.json}"
   case "$CLAUDE_CAGE_CONFIG" in /*) ;; *) echo '配置路径必须是绝对路径。' >&2; exit 1 ;; esac
 
   (cd "$cage_build_output" && sha256sum -c SHA256SUMS)

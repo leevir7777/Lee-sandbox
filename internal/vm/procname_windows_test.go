@@ -6,13 +6,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 	"golang.org/x/sys/windows"
 )
 
 func TestWindowsQEMUIdentityHandlesSpacesAndRequiresInstance(t *testing.T) {
-	dir := `C:\Users\测试 User\.claude-cage\state\lima\test`
-	args := []string{filepath.Join(`C:\Program Files\Cage\resources\runtime\qemu`, host.WindowsQEMUExecutable()), "-name", "lima-test", "-pidfile", dir + `\qemu.pid`}
+	dir := `C:\Users\测试 User\.lee-sandbox\state\lima\test`
+	args := []string{filepath.Join(`C:\Program Files\Lee Sandbox\resources\runtime\qemu`, host.WindowsQEMUExecutable()), "-name", "lima-test", "-pidfile", dir + `\qemu.pid`}
 	if !windowsQEMUCommandMatches(windows.ComposeCommandLine(args), dir, "test") {
 		t.Fatal("quoted Unicode QEMU identity not recognized")
 	}

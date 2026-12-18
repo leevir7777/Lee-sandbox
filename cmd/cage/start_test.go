@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cli"
+	"github.com/leevir7777/Lee-sandbox/internal/cli"
 )
 
 func TestVMStartDispatch(t *testing.T) {
@@ -44,7 +44,7 @@ func TestUpRejectsLegacyResetBeforeOpeningProfile(t *testing.T) {
 	t.Cleanup(func() { os.Args = old })
 	os.Args = []string{"cage", "up", "--reset"}
 	code, _, message := captureRun(t, run)
-	if code != 2 || !strings.Contains(message, "cage start --reset") || !strings.Contains(message, "lost") {
+	if code != 2 || !strings.Contains(message, "lee-sandbox start --reset") || !strings.Contains(message, "lost") {
 		t.Fatalf("code=%d message=%q", code, message)
 	}
 	if _, err := os.Stat(filepath.Dir(path)); !os.IsNotExist(err) {

@@ -67,7 +67,7 @@ func (current EndpointSource) Routes() *DiscoverableMux {
 		}
 		scope, ok := s.ConsumeScopedTicket(v.Token)
 		if !ok {
-			http.Error(w, "访问凭证无效，请从 Cage 应用重新打开。", http.StatusUnauthorized)
+			http.Error(w, "访问凭证无效，请从 Lee Sandbox 应用重新打开。", http.StatusUnauthorized)
 			return
 		}
 		http.SetCookie(w, &http.Cookie{Name: s.CookieName(), Value: s.Session, Path: "/", HttpOnly: true, SameSite: http.SameSiteStrictMode, MaxAge: 86400 * 30})
@@ -161,7 +161,7 @@ func (current EndpointSource) Handler(mux *DiscoverableMux, local *LocalRoutes) 
 		if strings.HasPrefix(r.URL.Path, "/api/") && r.URL.Path != "/api/session" && r.URL.Path != "/api/launch" && r.URL.Path != "/api/handoff" {
 			c, e := r.Cookie(s.CookieName())
 			if e != nil || !EqualSecret(c.Value, s.Session) {
-				http.Error(w, "请从 Cage 应用重新打开工作台", 401)
+				http.Error(w, "请从 Lee Sandbox 应用重新打开工作台", 401)
 				return
 			}
 		}
@@ -201,7 +201,7 @@ func (current EndpointSource) Handler(mux *DiscoverableMux, local *LocalRoutes) 
 				}
 			}
 			if s.ClientOnly || s.DesktopEntry {
-				http.Error(w, "请连接运行 Cage 环境的主机", http.StatusConflict)
+				http.Error(w, "请连接运行 Lee Sandbox 环境的主机", http.StatusConflict)
 				return
 			}
 		} else if s.RouteRemote(w, r) {

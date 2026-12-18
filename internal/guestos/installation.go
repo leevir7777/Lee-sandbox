@@ -11,13 +11,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostimage"
+	"github.com/leevir7777/Lee-sandbox/internal/hostimage"
 	"github.com/google/uuid"
 )
 
 // Installation persists the media choice and private instance identity.
 // macOS recovery state is stored separately so it cannot enable the workbench.
-// macOS secrets live separately in the Cage account's encrypted vault.
+// macOS secrets live separately in the Lee Sandbox account's encrypted vault.
 type Installation struct {
 	Version     int            `json:"version"`
 	System      string         `json:"system"`

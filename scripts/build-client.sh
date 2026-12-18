@@ -37,7 +37,7 @@ fi
 [[ -f internal/desktopclient/web/index.html ]] || { echo 'Build the UI before using --skip-ui.' >&2; exit 1; }
 online=$(node scripts/bundle-cloud-kit.mjs --list-dependencies)
 if [[ -n "$online" ]]; then make tailnet-assets; fi
-CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/Lee-xeo/Claude-Cage/internal/version.Version=$version" -o "$stage/cage" ./cmd/cage-client
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/leevir7777/Lee-sandbox/internal/version.Version=$version" -o "$stage/cage" ./cmd/cage-client
 go run ./cmd/check-client "$stage/cage"
 "$stage/cage" verify-web-assets
 mkdir -p "$stage/result"
@@ -62,7 +62,7 @@ if [[ "$platform" == macos ]]; then
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>Cage Client</string>
 <key>CFBundleDisplayName</key><string>Cage Client</string>
-<key>CFBundleIdentifier</key><string>io.github.lee-xeo.claude-cage-client</string>
+<key>CFBundleIdentifier</key><string>io.github.leevir7777.lee-sandbox-client</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>$short_version</string>
 <key>CageVersion</key><string>$version</string>
@@ -102,7 +102,7 @@ else
   cat > "$app/README.txt" <<'LINUX_README'
 Cage 轻量远程客户端（Linux 开发构建）
 在兼容 BUILD-PLATFORM.txt 所列发行版的图形桌面中，以普通用户运行 cage-desktop。
-系统依赖见 dependencies.txt。项目、应用与网络在云端运行；本机连接配置默认位于 ~/.claude-cage/client。
+系统依赖见 dependencies.txt。项目、应用与网络在云端运行；本机连接配置默认位于 ~/.lee-sandbox/client。
 本机不需要虚拟机。随附的部署包包含 Linux 服务器使用的代理核心。
 LINUX_README
   "$app/cage-desktop" --self-test
@@ -114,7 +114,7 @@ cat > "$stage/result/README.txt" <<'README'
 Cage 轻量远程客户端（开发构建）
 
 从 SSH 主机列表连接服务器。空白主机可在确认后部署容器服务。终端、浏览器与网络出口位于服务器。
-默认连接配置目录为 ~/.claude-cage/client；显式设置 CLAUDE_CAGE_CONFIG 时沿用指定路径。
+默认连接配置目录为 ~/.lee-sandbox/client；显式设置 CLAUDE_CAGE_CONFIG 时沿用指定路径。
 此目录为独立构建产物，不会安装或替换已安装的 Cage。当前构建使用手动更新。
 macOS 运行 Cage Client.app。Linux 安装 app/dependencies.txt 中的系统依赖后运行 app/cage-desktop。
 本构建未公证或发布；原生运行验收范围以项目测试报告为准。

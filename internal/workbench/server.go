@@ -17,16 +17,16 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/exitpolicy"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestos"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostimage"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/exitpolicy"
+	"github.com/leevir7777/Lee-sandbox/internal/guestos"
+	"github.com/leevir7777/Lee-sandbox/internal/hostimage"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 type Server struct {
@@ -461,7 +461,7 @@ func (s *Server) handler() http.Handler {
 func (s *Server) serveLocal(mux http.Handler, w http.ResponseWriter, r *http.Request) {
 	ctx, finish, err := s.beginActivity(r.Context())
 	if err != nil {
-		http.Error(w, "后台正在更新，请重新打开 Cage。", http.StatusServiceUnavailable)
+		http.Error(w, "后台正在更新，请重新打开 Lee Sandbox。", http.StatusServiceUnavailable)
 		return
 	}
 	defer finish()
@@ -482,7 +482,7 @@ func (s *Server) serveLocal(mux http.Handler, w http.ResponseWriter, r *http.Req
 				return
 			}
 			s.account.markMissingAccount(w)
-			http.Error(w, "Cage 已锁定，请先登录", http.StatusLocked)
+			http.Error(w, "Lee Sandbox 已锁定，请先登录", http.StatusLocked)
 			return
 		}
 		ctx, cancel := context.WithCancel(r.Context())
@@ -817,7 +817,7 @@ func (s *Server) restore(w http.ResponseWriter, r *http.Request) {
 func (s *Server) start(w http.ResponseWriter, r *http.Request) {
 	if desktopclient.RequestInitiator(r) == desktopclient.JobInitiatorAgent && s.desktopOnboardingActive() {
 		w.Header().Set("X-Cage-Recovery", desktopclient.AgentInitializationRecovery)
-		http.Error(w, "桌面端正在进行首次引导，请先在 Cage 窗口完成引导；如需由 Agent 继续，请先调用 initialization.set 并传入 {\"action\":\"release\"}", http.StatusConflict)
+		http.Error(w, "桌面端正在进行首次引导，请先在 Lee Sandbox 窗口完成引导；如需由 Agent 继续，请先调用 initialization.set 并传入 {\"action\":\"release\"}", http.StatusConflict)
 		return
 	}
 	var request struct {
@@ -834,7 +834,7 @@ func (s *Server) start(w http.ResponseWriter, r *http.Request) {
 	rebuild := request.ResetDiskToken != ""
 	if rebuild {
 		if !s.hasTrustedView(r) || desktopclient.RequestConnection(r) != "local" || !desktopclient.EqualSecret(request.ResetDiskToken, hostCLIProof(s.token)) {
-			http.Error(w, "请从本机 Cage 终端命令确认重建虚拟磁盘", http.StatusForbidden)
+			http.Error(w, "请从本机 Lee Sandbox 终端命令确认重建虚拟磁盘", http.StatusForbidden)
 			return
 		}
 		if containerenv.Configured(s.profile) || request.SetAsideAbandoned || input.System != "" || input.GuestProfile != nil {
@@ -924,11 +924,11 @@ func (s *Server) start(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// startAfterSettingAside is only offered in the Cage window, where the user
+// startAfterSettingAside is only offered in the Lee Sandbox window, where the user
 // confirmed that the old environment is moved aside.
 func (s *Server) startAfterSettingAside(w http.ResponseWriter, r *http.Request, input guestInstallRequest) {
 	if !s.hasTrustedView(r) || desktopclient.RequestInitiator(r) == desktopclient.JobInitiatorAgent || !s.localVMStorage() {
-		http.Error(w, "请在本机 Cage 窗口确认保留旧 Ubuntu 环境并新建 Debian", http.StatusForbidden)
+		http.Error(w, "请在本机 Lee Sandbox 窗口确认保留旧 Ubuntu 环境并新建 Debian", http.StatusForbidden)
 		return
 	}
 	if input.System != "" && input.System != guestos.Debian13 {

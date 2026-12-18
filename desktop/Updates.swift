@@ -3,7 +3,7 @@ import CryptoKit
 import Security
 import Darwin
 
-let cageUpdateBundleID = "io.github.lee-xeo.claude-cage"
+let cageUpdateBundleID = "io.github.leevir7777.lee-sandbox"
 // Pinned official Apple Developer ID Team for eligible unsigned source builds
 // upgrading in-place to the official signed release. Signed installs always
 // pin strictly to their own running Team ID.
@@ -17,9 +17,9 @@ enum CageProfile {
             return URL(fileURLWithPath: path).standardizedFileURL
         }
         if intelMacTest {
-            return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude-cage-intel-test/config.json")
+            return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".lee-sandbox-intel-test/config.json")
         }
-        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(clientOnly ? ".claude-cage/client/config.json" : ".claude-cage/config.json")
+        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(clientOnly ? ".lee-sandbox/client/config.json" : ".lee-sandbox/config.json")
     }
 
     // Every helper and relaunched app inherits the same absolute profile, even

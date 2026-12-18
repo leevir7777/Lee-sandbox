@@ -288,7 +288,7 @@ func TestMarketSanitizesAuthorAndI18n(t *testing.T) {
 				"version":     "0.1.4",
 				"description": "Tells the current time.",
 				"permissions": []string{},
-				"author":      map[string]any{"name": " Lee-xeo ", "official": true},
+				"author":      map[string]any{"name": " leevir7777 ", "official": true},
 				"i18n": map[string]any{
 					"zh-CN":   map[string]string{"displayName": " 时钟 ", "description": "获取当前时间。"},
 					"fr":      map[string]string{"displayName": "Horloge", "description": "Indique l'heure actuelle."},
@@ -309,7 +309,7 @@ func TestMarketSanitizesAuthorAndI18n(t *testing.T) {
 		t.Fatalf("Fetch: %v (%d entries)", err, len(entries))
 	}
 	entry := entries[0]
-	if entry.Author == nil || entry.Author.Name != "Lee-xeo" || !entry.Author.Official {
+	if entry.Author == nil || entry.Author.Name != "leevir7777" || !entry.Author.Official {
 		t.Fatalf("unexpected author: %+v", entry.Author)
 	}
 	if len(entry.I18n) != 2 || entry.I18n["zh-CN"].DisplayName != "时钟" || entry.I18n["zh-CN"].Description != "获取当前时间。" || entry.I18n["fr"].DisplayName != "Horloge" {

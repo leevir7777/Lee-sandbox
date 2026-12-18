@@ -3,8 +3,8 @@ package workbench
 import (
 	"net/http"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate/managed"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate/managed"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 // A single state belongs to the listener, across all requests and connection

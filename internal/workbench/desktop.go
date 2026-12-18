@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 type DesktopOptions = desktopclient.DesktopOptions
@@ -26,7 +26,7 @@ func stopAndHandoff(c *desktopclient.Controller) error {
 			return err
 		}
 	} else if c.Launch.Controller.Protocol != desktopclient.ControlProtocol {
-		return errors.New("当前后台协议不受此版本支持，已保留运行环境。请使用匹配的 Cage 版本停止环境。")
+		return errors.New("当前后台协议不受此版本支持，已保留运行环境。请使用匹配的 Lee Sandbox 版本停止环境。")
 	}
 	u, _ := url.Parse(c.Launch.URL)
 	status, err := c.Call("POST", "/api/session", map[string]string{"token": u.Fragment}, nil)

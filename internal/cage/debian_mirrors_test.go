@@ -25,7 +25,7 @@ func TestDebianMirrorFailureFallbackAndPreference(t *testing.T) {
 				content = old
 			}
 			if mode == "reboot" {
-				content = "# Cage managed Debian mirrors\nhttps://deb.debian.org/debian\tpriority:1\n"
+				content = "# Lee Sandbox managed Debian mirrors\nhttps://deb.debian.org/debian\tpriority:1\n"
 			}
 			os.WriteFile(list, []byte(content), 0644)
 			os.WriteFile(filepath.Join(mirrors, "debian-security.list"), []byte("https://deb.debian.org/debian-security\n"), 0644)
@@ -59,7 +59,7 @@ exit 0
 			// The former location is read only when the current one is absent;
 			// keep it inside the fixture so the machine running the test never
 			// supplies a preference.
-			script = strings.ReplaceAll(script, "/etc/claude-cage/debian-mirror", filepath.Join(dir, "former-preference"))
+			script = strings.ReplaceAll(script, "/etc/lee-sandbox/debian-mirror", filepath.Join(dir, "former-preference"))
 			script = strings.ReplaceAll(script, "/usr/lib/apt/apt-helper", filepath.Join(dir, "apt-helper"))
 			suite := "trixie"
 			if mode == "bookworm" {

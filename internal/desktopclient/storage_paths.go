@@ -5,9 +5,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/mounts"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/mounts"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 // Resolve both sides of the sharing boundary. A profile or retained backup
@@ -40,7 +40,7 @@ func validateHostProjectData(root, profile string) error {
 	if err != nil {
 		return err
 	}
-	defaultProfile := filepath.Join(home, ".claude-cage")
+	defaultProfile := filepath.Join(home, ".lee-sandbox")
 	// Independent profiles also protect disks and backups of the default workload.
 	if !paths.Equal(profile, defaultProfile) {
 		private, err := PrivateProjectDirectories(defaultProfile)
@@ -49,13 +49,13 @@ func validateHostProjectData(root, profile string) error {
 		}
 		for _, dir := range private {
 			if storagepath.Overlap(root, dir) {
-				return errors.New("Cage 配置、环境存储及备份不能共享")
+				return errors.New("Lee Sandbox 配置、环境存储及备份不能共享")
 			}
 		}
 	}
 	refs := mounts.Refs(paths.Host(home), "", paths.Host(defaultProfile))
 	if _, unsafe := mounts.UnsafeLocation(paths.Host(root), refs); unsafe {
-		return errors.New("请选择具体项目，不要共享主目录、Cage 配置或包含配置的上级目录")
+		return errors.New("请选择具体项目，不要共享主目录、Lee Sandbox 配置或包含配置的上级目录")
 	}
 	if _, unsafe := mounts.GitDirShare(paths.Host(root)); unsafe {
 		return errors.New("请选择项目根目录，不要共享 Git 等版本控制元数据目录")

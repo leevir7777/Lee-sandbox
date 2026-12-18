@@ -92,7 +92,7 @@ func TestStopDarwinServiceWaitsOnlyForItsOwnProcess(t *testing.T) {
 	}
 
 	err = stopDarwinService(profile, func() error { return errors.New("bootout failed") }, func() bool { return true })
-	if err == nil || err.Error() != "未能停止 Cage 专属代理进程" {
+	if err == nil || err.Error() != "未能停止 Lee Sandbox 专属代理进程" {
 		t.Fatalf("bootout failure: %v", err)
 	}
 

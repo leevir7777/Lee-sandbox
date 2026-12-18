@@ -23,10 +23,10 @@ import (
 	"al.essio.dev/pkg/shellescape"
 	"github.com/google/uuid"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink"
-	"github.com/Lee-xeo/Claude-Cage/internal/relay"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotelink"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink"
+	"github.com/leevir7777/Lee-sandbox/internal/relay"
+	"github.com/leevir7777/Lee-sandbox/internal/remotelink"
 )
 
 func TestCLIChannelProtocol(t *testing.T) {
@@ -1356,7 +1356,7 @@ func TestImportAndResumeDesktopConversation(t *testing.T) {
 
 func TestSharedTerminalUntrustedProject(t *testing.T) {
 	s, project, _ := sharedCLIWorkbench(t)
-	// Start without a CLI trust entry; Cage's project grant is sufficient for
+	// Start without a CLI trust entry; Lee Sandbox's project grant is sufficient for
 	// its own startup, without granting any tools or external MCP servers.
 	id := uuid.NewString()
 	body, _ := json.Marshal(map[string]any{"id": id, "workspace": project, "shared": true})

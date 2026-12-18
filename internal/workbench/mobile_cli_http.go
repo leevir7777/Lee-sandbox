@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 func (s *Server) mobileCLIRoutes(mux desktopclient.RouteRegistrar) {
@@ -260,7 +260,7 @@ func (s *Server) mobileApprovalResponse(w http.ResponseWriter, r *http.Request) 
 	s.account.mu.Lock()
 	if !s.mobileAuthorized(r.Context()) {
 		s.account.mu.Unlock()
-		http.Error(w, "请先解锁 Cage", 423)
+		http.Error(w, "请先解锁 Lee Sandbox", 423)
 		return
 	}
 	m := &s.mobileCLI

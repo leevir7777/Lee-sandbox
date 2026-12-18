@@ -68,7 +68,7 @@ func TestProtocolOptionsSurviveImportStoreAndRuntime(t *testing.T) {
 	}
 }
 
-// #1097: VLESS XHTTP YAML is handed to the bundled core unchanged. Cage does not
+// #1097: VLESS XHTTP YAML is handed to the bundled core unchanged. Lee Sandbox does not
 // judge XHTTP parameters itself; the pinned mihomo v1.19.33 implements xhttp in
 // adapter/outbound/vless.go, and its `-t` check accepts stream-one with a path
 // but rejects the same node with download-settings. Neither result says the
@@ -177,7 +177,7 @@ func TestImportBoundaryRecognizesCoreKeyVariants(t *testing.T) {
 		t.Fatal("valid key variants rejected", err)
 	}
 	if nodes[0].Config["udp"] != false || nodes[0].Config["UDP"] != nil || nodes[1].Config["dialer-proxy"] != nodes[0].ID || nodes[1].Config["DIALER_PROXY"] != nil {
-		t.Fatal("key variants escaped Cage's UDP policy or chain namespacing")
+		t.Fatal("key variants escaped Lee Sandbox's UDP policy or chain namespacing")
 	}
 }
 

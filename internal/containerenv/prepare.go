@@ -11,9 +11,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 )
 
 // Docker supplies a read-only cgroup mount. In the container's private cgroup
@@ -52,7 +52,7 @@ func (r *Runtime) Prepare(ctx context.Context, log io.Writer) error {
 		return err
 	}
 	if !rootless {
-		return errors.New("Cage 只允许使用独立 rootless 容器引擎")
+		return errors.New("Lee Sandbox 只允许使用独立 rootless 容器引擎")
 	}
 	if err := r.ensureResourceSlice(ctx); err != nil {
 		return err
@@ -109,7 +109,7 @@ func (r *Runtime) Prepare(ctx context.Context, log io.Writer) error {
 		return err
 	}
 	if log != nil {
-		fmt.Fprintln(log, "Cage container prepared with a persistent filesystem and no default network.")
+		fmt.Fprintln(log, "Lee Sandbox container prepared with a persistent filesystem and no default network.")
 	}
 	return nil
 }

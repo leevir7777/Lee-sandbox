@@ -3,7 +3,7 @@ package desktopclient
 import (
 	"regexp"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
 )
 
 const ConnectionHeader = "X-Cage-Connection"

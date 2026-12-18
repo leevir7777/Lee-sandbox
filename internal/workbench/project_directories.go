@@ -8,9 +8,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 // Directory browsing lists names without granting a share. The existing
@@ -35,7 +35,7 @@ func (s *Server) projectDirectories(w http.ResponseWriter, r *http.Request) {
 		home, err = os.UserHomeDir()
 		if err == nil {
 			var other []string
-			other, err = desktopclient.PrivateProjectDirectories(filepath.Join(home, ".claude-cage"))
+			other, err = desktopclient.PrivateProjectDirectories(filepath.Join(home, ".lee-sandbox"))
 			reserved = append(reserved, other...)
 		}
 	}
@@ -52,7 +52,7 @@ func (s *Server) projectDirectories(w http.ResponseWriter, r *http.Request) {
 		return false
 	}
 	if private(real) {
-		http.Error(w, "Cage 配置目录不能作为项目浏览", 403)
+		http.Error(w, "Lee Sandbox 配置目录不能作为项目浏览", 403)
 		return
 	}
 	directory, err := os.Open(real)

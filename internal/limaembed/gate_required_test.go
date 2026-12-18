@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
-// A Cage environment's host agent carries every connection of the guest
+// A Lee Sandbox environment's host agent carries every connection of the guest
 // through the egress gate. When the gate cannot be installed the agent must
 // end before it starts the environment: started without it, the network
 // stack would dial for the guest from the host directly.

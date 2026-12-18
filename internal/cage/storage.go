@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 type StorageLocation struct {
@@ -107,12 +107,12 @@ func getStorageLocation(profile string) (StorageLocation, error) {
 		if err != nil || te != nil || me != nil || string(marker) != r.ID || !sameStoragePath(real, target) {
 			if storageDeleted(anchor, r.Directory) || storageEmptied(anchor, r.Directory) {
 				loc.Missing = true
-				return loc, fmt.Errorf("%w：%s。如果它位于外接磁盘，请连接磁盘后重新打开设置；否则请选择新的存储位置，Cage 会在那里重新创建环境，原环境数据无法恢复。", ErrStorageMissing, r.Directory)
+				return loc, fmt.Errorf("%w：%s。如果它位于外接磁盘，请连接磁盘后重新打开设置；否则请选择新的存储位置，Lee Sandbox 会在那里重新创建环境，原环境数据无法恢复。", ErrStorageMissing, r.Directory)
 			}
 			// The registered storage itself is present, owned and local; only
 			// the profile link cannot be followed from this process (#1565).
 			if te == nil && me == nil && string(marker) == r.ID && storageAnchorUnresolvable(anchor, err) && localStorageVolume(target) == nil {
-				return loc, fmt.Errorf("%w：%s 无法解析到 %s（%v）。环境存储和原磁盘仍然存在，无需重新连接或选择新的存储位置；请在创建该环境的同一用户和登录会话中打开 Cage，或检查该链接及其指向路径上各级链接的访问权限。", ErrStorageAnchorUnresolved, anchor, filepath.Join(r.Directory, "state"), err)
+				return loc, fmt.Errorf("%w：%s 无法解析到 %s（%v）。环境存储和原磁盘仍然存在，无需重新连接或选择新的存储位置；请在创建该环境的同一用户和登录会话中打开 Lee Sandbox，或检查该链接及其指向路径上各级链接的访问权限。", ErrStorageAnchorUnresolved, anchor, filepath.Join(r.Directory, "state"), err)
 			}
 			return loc, fmt.Errorf("环境存储不可用，请重新连接原磁盘：%s", r.Directory)
 		}
@@ -250,7 +250,7 @@ func GetStorageLocation(profile string) (StorageLocation, error) {
 	return getStorageLocation(profile)
 }
 
-// AcquireStorageUse holds the same shared lease for the entire Cage command,
+// AcquireStorageUse holds the same shared lease for the entire Lee Sandbox command,
 // including detached hostagents. A migration cannot run in the launch window.
 func AcquireStorageUse(profile string) (*os.File, StorageLocation, error) {
 	lock, err := openStorageLock(profile, false)
@@ -322,7 +322,7 @@ func validateStorageTarget(profile, directory, app, platform string) error {
 			return err
 		}
 		if r.Directory == "" {
-			return errors.New("当前环境使用手动配置的目录链接。请先恢复原目录，再使用 Cage 迁移")
+			return errors.New("当前环境使用手动配置的目录链接。请先恢复原目录，再使用 Lee Sandbox 迁移")
 		}
 	}
 	if !filepath.IsAbs(directory) || filepath.Clean(directory) == filepath.VolumeName(directory)+string(os.PathSeparator) {

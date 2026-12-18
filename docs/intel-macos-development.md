@@ -21,7 +21,7 @@ QEMU 配置阶段（`mkvenv`）除源码归档自带的 `qemu.qmp` 外，还需�
 bash scripts/build-app.sh --intel-macos-test
 ```
 
-输出 `_output/Cage Intel.app`，可通过 `CAGE_BUILD_OUTPUT` 指定另一个绝对 `.app` 路径。包内包含独立运行时、许可证及所需源码材料，不包含系统盘、账户或代理配置。测试包使用独立的应用标识和 `~/.claude-cage-intel-test` 默认配置目录；更新使用新的测试包。
+输出 `_output/Cage Intel.app`，可通过 `CAGE_BUILD_OUTPUT` 指定另一个绝对 `.app` 路径。包内包含独立运行时、许可证及所需源码材料，不包含系统盘、账户或代理配置。测试包使用独立的应用标识和 `~/.lee-sandbox-intel-test` 默认配置目录；更新使用新的测试包。
 
 ### QEMU 下游补丁
 

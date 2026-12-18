@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 type accountProbeError struct {
@@ -27,7 +27,7 @@ func (e *accountProbeError) Error() string {
 }
 func (e *accountProbeError) Unwrap() error { return e.cause }
 
-var errClaudeAccessLost = errors.New("Cage 已锁定，请先解锁")
+var errClaudeAccessLost = errors.New("Lee Sandbox 已锁定，请先解锁")
 
 type claudeSchedulingUpdate = controlapi.ClaudeSchedulingUpdate
 
@@ -314,7 +314,7 @@ func (s *Server) lockAccountRoute(ctx context.Context, id string, try bool) (cla
 	}
 }
 
-// Removes a Claude account from Cage's registry and scheduling while preserving
+// Removes a Claude account from Lee Sandbox's registry and scheduling while preserving
 // guest CLI history and files. Refuses while terminals, mobile CLI turns,
 // Desktop services, or network namespace processes are still using it.
 func (s *Server) deleteClaudeAccount(ctx context.Context, id string) (claudeAccountList, error) {

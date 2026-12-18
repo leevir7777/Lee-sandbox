@@ -12,12 +12,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 var (
@@ -228,7 +228,7 @@ func checkProxyInput(action string, in proxyInput) error {
 	switch action {
 	case "import":
 		if in.ID != "" {
-			return errors.New("proxy.import 不按 id 导入：GET /api/proxy/local-configs 列出的配置只能在本机 Cage 窗口中导入；请在 content 中提供整份配置，或在 url 中提供订阅链接")
+			return errors.New("proxy.import 不按 id 导入：GET /api/proxy/local-configs 列出的配置只能在本机 Lee Sandbox 窗口中导入；请在 content 中提供整份配置，或在 url 中提供订阅链接")
 		}
 		if name := strings.TrimSpace(in.Name); name == "" || len(name) > 100 {
 			return errors.New("请填写 1–100 字节的来源名称")
@@ -332,7 +332,7 @@ func subscriptionURL(raw string) bool {
 	return err == nil && u.Scheme == "https" && u.Hostname() != "" && u.User == nil && u.Fragment == ""
 }
 
-var errSubscriptionNeedsHostDownload = errors.New("还没有已应用的 Cage 代理，无法经代理下载订阅；首次导入请勾选“通过主机网络下载这份订阅”（Agent 接口传 host_download: true），或粘贴订阅内容导入")
+var errSubscriptionNeedsHostDownload = errors.New("还没有已应用的 Lee Sandbox 代理，无法经代理下载订阅；首次导入请勾选“通过主机网络下载这份订阅”（Agent 接口传 host_download: true），或粘贴订阅内容导入")
 
 func (s *Server) subscriptionClient(host bool) (*http.Client, error) {
 	cfg, err := loadConfig(s.configPath)

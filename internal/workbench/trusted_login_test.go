@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 func TestTrustedLocalLifecycle(t *testing.T) {
@@ -258,7 +258,7 @@ func TestTrustedLocalDesktopEntryAndWorkload(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err = workload.account.trustedLogin("create", "", filepath.Join(base, "Cage", "trusted-local")); err != nil {
+	if err = workload.account.trustedLogin("create", "", filepath.Join(base, "Lee Sandbox", "trusted-local")); err != nil {
 		t.Fatal(err)
 	}
 	read := gatewayRequest(gateway, "/api/account", d.Generation)
@@ -356,7 +356,7 @@ func TestLegacyPasswordlessWorkspaceReturnsActionableMobileState(t *testing.T) {
 	// Truly locked account reports normal locked state without recovery header.
 	a.lock()
 	got = phoneRequestForTest(t, s, "GET", "/api/mobile/cli/projects", "", proof)
-	if got.Code != http.StatusLocked || got.Header().Get("X-Cage-Recovery") != "" || !strings.Contains(got.Body.String(), "Cage 已锁定") {
+	if got.Code != http.StatusLocked || got.Header().Get("X-Cage-Recovery") != "" || !strings.Contains(got.Body.String(), "Lee Sandbox 已锁定") {
 		t.Fatalf("expected normal locked response, got %d header=%q body=%q", got.Code, got.Header().Get("X-Cage-Recovery"), got.Body.String())
 	}
 }

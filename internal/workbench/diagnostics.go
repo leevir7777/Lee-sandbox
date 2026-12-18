@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func (s *Server) diagnosticStatus(w http.ResponseWriter, r *http.Request) {

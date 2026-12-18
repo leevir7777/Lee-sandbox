@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 	"github.com/lima-vm/lima/v2/pkg/instance"
 	"github.com/lima-vm/lima/v2/pkg/limatype"
 )
@@ -78,7 +78,7 @@ func TestVMStartErrorPreservesWindowsLoaderFailure(t *testing.T) {
 	dir := t.TempDir()
 	inst := &limatype.Instance{Dir: dir, VMType: limatype.QEMU}
 	// The executable was blocked before it could write any QEMU stderr.
-	log := `{"msg":"qemu[loader]: Windows 应用程序控制或签名校验阻止加载 QEMU。请使用有可信签名的 Cage 安装包"}`
+	log := `{"msg":"qemu[loader]: Windows 应用程序控制或签名校验阻止加载 QEMU。请使用有可信签名的 Lee Sandbox 安装包"}`
 	if err := os.WriteFile(filepath.Join(dir, "ha.stderr.log"), []byte(log), 0600); err != nil {
 		t.Fatal(err)
 	}

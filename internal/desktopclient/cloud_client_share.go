@@ -15,9 +15,9 @@ import (
 
 	"github.com/lima-vm/sshocker/pkg/reversesshfs"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 type clientProjectGrant struct {
@@ -67,7 +67,7 @@ func (s *Endpoint) clientProjectShareRequest(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if !session.Manifest.Capabilities["client_project_share"] {
-		http.Error(w, "此云端 Cage 尚不支持共享本机项目", http.StatusConflict)
+		http.Error(w, "此云端 Lee Sandbox 尚不支持共享本机项目", http.StatusConflict)
 		return
 	}
 	switch {
@@ -88,7 +88,7 @@ func (s *Endpoint) clientProjectShareRequest(w http.ResponseWriter, r *http.Requ
 			return
 		}
 		if !EqualSecret(in.Token, s.Token) {
-			http.Error(w, "请使用本机 Cage 的文件夹选择器授权", http.StatusForbidden)
+			http.Error(w, "请使用本机 Lee Sandbox 的文件夹选择器授权", http.StatusForbidden)
 			return
 		}
 		if in.Readonly == nil {
@@ -262,7 +262,7 @@ func (s *Endpoint) createClientProjectShare(request context.Context, session *re
 	failed := func() (ClientProjectShare, error) {
 		cancel()
 		<-entry.done
-		return empty, errors.New("云端未确认项目挂载，请检查 Cage 是否已解锁、环境是否已启动")
+		return empty, errors.New("云端未确认项目挂载，请检查 Lee Sandbox 是否已解锁、环境是否已启动")
 	}
 	select {
 	case <-upgraded:

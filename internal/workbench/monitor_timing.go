@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 // Keep stage measurements in memory until the round ends so log writes do not

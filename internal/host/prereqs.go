@@ -162,7 +162,7 @@ const (
 	HypervisorNotReady        = "Windows 虚拟化尚未就绪：请在固件中启用 CPU 虚拟化，启用 Windows Hypervisor Platform 并重启"
 	HypervisorLaunchOff       = "Windows 虚拟化尚未就绪：本次启动的 hypervisorlaunchtype 为 Off，Windows 虚拟机监控程序没有运行"
 	HypervisorLaunchUnchecked = "Windows 虚拟化尚未就绪：Windows 虚拟机监控程序没有运行，未能检查本次启动的 hypervisorlaunchtype"
-	HypervisorLaunchHint      = "请在管理员终端运行只读命令 bcdedit /enum 查看当前启动项的 hypervisorlaunchtype；为 Off 时由管理员运行 bcdedit /set hypervisorlaunchtype auto，重启电脑后重新检测。Cage 不会修改启动设置。"
+	HypervisorLaunchHint      = "请在管理员终端运行只读命令 bcdedit /enum 查看当前启动项的 hypervisorlaunchtype；为 Off 时由管理员运行 bcdedit /set hypervisorlaunchtype auto，重启电脑后重新检测。Lee Sandbox 不会修改启动设置。"
 )
 
 // whpCapability is the raw result of
@@ -267,7 +267,7 @@ func WindowsStartHint(w io.Writer, logs ...string) {
 	for _, l := range logs {
 		if b, err := os.ReadFile(l); err == nil && strings.Contains(strings.ToLower(string(b)), "whpx") {
 			if windowsHypervisorReady() == nil {
-				fmt.Fprintln(w, "Windows Hypervisor Platform is enabled, but QEMU could not initialize WHPX. Check the original QEMU error and any custom QEMU arguments; Cage uses kernel-irqchip=off for WHPX compatibility.")
+				fmt.Fprintln(w, "Windows Hypervisor Platform is enabled, but QEMU could not initialize WHPX. Check the original QEMU error and any custom QEMU arguments; Lee Sandbox uses kernel-irqchip=off for WHPX compatibility.")
 				return
 			}
 			fmt.Fprintf(w, `QEMU could not use the Windows hypervisor. It needs the "Windows Hypervisor

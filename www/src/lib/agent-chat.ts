@@ -604,7 +604,7 @@ function citation(src: Source, id: number, inline: boolean): HTMLElement {
   }
   if (url.protocol !== "https:") return el("span", cls, prefix);
   const guide =
-    url.hostname === "claude-cage.com" &&
+    url.hostname === "lee-sandbox.931200.xyz" &&
     guides.find((g) => g.path === url.pathname);
   if (guide) {
     const section = guide.sections.find((h) => h[0] === src.title);
@@ -684,7 +684,7 @@ function draftCard(draft: Draft, changed: () => void) {
   function receipt() {
     const link = el("a", "", "查看 Issue #" + draft.issueNumber + " ↗");
     link.href =
-      "https://github.com/Lee-xeo/Claude-Cage/issues/" + draft.issueNumber;
+      "https://github.com/leevir7777/Lee-sandbox/issues/" + draft.issueNumber;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     card.replaceChildren(
@@ -724,7 +724,7 @@ function draftCard(draft: Draft, changed: () => void) {
   const msg = el(
     "p",
     "",
-    "确认后，项目机器人会将以上文字公开发布到 Lee-xeo/Claude-Cage。截图不会随草稿上传。",
+    "确认后，项目机器人会将以上文字公开发布到 leevir7777/Lee-sandbox。截图不会随草稿上传。",
   );
   const publish = btn("确认并公开提交", async () => {
     if (!title.value.trim() || !body.value.trim()) {
@@ -750,7 +750,7 @@ function draftCard(draft: Draft, changed: () => void) {
       const data = await res.json();
       if (!res.ok) throw Error(data.error || "提交失败，请重试。");
       if (
-        !/^https:\/\/github\.com\/Lee-xeo\/Claude-Cage\/issues\/\d+$/.test(
+        !/^https:\/\/github\.com\/leevir7777\/Lee-sandbox\/issues\/\d+$/.test(
           data.url,
         )
       )

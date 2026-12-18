@@ -77,7 +77,7 @@ func referenceOnly(question string, refs []source) string {
 	query := tokens(question)
 	best, score, excerpt := -1, 0, ""
 	for i, ref := range refs {
-		if !strings.HasPrefix(ref.URL, "https://claude-cage.com/docs/") && !strings.Contains(ref.URL, "README.md#L") {
+		if !strings.HasPrefix(ref.URL, "https://lee-sandbox.931200.xyz/docs/") && !strings.Contains(ref.URL, "README.md#L") {
 			continue
 		}
 		for _, paragraph := range strings.Split(ref.Text, "\n\n") {

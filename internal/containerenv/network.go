@@ -1,4 +1,4 @@
-// Package containerenv runs the Linux Cage environment without a nested VM.
+// Package containerenv runs the Linux Lee Sandbox environment without a nested VM.
 // The host owns the network stack and its policy; a container only exchanges
 // Ethernet frames over a process pipe and receives no host network interface.
 package containerenv
@@ -15,8 +15,8 @@ import (
 	"github.com/containers/gvisor-tap-vsock/pkg/types"
 	"github.com/containers/gvisor-tap-vsock/pkg/virtualnetwork"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 )
 
 const (

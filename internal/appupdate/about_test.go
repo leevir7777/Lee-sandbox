@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func aboutClient(t *testing.T, handle func(*http.Request) (int, any)) *http.Client {
 	t.Helper()
 	return &http.Client{Transport: roundTrip(func(r *http.Request) (*http.Response, error) {
-		if strings.Contains(r.UserAgent(), "Cage") {
+		if strings.Contains(r.UserAgent(), "Lee Sandbox") {
 			t.Errorf("product identity in user agent: %q", r.UserAgent())
 		}
 		status, value := handle(r)

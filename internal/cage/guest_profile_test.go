@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
 )
 
 func TestConfiguredGuestScripts(t *testing.T) {
@@ -18,7 +18,7 @@ func TestConfiguredGuestScripts(t *testing.T) {
 	c := DefaultConfig()
 	c.GuestProfile = p
 	for name, script := range map[string]string{"setup": c.SetupScript(), "start": c.StartScript()} {
-		for _, bad := range []string{"/home/cage", "User=cage\n", "User=cage-browser\n", "-u cage-browser ", "-u cage ", "cage-browser ALL=", "getpwnam('cage')", "getpwnam('cage-browser')", "cage_output", "cage_input", "2880x1800", "--window-size=1440,900", "Cage browser panes"} {
+		for _, bad := range []string{"/home/cage", "User=cage\n", "User=cage-browser\n", "-u cage-browser ", "-u cage ", "cage-browser ALL=", "getpwnam('cage')", "getpwnam('cage-browser')", "cage_output", "cage_input", "2880x1800", "--window-size=1440,900", "Lee Sandbox browser panes"} {
 			if strings.Contains(script, bad) {
 				t.Fatalf("%s retains %q", name, bad)
 			}

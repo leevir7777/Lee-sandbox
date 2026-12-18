@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 func TestCageCLIRetainsRunningInstanceUntilTransferMountRestart(t *testing.T) {
@@ -31,7 +31,7 @@ func TestCageCLIRetainsRunningInstanceUntilTransferMountRestart(t *testing.T) {
 	old := t.TempDir()
 	instance.Mounts[0].Location, instance.Mounts[0].MountPoint = old, old
 	se.g.ran = nil
-	if code := se.run("run", "true"); code == 0 || !strings.Contains(se.out(), "cage stop") {
+	if code := se.run("run", "true"); code == 0 || !strings.Contains(se.out(), "lee-sandbox stop") {
 		t.Fatalf("old live mount was accepted: %s", se.out())
 	}
 	if instance.Status != vm.Running || instance.Mounts[0].Location != old || len(se.g.ran) != 0 {

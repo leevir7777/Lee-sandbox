@@ -308,7 +308,7 @@ func TestClaudeDesktopStartReportsFailedSession(t *testing.T) {
 	f.waitSessionGone()
 }
 
-// A Desktop that is already running without Cage's keyring is the user's
+// A Desktop that is already running without Lee Sandbox's keyring is the user's
 // own; refusing to reuse it must not stop it.
 func TestClaudeDesktopStartKeepsUnmanagedRunningDesktop(t *testing.T) {
 	t.Parallel()

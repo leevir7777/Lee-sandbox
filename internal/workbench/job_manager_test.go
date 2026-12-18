@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 func awaitJobSignal(t *testing.T, signal <-chan struct{}) {
@@ -262,7 +262,7 @@ func TestJobManagerFinalizationAndOutput(t *testing.T) {
 	if manager.snapshot() != (Job{}) {
 		t.Fatal("output without an execution changed state")
 	}
-	const setupHint = "run cage agent call network.check --wait 5m"
+	const setupHint = "run lee-sandbox agent call network.check --wait 5m"
 	_, err := manager.submit(&operation, "stop", 0, nil, func() error {
 		return errors.New("无法写入账户锁定状态")
 	}, func() error {

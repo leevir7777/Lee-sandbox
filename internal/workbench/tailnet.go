@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -194,7 +194,7 @@ func (s *Server) tailnet(w http.ResponseWriter, r *http.Request) {
 			jsonReply(w, map[string]any{"installed": s.tailnetPluginInstalled(), "enabled": false, "backend": "Stopped", "control_url": hostCfg.ControlURL, "ips": []string{}, "peers": []string{}, "keys": []string{}})
 			return
 		}
-		http.Error(w, "请先启动 Cage 环境，并等待当前操作完成", 409)
+		http.Error(w, "请先启动 Lee Sandbox 环境，并等待当前操作完成", 409)
 		return
 	}
 	// Not installed: the panel offers to install it.

@@ -12,7 +12,7 @@ import (
 
 	"github.com/lima-vm/lima/v2/pkg/limatype"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
 )
 
 // linuxInspection reports the local Debian workbench prerequisites of a Linux

@@ -14,12 +14,12 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/agentcli/command"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/uilocale"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/agentcli/command"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/uilocale"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func main() {
@@ -35,7 +35,7 @@ func main() {
 
 func run(args []string) error {
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" {
-		fmt.Println("Cage remote client " + version.Version + "\nCommands: desktop --json, serve, prepare-update. Workloads run on the selected remote host.")
+		fmt.Println("Lee Sandbox remote client " + version.Version + "\nCommands: desktop --json, serve, prepare-update. Workloads run on the selected remote host.")
 		return nil
 	}
 	if args[0] == "verify-web-assets" {
@@ -50,7 +50,7 @@ func run(args []string) error {
 		if err != nil {
 			return err
 		}
-		config = filepath.Join(home, ".claude-cage", "client", "config.json")
+		config = filepath.Join(home, ".lee-sandbox", "client", "config.json")
 	}
 	config, err := filepath.Abs(config)
 	if err != nil {

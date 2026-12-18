@@ -7,7 +7,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 // A guest connection refused by the closed egress gate does not say why, so
@@ -21,11 +21,11 @@ func warnClosedNetwork(configPath string, stderr io.Writer) {
 		return
 	}
 	if hint := networkHint(status); hint != "" {
-		fmt.Fprintln(stderr, "cage: "+hint)
+		fmt.Fprintln(stderr, "lee-sandbox: "+hint)
 	}
 }
 
-const networkCheckCommand = "cage agent call network.check --wait 5m"
+const networkCheckCommand = "lee-sandbox agent call network.check --wait 5m"
 
 func networkHint(status json.RawMessage) string {
 	var view struct {
@@ -44,9 +44,9 @@ func networkHint(status json.RawMessage) string {
 	}
 	switch {
 	case view.NetworkPaused:
-		return "external networking is paused, so guest connections are refused. Run '" + networkCheckCommand + "' or check the network again in Cage to resume it."
+		return "external networking is paused, so guest connections are refused. Run '" + networkCheckCommand + "' or check the network again in Lee Sandbox to resume it."
 	case view.Safety.Gate != nil && view.Safety.Gate.Mode == "checking":
-		return "the network check is still running; guest connections are refused until it passes. Run 'cage agent call status' to follow it."
+		return "the network check is still running; guest connections are refused until it passes. Run 'lee-sandbox agent call status' to follow it."
 	}
-	return "external networking is closed until the network check passes, so guest connections are refused. Run '" + networkCheckCommand + "' or check the network in Cage."
+	return "external networking is closed until the network check passes, so guest connections are refused. Run '" + networkCheckCommand + "' or check the network in Lee Sandbox."
 }

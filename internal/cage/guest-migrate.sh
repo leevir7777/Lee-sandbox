@@ -47,8 +47,8 @@ os.fsync(directory)
 os.close(directory)
 LEGACY_COPY
 )
-sudo python3 -I -c "$legacy_copy" /etc/claude-cage /etc/workbench 755
-python3 -I -c "$legacy_copy" "$HOME/.config/claude-cage" "$HOME/.config/workbench" 700
+sudo python3 -I -c "$legacy_copy" /etc/lee-sandbox /etc/workbench 755
+python3 -I -c "$legacy_copy" "$HOME/.config/lee-sandbox" "$HOME/.config/workbench" 700
 # Services of the browser, editor and audio output restart under their current
 # names below. Stop the former units first: they hold the same displays, ports
 # and sockets. Their programs keep running only where something still uses them.

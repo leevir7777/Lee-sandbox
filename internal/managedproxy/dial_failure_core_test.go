@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 	"github.com/miekg/dns"
 	"go.yaml.in/yaml/v3"
 )
@@ -143,7 +143,7 @@ func TestCoreLogNamesTheStepADialStoppedAt(t *testing.T) {
 	if err := Write(path, raw); err != nil {
 		t.Fatal(err)
 	}
-	// The core's output goes where it goes when Cage runs it.
+	// The core's output goes where it goes when Lee Sandbox runs it.
 	store := diagnostics.New(profile)
 	output := CoreLogStream(store, profile, "warn")
 	cmd := exec.Command(core, "-d", Dir(profile), "-f", path)

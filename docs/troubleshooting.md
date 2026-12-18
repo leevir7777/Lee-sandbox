@@ -18,7 +18,7 @@
 
 ## 下载或安装受阻
 
-**GitHub 显示 404，或看不到安装包。** 仓库与公开发布的附件无需仓库授权。从[项目主页](https://claude-cage.com/#download)点击“下载应用”并选择平台，检查网络与链接是否完整。macOS 使用 `.dmg`，Windows 使用 `.exe` 安装器，Debian/Ubuntu Linux 使用 `.deb`。Release 中的源码压缩包用于开发，不能当作安装包使用；尚无公开安装包的平台会提供安装与构建说明。
+**GitHub 显示 404，或看不到安装包。** 仓库与公开发布的附件无需仓库授权。从[项目主页](https://lee-sandbox.931200.xyz/#download)点击“下载应用”并选择平台，检查网络与链接是否完整。macOS 使用 `.dmg`，Windows 使用 `.exe` 安装器，Debian/Ubuntu Linux 使用 `.deb`。Release 中的源码压缩包用于开发，不能当作安装包使用；尚无公开安装包的平台会提供安装与构建说明。
 
 **Mac 提示应用损坏、无法验证或不支持。** 确认使用 macOS 14+，且下载的 DMG 与芯片一致（Apple Silicon 为 `macos-arm64`，Intel 为 `macos-amd64`），重新下载对应 Release 的完整安装包，并核对该 Release 的签名、公证说明和校验文件。保留系统提示的原文反馈问题；不要通过关闭 Gatekeeper 或删除隔离属性来掩盖发行问题。
 
@@ -36,7 +36,7 @@
 
 ## 已有账户却再次显示创建账户
 
-创建页面表示当前配置目录没有账户文件。先确认是否通过另一套配置启动：macOS、Windows 和 Linux 默认读取用户主目录下的 `.claude-cage/config.json`；`CLAUDE_CAGE_CONFIG` 可以指定另一套独立配置。开发启动与已安装应用使用不同目录时，原账户和数据可能仍在原目录。
+创建页面表示当前配置目录没有账户文件。先确认是否通过另一套配置启动：macOS、Windows 和 Linux 默认读取用户主目录下的 `.lee-sandbox/config.json`；`CLAUDE_CAGE_CONFIG` 可以指定另一套独立配置。开发启动与已安装应用使用不同目录时，原账户和数据可能仍在原目录。
 
 保留当前目录和原目录，检查原目录是否同时包含 `account.json`、`favorites.json` 及 `state/`。不要创建新账户、清空配置或仅复制账户文件；浏览器历史、网站登录状态及其他环境文件还依赖同一套虚拟磁盘。迁移前保存工作并停止两套环境与后台，完整备份后再迁移；账户文件中的快捷登录绑定与原路径关联，迁移后可能需要用原密码解锁并重新开启快捷登录。找不到原文件时，应从备份恢复并排查删除原因。
 
@@ -108,7 +108,7 @@ Debian 13 的 APT 3.0.3 在下载重试时可能积存大量 `Tried to start del
 
 ## 用户目录含空格时环境无法启动
 
-Cage 在配置目录旁建立内部传输目录（默认为 `%USERPROFILE%\.claude-cage-downloads`），并通过 Lima 共享进环境。Lima 无法共享路径中含空格的目录，因此 Windows 账户名含空格（例如 `C:\Users\Jae Young`）时，环境无法启动。启动时 Cage 会直接指出这个目录；较早的版本要先完成基础系统安装，最后才提示“退出码 1，未返回可识别的原因”，操作详情末尾是 `project path contains whitespace, which Lima cannot mount`。
+Cage 在配置目录旁建立内部传输目录（默认为 `%USERPROFILE%\.lee-sandbox-downloads`），并通过 Lima 共享进环境。Lima 无法共享路径中含空格的目录，因此 Windows 账户名含空格（例如 `C:\Users\Jae Young`）时，环境无法启动。启动时 Cage 会直接指出这个目录；较早的版本要先完成基础系统安装，最后才提示“退出码 1，未返回可识别的原因”，操作详情末尾是 `project path contains whitespace, which Lima cannot mount`。
 
 处理方法是把整个配置目录移到不含空格的路径，再让 Cage 使用新位置。账户、设置、代理和已下载的基础系统都会随目录一起移动，无需重新创建账户。
 
@@ -117,19 +117,19 @@ Cage 在配置目录旁建立内部传输目录（默认为 `%USERPROFILE%\.clau
 
    ```powershell
    New-Item -ItemType Directory C:\CageData
-   Move-Item -LiteralPath "$env:USERPROFILE\.claude-cage" -Destination C:\CageData\.claude-cage
+   Move-Item -LiteralPath "$env:USERPROFILE\.lee-sandbox" -Destination C:\CageData\.lee-sandbox
    ```
 
-3. 删除 `C:\CageData\.claude-cage\environment.json`。它记录了原来含空格的内部传输目录，删除后 Cage 会按新位置重新生成。若该文件中有 `identity_directory` 字段，说明环境曾在其他位置运行过，先保留文件并导出诊断包反馈。
+3. 删除 `C:\CageData\.lee-sandbox\environment.json`。它记录了原来含空格的内部传输目录，删除后 Cage 会按新位置重新生成。若该文件中有 `identity_directory` 字段，说明环境曾在其他位置运行过，先保留文件并导出诊断包反馈。
 4. 为当前用户设置 `CLAUDE_CAGE_CONFIG`，然后注销并重新登录 Windows，让开始菜单和桌面快捷方式读取新设置：
 
    ```powershell
-   [Environment]::SetEnvironmentVariable('CLAUDE_CAGE_CONFIG', 'C:\CageData\.claude-cage\config.json', 'User')
+   [Environment]::SetEnvironmentVariable('CLAUDE_CAGE_CONFIG', 'C:\CageData\.lee-sandbox\config.json', 'User')
    ```
 
 5. 打开 Cage，用原密码解锁后启动环境。已下载的基础系统会被复用，Cage 只需在新位置创建环境。
 
-原来的 `%USERPROFILE%\.claude-cage-downloads` 若为空可以删除。以后的启动、更新和维护都应继续使用同一个 `CLAUDE_CAGE_CONFIG`；要改回默认位置，先退出 Cage，把目录移回原处，再删除这个用户环境变量。
+原来的 `%USERPROFILE%\.lee-sandbox-downloads` 若为空可以删除。以后的启动、更新和维护都应继续使用同一个 `CLAUDE_CAGE_CONFIG`；要改回默认位置，先退出 Cage，把目录移回原处，再删除这个用户环境变量。
 ## 节点已经应用，但外网仍然离线
 
 “已应用”表示代理核心的节点选择成功，工作台的网络检查还需要通过。点击底部网络状态，查看失败或未知的关键项：
@@ -150,7 +150,7 @@ Cage 在配置目录旁建立内部传输目录（默认为 `%USERPROFILE%\.clau
 
 位置查询通过所选代理，依次向 ipwho.is、IP.SB、ipwhois.app、GeoJS 和 ipapi.co 发送已经测得的出口 IP，取得有效位置后立即停止。每家最多等待 8 秒，五家串行查询最多约 40 秒，也受当前检查的剩余时间限制；所有服务都失败时不会改用直连。若在“设置 → 网络与代理”中显式开启了“出口位置查询备用服务 ipinfo.io”（默认关闭），五家都失败后还会经所选代理向 ipinfo.io 发送同一出口 IP，最多再等 8 秒；它的结果只用于国家或地区判断，界面显示两位代码，州、省和城市留空，按州、省或城市限定的出口规则此时仍保持外网关闭。
 
-定位服务返回 ASN、网络组织或运营商时，工作台的出口结果会一并显示。需要查看 VPN、住宅代理或数据中心等分类时，从 [IP2Proxy LITE](https://lite.ip2location.com/ip2proxy-lite) 或 IP2Proxy 商业数据库下载解压后的 BIN，将其命名为 `IP2PROXY.BIN` 并放在当前配置文件旁（默认是 `~/.claude-cage/config.json`），然后在“设置 → 网络与代理”中重新验证出口。Cage 只用已测得的出口 IP 本地查表。分类字段因数据库版本、覆盖范围和更新日期而异，缺失时显示“未知”。这些信息用于排查，联网准入仍以实时出口和隔离检查为准。
+定位服务返回 ASN、网络组织或运营商时，工作台的出口结果会一并显示。需要查看 VPN、住宅代理或数据中心等分类时，从 [IP2Proxy LITE](https://lite.ip2location.com/ip2proxy-lite) 或 IP2Proxy 商业数据库下载解压后的 BIN，将其命名为 `IP2PROXY.BIN` 并放在当前配置文件旁（默认是 `~/.lee-sandbox/config.json`），然后在“设置 → 网络与代理”中重新验证出口。Cage 只用已测得的出口 IP 本地查表。分类字段因数据库版本、覆盖范围和更新日期而异，缺失时显示“未知”。这些信息用于排查，联网准入仍以实时出口和隔离检查为准。
 
 本地读取使用 [IP2Proxy Go SDK](https://github.com/ip2location/ip2proxy-go)（MIT 许可）。数据库及更新由用户自行获取，适用相应的数据许可。
 
@@ -226,6 +226,6 @@ Cage 不自动读取主机上的 Claude 登录。请在 Cage 终端运行 `claud
 
 ## 提交问题时提供什么
 
-在 [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) 提供 Cage 版本、操作系统版本、处理器架构、操作步骤、期望结果、实际错误及发生阶段。可以附裁剪后的状态截图或经过检查的诊断包。
+在 [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) 提供 Cage 版本、操作系统版本、处理器架构、操作步骤、期望结果、实际错误及发生阶段。可以附裁剪后的状态截图或经过检查的诊断包。
 
-不要上传整个 `~/.claude-cage/`、完整代理配置、订阅链接、账户令牌、授权 URL、项目内容或未检查的诊断输出。网络报告可能包含出口 IP，截图也可能包含项目路径，分享前请按需要遮盖。涉及凭据泄露或隔离绕过的问题，请先使用仓库提供的私密安全报告入口。
+不要上传整个 `~/.lee-sandbox/`、完整代理配置、订阅链接、账户令牌、授权 URL、项目内容或未检查的诊断输出。网络报告可能包含出口 IP，截图也可能包含项目路径，分享前请按需要遮盖。涉及凭据泄露或隔离绕过的问题，请先使用仓库提供的私密安全报告入口。

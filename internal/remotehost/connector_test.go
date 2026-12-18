@@ -29,7 +29,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 	"github.com/gorilla/websocket"
 	"golang.org/x/crypto/ssh"
 )
@@ -418,7 +418,7 @@ func TestLinuxCloudEntryChecksControlBeforeRunningCage(t *testing.T) {
 			out, err := exec.Command("sh", "-c", <-f.commands).CombinedOutput()
 			if tc.want == "" {
 				if err == nil || len(out) != 0 {
-					t.Fatalf("空配置执行了 Cage：%q, %v", out, err)
+					t.Fatalf("空配置执行了 Lee Sandbox：%q, %v", out, err)
 				}
 				if _, err = os.Stat(filepath.Join(dir, "entry-ran")); !os.IsNotExist(err) {
 					t.Fatalf("空配置探测产生了副作用：%v", err)

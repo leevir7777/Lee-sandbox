@@ -276,7 +276,7 @@ test("account navigation counts only assigned Desktops without losing the origin
 
 test("single desktop uses flat mode and switches to tree mode only with multiple instances", () => {
   const defaultEntry = { id: "default", number: 0, label: "默认 Desktop", running: false };
-  const boundDefault = { id: "default", number: 2, label: "leexeo-max", running: true };
+  const boundDefault = { id: "default", number: 2, label: "leevir7777-max", running: true };
   const renamedDefault = { id: "default", number: 0, label: "主力桌面", running: false };
 
   // Unloaded, unsupported, or sole-instance catalogs stay flat.
@@ -292,7 +292,7 @@ test("single desktop uses flat mode and switches to tree mode only with multiple
   const boundOnlyDefault = { supported: true, instances: [boundDefault], redirects: {}, default_removed: false };
   assert.equal(isMultiDesktopMode(boundOnlyDefault), false);
   assert.deepEqual(soleDesktopInstance(boundOnlyDefault), boundDefault);
-  assert.equal(flatDesktopTooltip(boundDefault), "Claude Desktop · #02 leexeo-max");
+  assert.equal(flatDesktopTooltip(boundDefault), "Claude Desktop · #02 leevir7777-max");
   assert.equal(flatDesktopTooltip(renamedDefault), "Claude Desktop · 主力桌面");
 
   const mergedSole = { supported: true, instances: [instanceA], redirects: { default: instanceA.id }, default_removed: false };

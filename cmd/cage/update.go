@@ -11,9 +11,9 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate"
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate/managed"
-	"github.com/Lee-xeo/Claude-Cage/internal/workbench"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate/managed"
+	"github.com/leevir7777/Lee-sandbox/internal/workbench"
 )
 
 type hostUpdateOptions struct{ check, assumeYes bool }
@@ -27,23 +27,23 @@ func parseHostUpdateArgs(args []string) (hostUpdateOptions, error) {
 		case "--yes", "-y":
 			opts.assumeYes = true
 		default:
-			return opts, errors.New("Usage: cage update [--check] [--yes]")
+			return opts, errors.New("Usage: lee-sandbox update [--check] [--yes]")
 		}
 	}
 	return opts, nil
 }
 
 func runHostUpdate(ctx context.Context, config string, opts hostUpdateOptions, stdin, stdout, stderr *os.File) error {
-	fmt.Fprintln(stderr, "正在检查 Cage 应用更新…")
+	fmt.Fprintln(stderr, "正在检查 Lee Sandbox 应用更新…")
 	release, err := managed.Updater().Check(ctx, config)
 	if err != nil {
 		return err
 	}
 	if release.Phase == "current" {
-		fmt.Fprintf(stdout, "Cage %s 已是当前更新通道的最新版本。\n", release.CurrentVersion)
+		fmt.Fprintf(stdout, "Lee Sandbox %s 已是当前更新通道的最新版本。\n", release.CurrentVersion)
 		return nil
 	}
-	fmt.Fprintf(stdout, "Cage %s 可升级到 %s。\n", release.CurrentVersion, release.LatestVersion)
+	fmt.Fprintf(stdout, "Lee Sandbox %s 可升级到 %s。\n", release.CurrentVersion, release.LatestVersion)
 	if opts.check {
 		return nil
 	}
@@ -62,7 +62,7 @@ func confirmHostUpdate(ctx context.Context, in *os.File, out io.Writer, prompt s
 	display, ok := out.(*os.File)
 	if !term.IsTerminal(int(in.Fd())) || (ok && !term.IsTerminal(int(display.Fd()))) {
 		fmt.Fprintln(out)
-		return errors.New("非交互安装需要 --yes。仅检查版本请运行 cage update --check。")
+		return errors.New("非交互安装需要 --yes。仅检查版本请运行 lee-sandbox update --check。")
 	}
 	fmt.Fprint(out, " [y/N] ")
 	answer := make(chan bool, 1)

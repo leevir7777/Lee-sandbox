@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
 )
 
 func TestDesktopInstallHostsRequireReviewedPluginContents(t *testing.T) {
@@ -106,7 +106,7 @@ func TestDesktopMaintenanceProxyReportsBlockedDestinations(t *testing.T) {
 	}
 	cause := errors.New("exit status 22")
 	err := maintenanceProxyFailure("安装或更新环境软件", cause, p.blockedDestinations(), "codex-app", "curl: (22) The requested URL returned error: 403")
-	if err == nil || !strings.Contains(err.Error(), "未经当前版本 Cage 审核") || !strings.Contains(err.Error(), "persistent.oaistatic.com:443") {
+	if err == nil || !strings.Contains(err.Error(), "未经当前版本 Lee Sandbox 审核") || !strings.Contains(err.Error(), "persistent.oaistatic.com:443") {
 		t.Fatalf("unexpected unreviewed failure: %v", err)
 	}
 	err = maintenanceProxyFailure("安装或更新环境软件", cause, p.blockedDestinations(), "", "Tunnel connection failed: 403 Forbidden")

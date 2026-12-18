@@ -18,8 +18,8 @@ keywords: 错误 失败 白屏 断网 137 OOM 代理 账号 配对 SSH 损坏 �
 | GitHub 404 或没有安装包 | 从官网下载区选择平台，确认 Release 公开且链接完整。源码 ZIP 不能当安装包。 |
 | Mac 显示损坏、无法验证或不支持 | 核对 macOS 14+ 以及 DMG 与芯片一致（`macos-arm64` / `macos-amd64`），重新下载完整 DMG，检查该版签名、公证和校验说明。保留系统原文，不关闭系统验证来掩盖问题。 |
 | Windows 未知发布者 | 确认是否为明确标注的未签名预览，阅读对应发行说明；不能把它当作已签名发行。 |
-| Windows 启动虚拟机失败 | 检查 BIOS/UEFI 虚拟化和“Windows 虚拟机监控程序平台”，启用后重启。提示 `hypervisorlaunchtype` 为 Off 或未能检查时，按[Windows 常见启动问题](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/windows.md#常见启动问题)在管理员终端查看，为 Off 时改为 Auto，重启后重新检测。保留 WHPX 错误原文供定位。 |
-| 用户目录含空格，启动提示内部传输目录无法共享 | Lima 无法共享含空格的路径。把整个配置目录移到不含空格的路径并设置 `CLAUDE_CAGE_CONFIG`，步骤见[用户目录含空格时环境无法启动](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/troubleshooting.md#用户目录含空格时环境无法启动)。 |
+| Windows 启动虚拟机失败 | 检查 BIOS/UEFI 虚拟化和“Windows 虚拟机监控程序平台”，启用后重启。提示 `hypervisorlaunchtype` 为 Off 或未能检查时，按[Windows 常见启动问题](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/windows.md#常见启动问题)在管理员终端查看，为 Off 时改为 Auto，重启后重新检测。保留 WHPX 错误原文供定位。 |
+| 用户目录含空格，启动提示内部传输目录无法共享 | Lima 无法共享含空格的路径。把整个配置目录移到不含空格的路径并设置 `CLAUDE_CAGE_CONFIG`，步骤见[用户目录含空格时环境无法启动](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/troubleshooting.md#用户目录含空格时环境无法启动)。 |
 | 启停环境或应用内更新提示 `LIMA_HOME` 目录重合（旧版 `0.2.0-rc` 可能仅显示退出码 1） | 检查宿主机环境变量 `LIMA_HOME` 是否指向了 Cage 的 `state/lima` 目录，取消设置或改到其他目录后完全退出并重开 Cage。若在旧版应用内更新时被停止环境失败阻断，完全退出 Cage 后直接运行新版官方安装包原地升级，原有数据和虚拟机磁盘会保留。 |
 | Linux 无法启动 | 确认 x86_64、支持发行版与 KVM 权限，使用 APT 补齐安装依赖。 |
 | 首页提示 macOS / Windows / Ubuntu 客机已不再支持 | 当前版本只使用 Debian 13 环境。旧系统的磁盘和文件原样留在电脑上，Cage 不会删除。旧 Ubuntu 环境会挡住新环境的创建，需在首页点击“保留旧 Ubuntu 环境并新建 Debian”；处理方式见[早期版本创建的其他系统](guest-systems.md#早期版本创建的其他系统)。 |
@@ -39,7 +39,7 @@ keywords: 错误 失败 白屏 断网 137 OOM 代理 账号 配对 SSH 损坏 �
 | APT 重复 `Tried to start delayed item` | 更新到包含 APT 修正的构建，旧版依赖管理器升级失败时先修复网络，不能继续依赖安装。 |
 | Firefox 无法启动 | 保存工作，在“设置 → 环境与恢复”更新环境组件。若安装失败，检查操作详情中的 Firefox ESR 下载结果和 Debian 软件源状态。 |
 
-安装和启动不要求启用主机 Git 裸仓库保护。已有 Git 设置不会随更新自动撤销；调整方法见[主机 Git 设置与裸仓库](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/troubleshooting.md#主机-git-设置与裸仓库)。
+安装和启动不要求启用主机 Git 裸仓库保护。已有 Git 设置不会随更新自动撤销；调整方法见[主机 Git 设置与裸仓库](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/troubleshooting.md#主机-git-设置与裸仓库)。
 
 <figure class="guide-shot">
   <a href="../../www/public/docs/screenshots/proxy-diagnostics.jpg" target="_blank" rel="noopener" aria-label="查看原图：代理核心状态与独立端口诊断"><img src="../../www/public/docs/screenshots/proxy-diagnostics.jpg" alt="代理核心状态与独立端口诊断" width="2560" height="1764" loading="lazy" decoding="async" /></a>
@@ -89,7 +89,7 @@ keywords: 错误 失败 白屏 断网 137 OOM 代理 账号 配对 SSH 损坏 �
 
 ## 原账户与数据看不见了
 
-再次出现创建账户通常意味着当前配置目录找不到原账户。核对默认 `.claude-cage`、显式 `CLAUDE_CAGE_CONFIG`、原环境存储及当前本机/SSH 主机。先保留现场，不新建账户，不只拷贝 `account.json`。
+再次出现创建账户通常意味着当前配置目录找不到原账户。核对默认 `.lee-sandbox`、显式 `CLAUDE_CAGE_CONFIG`、原环境存储及当前本机/SSH 主机。先保留现场，不新建账户，不只拷贝 `account.json`。
 
 原目录需连同收藏、密码库、配置与持久磁盘保留。迁移前停止相关后台、做完整备份，再恢复同一套数据。快捷登录绑定原目录时，迁移后用原密码解锁并重新授权。系统钥匙串暂不可用时，使用密码并点“重新检查快捷登录”。
 
@@ -158,7 +158,7 @@ Desktop 文件服务退出或连接中断时，Cage 会提示原因并降低重�
 
 ## SSH 或云端部署失败
 
-先确认 SSH 地址、端口、用户、认证方式和服务器网络。主机指纹变化时独立核对，避免直接接受未知身份。首次部署失败需检查服务器是否为 Linux x86_64 或 ARM64、cgroup v2、systemd 用户服务的 cgroup 委派（`cpu`、`memory`、`pids`）、UID/GID 映射及 FUSE/TUN 前提。若提示缺少部署包或包的架构不匹配，使用随附目标服务器架构部署包的构建，或按[部署说明](https://github.com/Lee-xeo/Claude-Cage/blob/main/deploy/cloud/README.md)手动部署后连接。
+先确认 SSH 地址、端口、用户、认证方式和服务器网络。主机指纹变化时独立核对，避免直接接受未知身份。首次部署失败需检查服务器是否为 Linux x86_64 或 ARM64、cgroup v2、systemd 用户服务的 cgroup 委派（`cpu`、`memory`、`pids`）、UID/GID 映射及 FUSE/TUN 前提。若提示缺少部署包或包的架构不匹配，使用随附目标服务器架构部署包的构建，或按[部署说明](https://github.com/leevir7777/Lee-sandbox/blob/main/deploy/cloud/README.md)手动部署后连接。
 
 服务退出时重连可尝试启动；持续失败查看用户服务日志。关闭本机 App 不停止远端，若希望停止任务，须在对应服务器工作台停止环境。无人登录后服务停止时由管理员检查 linger；服务器重启恢复需单独配置和验证。
 
@@ -181,4 +181,4 @@ macOS 命令在 `Cage.app/Contents/Resources/cage`，Windows 在安装目录 `re
 
 排查某次断网时，先记下故障的本地时间和时区，再按 UTC 在 `logs/events.jsonl` 的 `time` 字段中定位前后事件；较早的事件也可能在 `logs/events-*.jsonl` 中。若包内有 `safety/latest-report.json`，用其 `created_at` 核对最近一次已保存检查的时间。故障之后生成的报告只能说明后来检查时的状态。`manifest.json` 的 `created_at` 记录诊断包的导出时间。
 
-向 [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues)提供应用版本、操作系统、处理器架构、当前模式、复现步骤、期望结果与错误原文。分享前检查诊断和截图，遮盖账号、IP、路径、代理凭据和授权链接。不要上传整个配置目录、完整订阅或项目内容。
+向 [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues)提供应用版本、操作系统、处理器架构、当前模式、复现步骤、期望结果与错误原文。分享前检查诊断和截图，遮盖账号、IP、路径、代理凭据和授权链接。不要上传整个配置目录、完整订阅或项目内容。

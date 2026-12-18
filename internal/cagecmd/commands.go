@@ -12,7 +12,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
-// IsCommand reports whether this exact argument is handled by Cage itself.
+// IsCommand reports whether this exact argument is handled by Lee Sandbox itself.
 func IsCommand(word string) bool {
 	switch word {
 	case "help", "--help", "-h", "version", "--version", "-V", "licenses", "agent", "verify-web-assets", "verify-vm-assets", "guest-os", "interface-language",
@@ -41,7 +41,7 @@ func ValidAccountName(name string) bool {
 	}
 	if len(name) == 24 {
 		if _, err := hex.DecodeString(name); err == nil {
-			return false // reserved for existing immutable Cage IDs
+			return false // reserved for existing immutable Lee Sandbox IDs
 		}
 	}
 	onlyDigits, mayHaveMark := true, false

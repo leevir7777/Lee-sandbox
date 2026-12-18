@@ -11,7 +11,7 @@ import {
 } from './release-control.mjs';
 import { readPin } from './proxy-core.mjs';
 
-const repository = 'Lee-xeo/Claude-Cage';
+const repository = 'leevir7777/Lee-sandbox';
 const base = `/repos/${repository}`;
 const currentVersion = (await readFile(new URL('../VERSION', import.meta.url), 'utf8')).trim();
 const windowsDependencies = JSON.parse(await readFile(new URL('../packaging/windows/dependencies.json', import.meta.url), 'utf8'));
@@ -40,7 +40,7 @@ async function repositoryFixture(t) {
   }).trimEnd();
   git(['init', '--quiet', '--initial-branch=main']);
   await writeFile(join(root, 'VERSION'), currentVersion + '\n');
-  await writeFile(join(root, 'package.json'), JSON.stringify({ name: 'claude-cage', version: currentVersion }));
+  await writeFile(join(root, 'package.json'), JSON.stringify({ name: 'lee-sandbox', version: currentVersion }));
   for (const directory of ['ui', 'www']) {
     await mkdir(join(root, directory));
     const manifest = { name: directory, version: currentVersion, dependencies: { fixture: '1.0.0' } };

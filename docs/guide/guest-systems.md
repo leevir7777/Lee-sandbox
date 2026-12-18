@@ -25,7 +25,7 @@ Windows ARM64 暂不支持。Windows 家庭版同样可用：在“启用或关�
 - **浏览器。** Firefox 运行在环境内，用于登录、授权和预览开发服务，见[浏览器与网站数据](browser.md)。
 - **编辑器。** code-server 在工作台标签页中打开项目文件。
 - **Claude Desktop。** 需要时在工作台安装官方 Linux 版，见[Claude Desktop](desktop.md)。需要额外虚拟机的 Cowork 暂不支持。
-- **插件与插件市场。** 通过侧栏「插件」打开开放插件市场（`cage-plugins`），按需安装主机或环境内插件（**插件 = MCP + 扩展**），让环境里的 Claude 安全、受控地调用本机能力（如屏幕键鼠、Office 文档、Blender、命令执行等），或为工作台增加自定义沙箱页面。主机插件默认受权限声明与确认弹窗保护，见[插件与插件市场](plugins.md)与[插件开发规范](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/plugins.md)。
+- **插件与插件市场。** 通过侧栏「插件」打开开放插件市场（`cage-plugins`），按需安装主机或环境内插件（**插件 = MCP + 扩展**），让环境里的 Claude 安全、受控地调用本机能力（如屏幕键鼠、Office 文档、Blender、命令执行等），或为工作台增加自定义沙箱页面。主机插件默认受权限声明与确认弹窗保护，见[插件与插件市场](plugins.md)与[插件开发规范](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/plugins.md)。
 
 环境只有一个。所有项目共用其中的系统、工具、账户和文件系统，切换项目不会创建另一台虚拟机。
 
@@ -58,11 +58,11 @@ Debian 13 基础镜像约 320–325 MiB，按处理器架构下载一份。虚�
 
 浏览器图形后端可选自动、Vulkan、OpenGL 或软件渲染；Linux 主机还可尝试 VirGL 加速。实际效果取决于环境中的设备与驱动。浏览器也可手动关闭 WebGL 或阻止 Canvas 图像读取，可能影响部分网站。
 
-启动后可在安全检查面板检测浏览器和 Claude Desktop。检测会列出实际证据、软件回退及未观测项。这些设置随环境保存，开始安装后不能再改，详见[环境创建配置](https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/guest-profile.md)。
+启动后可在安全检查面板检测浏览器和 Claude Desktop。检测会列出实际证据、软件回退及未观测项。这些设置随环境保存，开始安装后不能再改，详见[环境创建配置](https://github.com/leevir7777/Lee-sandbox/blob/main/docs/guest-profile.md)。
 
 ## 更新、重装与数据保留
 
-更新 Cage、重装应用或重新启动都不会更换环境，也不会清空虚拟磁盘。账户、收藏、代理和设置保存在主机的 `~/.claude-cage`；环境里的工具、文件和登录状态保存在持久虚拟磁盘中。备份与卸载步骤见[备份、重装与卸载](maintenance.md#备份重装与卸载)。
+更新 Cage、重装应用或重新启动都不会更换环境，也不会清空虚拟磁盘。账户、收藏、代理和设置保存在主机的 `~/.lee-sandbox`；环境里的工具、文件和登录状态保存在持久虚拟磁盘中。备份与卸载步骤见[备份、重装与卸载](maintenance.md#备份重装与卸载)。
 
 环境存储所在磁盘未连接或迁移尚未完成时，工作台会提示“环境存储需要恢复”。连接原磁盘后，在设置的项目与环境页面点击“重试恢复”。恢复完成前不要另建环境或删除原虚拟磁盘。
 

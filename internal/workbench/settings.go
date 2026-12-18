@@ -12,14 +12,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/exitpolicy"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink"
-	"github.com/Lee-xeo/Claude-Cage/internal/mounts"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/exitpolicy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink"
+	"github.com/leevir7777/Lee-sandbox/internal/mounts"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 type Preferences = controlapi.Preferences
@@ -210,7 +210,7 @@ func mountableEnvironmentDir(dir string) error {
 	if strings.HasPrefix(why, "contains whitespace") {
 		reason = "路径含有空格，Lima 无法把它共享进环境"
 	}
-	return errors.New("Cage 的内部传输目录 " + dir + " " + reason + "。该目录位于 Cage 配置目录旁，用户目录含空格（例如 Windows 账户名含空格）时就会出现。请把 Cage 配置目录移到不含空格的路径后再启动，步骤见故障排查文档“用户目录含空格时环境无法启动”。")
+	return errors.New("Lee Sandbox 的内部传输目录 " + dir + " " + reason + "。该目录位于 Lee Sandbox 配置目录旁，用户目录含空格（例如 Windows 账户名含空格）时就会出现。请把 Lee Sandbox 配置目录移到不含空格的路径后再启动，步骤见故障排查文档“用户目录含空格时环境无法启动”。")
 }
 
 // probeLocation uses the same fail-closed transport as the VM. No host resolver,

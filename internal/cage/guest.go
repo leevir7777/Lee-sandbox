@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 //go:embed guest-setup.sh
@@ -289,7 +289,7 @@ fi
 }
 
 // DebianPrepareScript runs before Lima's own dependency installation as well
-// as Cage setup. Its version check also covers previously created guests.
+// as Lee Sandbox setup. Its version check also covers previously created guests.
 var DebianPrepareScript = DebianPrepareScriptFor("")
 
 // DebianMirrorEnv carries the workbench's Debian source choice to the host
@@ -410,7 +410,7 @@ cage_install_tool mise
 cage_install_tool gh
 cage_install_tool code-server
 cage_install_tool claude
-printf 'Cage tool packages are ready; applying browser and editor components.\n'
+printf 'Lee Sandbox tool packages are ready; applying browser and editor components.\n'
 `
 }
 
@@ -474,7 +474,7 @@ try:
   f.flush();os.fsync(f.fileno())
  os.replace(name,p)
  os.fsync(directory)
- legacy=p.parent.with_name('claude-cage')/'components.updating'
+ legacy=p.parent.with_name('lee-sandbox')/'components.updating'
  try: legacy.unlink()
  except FileNotFoundError: pass
  else:

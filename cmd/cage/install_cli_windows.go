@@ -24,7 +24,7 @@ func installTerminalCommand() int {
 	}
 	root := filepath.Dir(filepath.Dir(exe))
 	if _, err := os.Stat(filepath.Join(root, "Cage.exe")); err != nil || !strings.EqualFold(filepath.Base(filepath.Dir(exe)), "resources") {
-		return fail(fmt.Errorf("请使用完整 Cage 应用 resources 目录中的 cage.exe 安装终端命令"))
+		return fail(fmt.Errorf("请使用完整 Lee Sandbox 应用 resources 目录中的 cage.exe 安装终端命令"))
 	}
 	script, err := os.CreateTemp("", "cage-terminal-*.ps1")
 	if err != nil {
@@ -51,6 +51,6 @@ func installTerminalCommand() int {
 	environment, _ := windows.UTF16PtrFromString("Environment")
 	send := windows.NewLazySystemDLL("user32.dll").NewProc("SendMessageTimeoutW")
 	_, _, _ = send.Call(0xffff, 0x001a, 0, uintptr(unsafe.Pointer(environment)), 2, 3000, 0)
-	fmt.Println("已注册 Cage 终端命令，重新打开终端即可使用。")
+	fmt.Println("已注册 Lee Sandbox 终端命令，重新打开终端即可使用。")
 	return 0
 }

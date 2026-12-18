@@ -24,7 +24,7 @@ function ignoredOnPush(path) {
 }
 
 test('website and README changes skip platforms on PR and main push', () => {
-  for (const path of ['README.md', 'README.fr.md', 'www/src/components/CageHome.astro', 'assets/community-qq.png', 'assets/community-wechat.png', 'assets/network-checks.png', 'assets/claude-cage-character.png', 'assets/community-browser-check.png', 'assets/community-browser-check-cropped.png']) {
+  for (const path of ['README.md', 'README.fr.md', 'www/src/components/CageHome.astro', 'assets/community-qq.png', 'assets/community-wechat.png', 'assets/network-checks.png', 'assets/lee-sandbox-character.png', 'assets/community-browser-check.png', 'assets/community-browser-check-cropped.png']) {
     assert.equal(prScope([path]), 'false true', path);
     assert.equal(ignoredOnPush(path), true, path);
   }

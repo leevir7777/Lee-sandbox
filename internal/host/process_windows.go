@@ -6,7 +6,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// The PIDs checked here are Cage's own processes, which the same user can
+// The PIDs checked here are Lee Sandbox's own processes, which the same user can
 // always open for limited queries. Access denied means the PID was reused by
 // another account or a protected system process. Unknown failures stay
 // conservative.

@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 // These are ArchivePlugin content digests (paths and uncompressed file bytes).

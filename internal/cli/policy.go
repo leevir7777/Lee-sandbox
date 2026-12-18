@@ -11,9 +11,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/guard"
-	"github.com/Lee-xeo/Claude-Cage/internal/netguard"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/guard"
+	"github.com/leevir7777/Lee-sandbox/internal/netguard"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
 )
 
 // The network and guarded-files policies are read when a VM boots, by its

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 type AgentError = desktopclient.AgentError
@@ -30,7 +30,7 @@ func AgentStartService(ctx context.Context, configPath string) error {
 			if ctx.Err() != nil {
 				return &AgentError{Code: "service_start_timeout", Message: "The controller has not become ready. It may still be starting.", NextAction: "doctor", Retryable: true}
 			}
-			return &AgentError{Code: "service_start_failed", Message: "Cage could not start its controller.", NextAction: "doctor"}
+			return &AgentError{Code: "service_start_failed", Message: "Lee Sandbox could not start its controller.", NextAction: "doctor"}
 		}
 	} else if err != nil {
 		return &AgentError{Code: "service_unavailable", Message: "The controller cannot be authenticated. Preserve its data and inspect diagnostics.", NextAction: "doctor"}
@@ -125,7 +125,7 @@ func lockedJob(job Job) lockedAgentJob {
 		view.Message = "已取消"
 	case job.Error != "":
 		view.Message = "操作失败"
-		view.Error = "解锁 Cage 后可查看失败原因"
+		view.Error = "解锁 Lee Sandbox 后可查看失败原因"
 	case job.ID != "":
 		view.Message = "已完成"
 	}

@@ -17,7 +17,7 @@ export function assertConnection(connectionID) {
 
 export function connectionHeaders(path, context = current) {
   if (path === "/session" || (path.startsWith("/client/") && !isClientSessionPath(path))) return {};
-  return { "X-Cage-Connection": context.connection_id || "disconnected" };
+  return { "X-Lee Sandbox-Connection": context.connection_id || "disconnected" };
 }
 
 export const isProjectSharesPath = (path) => path === "/client/project-shares" || path.startsWith("/client/project-shares/");

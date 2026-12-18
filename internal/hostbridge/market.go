@@ -47,11 +47,11 @@ var marketReleaseTimeout = 20 * time.Second
 
 // CommunityMarket is the public plugin repository.
 var CommunityMarket = Market{
-	IndexURL:             "https://raw.githubusercontent.com/Lee-xeo/cage-plugins/main/index.json",
-	ArchivePrefix:        "https://raw.githubusercontent.com/Lee-xeo/cage-plugins/main/dist/",
-	ReleaseArchivePrefix: "https://github.com/Lee-xeo/cage-plugins/releases/download/packages/",
-	StatsURL:             "https://github.com/Lee-xeo/cage-plugins/releases/download/packages/stats.json",
-	IconPrefix:           "https://raw.githubusercontent.com/Lee-xeo/cage-plugins/main/plugins/",
+	IndexURL:             "https://raw.githubusercontent.com/leevir7777/cage-plugins/main/index.json",
+	ArchivePrefix:        "https://raw.githubusercontent.com/leevir7777/cage-plugins/main/dist/",
+	ReleaseArchivePrefix: "https://github.com/leevir7777/cage-plugins/releases/download/packages/",
+	StatsURL:             "https://github.com/leevir7777/cage-plugins/releases/download/packages/stats.json",
+	IconPrefix:           "https://raw.githubusercontent.com/leevir7777/cage-plugins/main/plugins/",
 }
 
 // MarketEntry is one plugin in the list.
@@ -375,7 +375,7 @@ func (m Market) valid(entry MarketEntry) bool {
 	if entry.Kind != "" && entry.Kind != KindHost && entry.Kind != KindGuest || len(entry.DisplayName) > 80 {
 		return false
 	}
-	if entry.Engines != nil && !engineRange.MatchString(entry.Engines.Cage) {
+	if entry.Engines != nil && !engineRange.MatchString(entry.Engines.Lee Sandbox) {
 		return false
 	}
 	return entry.Target == "" || marketTarget.MatchString(entry.Target)

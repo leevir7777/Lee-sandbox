@@ -1,18 +1,18 @@
 <div align="center">
 
-<h1>Claude Cage</h1>
+<h1>Lee Sandbox</h1>
 
 **Mantenga a la señorita Claude en una jaula para que podamos proteger mejor nuestro tiempo juntos.**
 
-<img src="assets/claude-cage-character.png" alt="Claude Cage" width="320" />
+<img src="assets/lee-sandbox-character.png" alt="Lee Sandbox" width="320" />
 
-[![Release](https://img.shields.io/github/v/release/Lee-xeo/Claude-Cage?include_prereleases)](https://github.com/Lee-xeo/Claude-Cage/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/leevir7777/Lee-sandbox?include_prereleases)](https://github.com/leevir7777/Lee-sandbox/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily?language=Go" alt="Trendshift — Go Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly?language=Go" alt="Trendshift — Go Repository of the Week" width="250" height="55" /></a>
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily" alt="Trendshift — Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly" alt="Trendshift — Repository of the Week" width="250" height="55" /></a>
 
-**[Sitio web del proyecto](https://claude-cage.com/) · [Descargar aplicación](https://claude-cage.com/es/#download) · [Empezando](docs/getting-started.md) · [Preguntas frecuentes](docs/troubleshooting.md) · [Guía de uso (chino)](https://claude-cage.com/docs/)**
+**[Sitio web del proyecto](https://lee-sandbox.931200.xyz/) · [Descargar aplicación](https://lee-sandbox.931200.xyz/es/#download) · [Empezando](docs/getting-started.md) · [Preguntas frecuentes](docs/troubleshooting.md) · [Guía de uso (chino)](https://lee-sandbox.931200.xyz/docs/)**
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Español](README.es.md) · [မြန်မာဘာသာ](README.my.md) · [Беларуская](README.be.md) · [پښتو](README.ps.md) · [دری](README.prs.md) · [አማርኛ](README.am.md) · [Soomaali](README.so.md) · [ትግርኛ](README.ti.md) · [Français](README.fr.md)
 
@@ -27,14 +27,14 @@
 Así, Cage logra tres objetivos a la vez:
 
 - **Encerrar lo peligroso y liberar lo útil.** La señorita Claude permanece cómoda en su jaula, sentada sobre su pequeño cangrejo, y simplemente extiende la mano para resolver el trabajo exterior, sin tener que reconstruir toda una oficina dentro de Cage.
-- **Colaboración desacoplada con la comunidad mediante el mercado de plugins.** En nuestro [mercado de plugins abierto (cage-plugins)](https://github.com/Lee-xeo/cage-plugins), **plugin = MCP + extensión**: MCP aporta capacidades a Claude y la extensión personaliza Cage. La comunidad aporta herramientas y vistas en el mercado sin saturar las issues del repositorio principal, mientras el equipo de Cage se enfoca en el núcleo.
+- **Colaboración desacoplada con la comunidad mediante el mercado de plugins.** En nuestro [mercado de plugins abierto (cage-plugins)](https://github.com/leevir7777/cage-plugins), **plugin = MCP + extensión**: MCP aporta capacidades a Claude y la extensión personaliza Cage. La comunidad aporta herramientas y vistas en el mercado sin saturar las issues del repositorio principal, mientras el equipo de Cage se enfoca en el núcleo.
 - **Conforme, seguro, ligero, local, económico y listo para usar en un clic.** Ya no hace falta mantener sistemas invitados complejos ni temer que Claude quede limitado, ni pagar costes elevados en la nube ni arriesgar la seguridad de tus datos: todo funciona de manera elegante en tu propio equipo.
 
 ## Hartazgo con Anthropic
 
-Como usuarios normales que sólo queremos hablar y colaborar con Claude, estamos cansados de configurar instancias de VPS, perfiles de huellas dactilares del navegador y comprobaciones del entorno, mientras nos preocupamos por las prohibiciones de cuentas y las pérdidas financieras. Presentamos **Claude Cage** — **una aplicación de escritorio lista para usar: configure su propio proxy de red y administre su entorno aislado ligero, zona horaria, idioma, comprobaciones de entorno y plugins en un solo lugar.**
+Como usuarios normales que sólo queremos hablar y colaborar con Claude, estamos cansados de configurar instancias de VPS, perfiles de huellas dactilares del navegador y comprobaciones del entorno, mientras nos preocupamos por las prohibiciones de cuentas y las pérdidas financieras. Presentamos **Lee Sandbox** — **una aplicación de escritorio lista para usar: configure su propio proxy de red y administre su entorno aislado ligero, zona horaria, idioma, comprobaciones de entorno y plugins en un solo lugar.**
 
-Claude Cage reúne terminal, navegador, editor, Claude Desktop oficial y mercado de plugins en un mismo espacio de trabajo aislado. En macOS, Windows y Linux se usa el mismo entorno Debian 13 ligero. Comparte solo los proyectos que elijas, gestiona la red por separado, usa herramientas del equipo de forma segura mediante plugins, conecta tu servidor por SSH y continúa las tareas desde el teléfono. Sus funciones principales:
+Lee Sandbox reúne terminal, navegador, editor, Claude Desktop oficial y mercado de plugins en un mismo espacio de trabajo aislado. En macOS, Windows y Linux se usa el mismo entorno Debian 13 ligero. Comparte solo los proyectos que elijas, gestiona la red por separado, usa herramientas del equipo de forma segura mediante plugins, conecta tu servidor por SSH y continúa las tareas desde el teléfono. Sus funciones principales:
 
 - Configuraciones de red aisladas del host; Cage enruta todo el tráfico de red dentro de su entorno a través de su propio proxy de red.
 - Configuración de huellas digitales del navegador aislada del host, incluida la zona horaria y el idioma, con sincronización automática con la ubicación IP del proxy de red
@@ -55,9 +55,9 @@ Claude Cage reúne terminal, navegador, editor, Claude Desktop oficial y mercado
 
 ## ¿Qué puedes hacer con la jaula?
 
-- **Usa Claude Code desde la terminal de tu equipo (v0.2.2).** `cage login` abre el navegador de Cage para iniciar sesión en tu cuenta de Claude. Ejecuta `cage claude` en la carpeta del proyecto para compartirla y abrir una sesión con la cuenta predeterminada. Si tienes una cuenta llamada `sarah`, usa `cage sarah` para elegirla solo en esa ejecución. El comando `cage` sin argumentos muestra la ayuda. `cage start` inicia en segundo plano el servicio de Cage y la máquina virtual local, y espera hasta que el entorno esté listo. `cage up` abre la aplicación de escritorio o trae su ventana al frente. Para actualizar Cage desde la terminal, ejecuta `cage update`. Cuando se publique el paquete npm de v0.2.2, podrás instalarlo con `npm install -g claude-cage`. [Comandos y ejemplos](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **Usa Claude Code desde la terminal de tu equipo (v0.2.2).** `cage login` abre el navegador de Cage para iniciar sesión en tu cuenta de Claude. Ejecuta `cage claude` en la carpeta del proyecto para compartirla y abrir una sesión con la cuenta predeterminada. Si tienes una cuenta llamada `sarah`, usa `cage sarah` para elegirla solo en esa ejecución. El comando `cage` sin argumentos muestra la ayuda. `cage start` inicia en segundo plano el servicio de Cage y la máquina virtual local, y espera hasta que el entorno esté listo. `cage up` abre la aplicación de escritorio o trae su ventana al frente. Para actualizar Cage desde la terminal, ejecuta `cage update`. Cuando se publique el paquete npm de v0.2.2, podrás instalarlo con `npm install -g lee-sandbox`. [Comandos y ejemplos](docs/guide/workbench.md#在本机终端使用-claude-code)
 - **Trabaja en una sola ventana.** Ejecute Claude Code en la terminal, revise los cambios en el editor y use el navegador Cage para obtener una vista previa de los servicios e iniciar sesión.
-- **Desbloquea todas las capacidades con el mercado de plugins.** El [mercado abierto de plugins (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) sigue la fórmula «plugin = MCP + extensión»: permite a Claude usar herramientas del equipo de forma segura y controlada (control de pantalla y teclado/ratón, documentos Office, Blender, comandos) y añadir vistas en espacio aislado a Cage con permisos explícitos y confirmación del usuario. [Guía de plugins](docs/guide/plugins.md) · [Especificación](docs/plugins.md)
+- **Desbloquea todas las capacidades con el mercado de plugins.** El [mercado abierto de plugins (cage-plugins)](https://github.com/leevir7777/cage-plugins) sigue la fórmula «plugin = MCP + extensión»: permite a Claude usar herramientas del equipo de forma segura y controlada (control de pantalla y teclado/ratón, documentos Office, Blender, comandos) y añadir vistas en espacio aislado a Cage con permisos explícitos y confirmación del usuario. [Guía de plugins](docs/guide/plugins.md) · [Especificación](docs/plugins.md)
 - **Un mismo entorno ligero en todas las plataformas.** Cage usa el mismo entorno Debian 13 ligero en macOS, Windows y Linux, sin mantener múltiples sistemas invitados complejos y con la misma forma de trabajar. [Entorno Debian](docs/guide/guest-systems.md)
 - **Controla lo que compartes.** Solo se comparten el espacio de trabajo predeterminado y las carpetas de proyectos abiertas explícitamente. El estado de inicio de sesión de Claude, los perfiles del navegador y las claves SSH del host no se importan automáticamente.
 - **Vea el estado de su red.** La administración de proxy de red incorporada le permite importar suscripciones, seleccionar puntos finales y verificar la IP de salida. El entorno permanece fuera de línea hasta que se superan las comprobaciones críticas. Si el proxy de red no está disponible, no se recurre a una conexión directa como alternativa.
@@ -72,7 +72,7 @@ Claude Cage reúne terminal, navegador, editor, Claude Desktop oficial y mercado
 Envíe esta solicitud a su agente de IA (codex, dsh, workbuddy; probablemente no Claude Code 😁):
 
 ```markdown
-Instala y configura Cage siguiendo https://claude-cage.com/agent.md. Primero busca un Cage CLI ya instalado en la ubicación predeterminada de esta plataforma, ejecuta `agent capabilities` y comprueba protocol y operations en el JSON devuelto. Si no hay un CLI utilizable, instala o actualiza con un paquete oficial de Release (verificando SHA256SUMS) y vuelve a comprobarlo. Pídeme permiso antes de compilar desde el código fuente. Importa en Cage el nodo que exporté a [ruta del archivo]. Si uso una cadena de proxies, configura primero el nodo intermedio y luego el de salida. Comprueba que la IP pública de salida coincida con [IP esperada]. Conserva las cuentas, los proyectos y los datos de la máquina virtual existentes. Pregúntame antes de cualquier paso que requiera autorización del sistema o de abrir una issue en el proyecto; si surge un problema, explícame la causa y la solución que propones.
+Instala y configura Cage siguiendo https://lee-sandbox.931200.xyz/agent.md. Primero busca un Cage CLI ya instalado en la ubicación predeterminada de esta plataforma, ejecuta `agent capabilities` y comprueba protocol y operations en el JSON devuelto. Si no hay un CLI utilizable, instala o actualiza con un paquete oficial de Release (verificando SHA256SUMS) y vuelve a comprobarlo. Pídeme permiso antes de compilar desde el código fuente. Importa en Cage el nodo que exporté a [ruta del archivo]. Si uso una cadena de proxies, configura primero el nodo intermedio y luego el de salida. Comprueba que la IP pública de salida coincida con [IP esperada]. Conserva las cuentas, los proyectos y los datos de la máquina virtual existentes. Pregúntame antes de cualquier paso que requiera autorización del sistema o de abrir una issue en el proyecto; si surge un problema, explícame la causa y la solución que propones.
 ```
 
 Cage no admite como nodo la dirección local en la que escucha Clash/Mihomo o sing-box, por ejemplo `127.0.0.1:7890`. [Migrar una cadena de proxies](docs/guide/network.md#把原客户端的代理链迁到-cage)
@@ -83,13 +83,13 @@ Todo lo que necesita es un punto final de proxy de red confiable. Este proyecto 
 
 Cage admite macOS, Windows y Linux: Apple Silicon e Intel Mac con macOS 14+, Windows 10 22H2 / 11 x64 y Debian 12 / Ubuntu 22.04 / 24.04 x86_64. En Ubuntu 24.04 ARM64 se puede compilar el paquete de escritorio siguiendo la guía de Linux. Windows ARM64 aún no es compatible. [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md).
 
-1. Descargar aplicación: [macOS / Windows / Linux](https://claude-cage.com/es/#download).
+1. Descargar aplicación: [macOS / Windows / Linux](https://lee-sandbox.931200.xyz/es/#download).
 2. macOS: Abra el paquete de instalación y arrastre **Cage** en **Aplicaciones**; luego ejecútelo desde Aplicaciones. Windows: [Guía de instalación](docs/windows.md#安装并开始工作) · Linux: [Guía de instalación](docs/linux.md#安装并开始工作).
 3. Siga las instrucciones de la aplicación para configurar su propio proxy de red, iniciar el entorno y abrir un proyecto.
 
 El instalador incluye el espacio de trabajo y el motor del proxy. No necesitas instalar antes Go, Node.js, Docker ni Clash. Al crear el entorno, elige su ubicación; Cage descarga la imagen de Debian 13 y las herramientas de desarrollo. Cage no proporciona servicio de proxy ni cuentas Claude.
 
-El código fuente y los instaladores son públicos. Las notas y sumas de comprobación están en [Releases](https://github.com/Lee-xeo/Claude-Cage/releases).
+El código fuente y los instaladores son públicos. Las notas y sumas de comprobación están en [Releases](https://github.com/leevir7777/Lee-sandbox/releases).
 
 Las funciones dependen de la compilación; las capacidades y verificaciones del instalador público figuran en las notas de la versión.
 
@@ -124,11 +124,11 @@ Para consultar el índice completo, consulte [Índice de documentación](docs/RE
 
 | tu tarea | Empieza aquí |
 |---|---|
-| Debian 13 | [Entorno Debian](https://claude-cage.com/docs/guest-systems/) |
+| Debian 13 | [Entorno Debian](https://lee-sandbox.931200.xyz/docs/guest-systems/) |
 | Instale, configure un proxy de red y abra su primer proyecto | [Empezando](docs/getting-started.md) |
 | Solucionar problemas de descargas, inicio, conectividad e inicio de sesión | [Preguntas frecuentes y recuperación](docs/troubleshooting.md) |
 | Aprenda los controles del teclado, la apariencia, la persistencia de datos y el comportamiento de salida | [Uso diario](docs/getting-started.md#日常使用) |
-| Informar un problema reproducible | [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) |
+| Informar un problema reproducible | [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) |
 | Contribuir correcciones, funciones o documentación: revisión del Issue → invitación como colaborador → PR | [Guía de contribución (chino)](.github/CONTRIBUTING.md) |
 
 El proyecto está evolucionando rápidamente. Únase al grupo comunitario para compartir comentarios; Los mantenedores de la comunidad son bienvenidos.
@@ -137,7 +137,7 @@ El proyecto está evolucionando rápidamente. Únase al grupo comunitario para c
 | :---: | :---: |
 | <a href="assets/community-qq.png"><img src="assets/community-qq.png" alt="QQ group · 273237690" width="240" /></a> | <a href="www/src/assets/community-wechat.png"><img src="www/src/assets/community-wechat.png" alt="WeChat" width="240" /></a> |
 
-[Telegram](https://t.me/claude_cage)
+[Telegram](https://t.me/lee_sandbox)
 
 ## Orígenes y licencias
 
@@ -163,10 +163,10 @@ Gracias a los siguientes proyectos por capacidades fundamentales y referencias d
 - [claude-post-ban-cleanup](https://github.com/l2461090/claude-post-ban-cleanup): referencia para el inventario preciso, la protección de datos y la limpieza recuperable de caché; implementación independiente en Cage.
 
 
-<a href="https://www.star-history.com/?repos=Lee-xeo%2FClaude-Cage&amp;type=date">
+<a href="https://www.star-history.com/?repos=leevir7777%2FLee-sandbox&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" />
-    <img alt="Claude Cage GitHub Star History" src="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" />
+    <img alt="Lee Sandbox GitHub Star History" src="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" width="800" />
   </picture>
 </a>

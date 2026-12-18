@@ -26,19 +26,19 @@ type NodeIssue struct {
 // understands. The bundled Mihomo cannot parse them, so the skip reason names
 // the client and the migration path instead of a generic unsupported protocol.
 var clientOnlyTypes = map[string]string{
-	"ninja": "Clash Verge Ninja 专用的 ninja 协议，Cage 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入",
-	"nexo":  "Clash Neo 专用的 nexo 协议，Cage 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入",
+	"ninja": "Clash Verge Ninja 专用的 ninja 协议，Lee Sandbox 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入",
+	"nexo":  "Clash Neo 专用的 nexo 协议，Lee Sandbox 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入",
 }
 
-// unsupportedCoreTypes are standard Mihomo types that Cage deliberately does
+// unsupportedCoreTypes are standard Mihomo types that Lee Sandbox deliberately does
 // not import. masque needs an inline ECDSA private-key, which the import
 // boundary rejects as a possible local file reference, and runs its own
 // userspace network stack.
 var unsupportedCoreTypes = map[string]string{
-	"masque": "MASQUE 节点暂不支持：Cage 目前不能导入 masque 协议节点，请向服务商获取同一出口的其他协议节点后重新导入",
+	"masque": "MASQUE 节点暂不支持：Lee Sandbox 目前不能导入 masque 协议节点，请向服务商获取同一出口的其他协议节点后重新导入",
 }
 
-// Parse enforces Cage's import boundaries. Call Validate before committing a
+// Parse enforces Lee Sandbox's import boundaries. Call Validate before committing a
 // candidate source; protocol parameters are interpreted by the bundled core.
 // Store.Import also retains skipped-node details.
 func Parse(data []byte, sourceID string) ([]Node, error) {
@@ -96,7 +96,7 @@ func parseSourceNodes(data []byte, sourceID string, relays map[string]*RelayGrou
 	counts := map[string]int{}
 	keyErrors := make([]error, len(proxies))
 	for i, p := range proxies {
-		// Canonicalize only fields Cage reads or rewrites. Protocol parameters
+		// Canonicalize only fields Lee Sandbox reads or rewrites. Protocol parameters
 		// and opaque maps such as HTTP headers belong to the bundled core.
 		keyErrors[i] = normalizeImportKeys(p, "name", "type", "server", "port", "udp", "dialer-proxy")
 		name, _ := p["name"].(string)
@@ -311,7 +311,7 @@ var ErrRelayRequired = errors.New("请在代理链中为此节点配置中转")
 func (n Node) NeedsRelay() bool { return n.Config["dialer-proxy"] == pendingDialer }
 
 // importDialerGroups resolves singleton wrappers and the two automatic group
-// strategies supported by Cage. Never forward provider URLs or probe options.
+// strategies supported by Lee Sandbox. Never forward provider URLs or probe options.
 func importDialerGroups(groups []map[string]any, sourceID string, names map[string]string, direct map[string]bool, relays map[string]*RelayGroup) map[string]string {
 	resolved := map[string]string{}
 	aliases := map[string]string{}

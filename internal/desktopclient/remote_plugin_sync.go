@@ -16,9 +16,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
 )
 
 type RemotePluginSyncEntry struct {
@@ -207,7 +207,7 @@ func (r *clientPluginSyncRunner) runOnce(ctx context.Context) (locked bool, busy
 			continue
 		}
 		if unavailable := manifest.Unavailable(remoteManifest.Version, true); unavailable != "" {
-			skipped = append(skipped, clientPluginSyncItem{Name: name, Version: manifest.Version, Reason: "远程 Cage 版本暂不兼容此插件"})
+			skipped = append(skipped, clientPluginSyncItem{Name: name, Version: manifest.Version, Reason: "远程 Lee Sandbox 版本暂不兼容此插件"})
 			continue
 		}
 

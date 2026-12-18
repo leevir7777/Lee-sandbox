@@ -17,9 +17,9 @@ import (
 	"time"
 
 	"al.essio.dev/pkg/shellescape"
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 	"github.com/lima-vm/sshocker/pkg/reversesshfs"
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/knownhosts"
@@ -150,7 +150,7 @@ func (r *Runtime) Start(ctx context.Context, configPath string, log io.Writer) e
 		return err
 	}
 	if !inspection.State.Exists {
-		return errors.New("容器尚未准备，请先运行 Cage 容器安装")
+		return errors.New("容器尚未准备，请先运行 Lee Sandbox 容器安装")
 	}
 	if inspection.State.Running {
 		if !inspection.State.MountsReady {
@@ -243,7 +243,7 @@ func (r *Runtime) Start(ctx context.Context, configPath string, log io.Writer) e
 			cancel()
 			if err == nil && record.PID == command.Process.Pid {
 				if log != nil {
-					fmt.Fprintln(log, "Cage container network and protected project share are ready.")
+					fmt.Fprintln(log, "Lee Sandbox container network and protected project share are ready.")
 				}
 				return nil
 			}

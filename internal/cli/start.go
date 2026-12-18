@@ -15,18 +15,18 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/env"
-	"github.com/Lee-xeo/Claude-Cage/internal/guard"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostimage"
-	"github.com/Lee-xeo/Claude-Cage/internal/mounts"
-	"github.com/Lee-xeo/Claude-Cage/internal/netguard"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/runscript"
-	"github.com/Lee-xeo/Claude-Cage/internal/state"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/env"
+	"github.com/leevir7777/Lee-sandbox/internal/guard"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/hostimage"
+	"github.com/leevir7777/Lee-sandbox/internal/mounts"
+	"github.com/leevir7777/Lee-sandbox/internal/netguard"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/runscript"
+	"github.com/leevir7777/Lee-sandbox/internal/state"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 var errStop = errors.New("stop")
@@ -496,7 +496,7 @@ func (s *start) ensureRunningLocked() error {
 			currentRoot = currentRoot || paths.Equal(paths.Host(mount.Location), paths.Host(s.dir)) && mount.MountPoint == paths.Guest(s.dir)
 		}
 		if !currentRoot {
-			s.warnf("下载目录与运行中的文件共享不一致。请先保存工作，运行 cage stop 后重新启动；项目文件、会话和登录状态会保留。")
+			s.warnf("下载目录与运行中的文件共享不一致。请先保存工作，运行 lee-sandbox stop 后重新启动；项目文件、会话和登录状态会保留。")
 			return errStop
 		}
 	}
@@ -757,7 +757,7 @@ func (s *start) repairLostShare(wasRunning bool) error {
 	if isCageMode() {
 		// Chinese so the workbench can show this sentence as-is and translate
 		// it. The code share.unmounted is the stable catalog key.
-		s.warnf("错误：虚拟机「%s」的基础共享已脱挂，虚拟机仍在运行。重新挂载需要停止并重启，会中断正在使用它的会话。请先保存工作，运行 cage run --repair <命令>，或停止环境后重新启动。本次不会自动重启。（代码 share.unmounted）", s.name)
+		s.warnf("错误：虚拟机「%s」的基础共享已脱挂，虚拟机仍在运行。重新挂载需要停止并重启，会中断正在使用它的会话。请先保存工作，运行 lee-sandbox run --repair <命令>，或停止环境后重新启动。本次不会自动重启。（代码 share.unmounted）", s.name)
 	} else {
 		s.warnf("Error: the project share is not mounted in VM '%s'. The VM is still running. Pass --repair to stop it and remount the share, or stop the VM and start it again.", s.name)
 	}

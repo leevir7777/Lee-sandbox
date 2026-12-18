@@ -201,7 +201,7 @@ func (m *Manifest) checkDesktopApps(schemes []string) error {
 	case len(apps) > 4:
 		return fmt.Errorf("at most four desktopApps")
 	}
-	if floor, ok := engineFloor(m.Engines.Cage); !ok || slices.Compare(floor[:], desktopAppsSince[:]) < 0 {
+	if floor, ok := engineFloor(m.Engines.Lee Sandbox); !ok || slices.Compare(floor[:], desktopAppsSince[:]) < 0 {
 		return fmt.Errorf("desktopApps need engines.cage of at least %d.%d.%d", desktopAppsSince[0], desktopAppsSince[1], desktopAppsSince[2])
 	}
 	var ids []string

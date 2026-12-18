@@ -15,8 +15,8 @@ import (
 	"al.essio.dev/pkg/shellescape"
 	"golang.org/x/net/http/httpguts"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 var clientMountID = regexp.MustCompile(`^[0-9a-f]{32}$`)
@@ -72,7 +72,7 @@ func (s *Server) closeClientMounts() {
 }
 
 // After a controller crash a disconnected FUSE mount may outlive its stream.
-// Only retire exact Cage names in the guest's reserved, root-owned directory.
+// Only retire exact Lee Sandbox names in the guest's reserved, root-owned directory.
 // rmdir preserves any unexpected nonempty directory.
 func (s *Server) recoverClientMounts(ctx context.Context) error {
 	s.mu.Lock()

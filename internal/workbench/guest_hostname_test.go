@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
-	"github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 )
 
 func TestGuestHostnameRecoveryRequiresOriginalIdentity(t *testing.T) {
@@ -72,7 +72,7 @@ func TestGuestHostnameStartAcceptsOfflineGuest(t *testing.T) {
 
 func TestGuestHostnameScriptIsNeutral(t *testing.T) {
 	lower := strings.ToLower(guestHostnameScript)
-	for _, forbidden := range []string{"claude-cage", "cage", "guest", "vm"} {
+	for _, forbidden := range []string{"lee-sandbox", "cage", "guest", "vm"} {
 		if strings.Contains(lower, forbidden) {
 			t.Fatalf("guest_hostname.py must not contain %q", forbidden)
 		}

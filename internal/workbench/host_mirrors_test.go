@@ -15,7 +15,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 )
 
 func withMirrorFixture(t *testing.T, base string) {
@@ -127,12 +127,12 @@ func TestHostDebianMirrorsSkipsMeasurementWhenDecided(t *testing.T) {
 	if !got.Decided || got.Preference != "ustc" || len(got.Samples) != 0 || contacted {
 		t.Fatalf("saved choice measured again: %+v contacted=%v", got, contacted)
 	}
-	// Without a saved choice the measurement needs the applied Cage proxy.
+	// Without a saved choice the measurement needs the applied Lee Sandbox proxy.
 	s.preferences.DebianMirror = ""
 	recorder = httptest.NewRecorder()
 	s.hostDebianMirrors(recorder, httptest.NewRequest(http.MethodGet, "/api/host/debian-mirrors", nil))
 	if recorder.Code == http.StatusOK || contacted {
-		t.Fatalf("measured without the Cage proxy: %d %s", recorder.Code, recorder.Body)
+		t.Fatalf("measured without the Lee Sandbox proxy: %d %s", recorder.Code, recorder.Body)
 	}
 }
 

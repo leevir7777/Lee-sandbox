@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktop"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/remotehost"
+	"github.com/leevir7777/Lee-sandbox/internal/desktop"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/remotehost"
 )
 
 type remotePluginSessionServices struct {
@@ -154,7 +154,7 @@ func (s *Endpoint) clientPluginsRequest(w http.ResponseWriter, r *http.Request, 
 		JSONReply(w, svc.syncer.Snapshot())
 	case path == "plugins/sync" && r.Method == http.MethodPost:
 		if !s.HasTrustedView(r) {
-			http.Error(w, "请在本机 Cage 窗口同步插件", http.StatusForbidden)
+			http.Error(w, "请在本机 Lee Sandbox 窗口同步插件", http.StatusForbidden)
 			return
 		}
 		svc.syncer.requestSync()
@@ -163,7 +163,7 @@ func (s *Endpoint) clientPluginsRequest(w http.ResponseWriter, r *http.Request, 
 		JSONReply(w, svc.bridge.snapshot())
 	case path == "plugins/bridge" && r.Method == http.MethodPost:
 		if !s.HasTrustedView(r) {
-			http.Error(w, "请在本机 Cage 窗口共享本机插件", http.StatusForbidden)
+			http.Error(w, "请在本机 Lee Sandbox 窗口共享本机插件", http.StatusForbidden)
 			return
 		}
 		var in struct {

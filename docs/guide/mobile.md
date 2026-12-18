@@ -9,7 +9,7 @@ keywords: 移动端 手机 Android iOS iPhone 扫码 二维码 配对码 审批 
 
 在 Android 或 iPhone 安装 Cage 手机客户端，再与电脑配对。Android 需要 8.0 及更新的 arm64 设备和现代 System WebView；iPhone 需要 iOS 17+ 与 Secure Enclave。手机与电脑应使用匹配版本。
 
-Android 用户在[官网下载入口](https://claude-cage.com/#download)选择 Android，下载 APK 后按系统提示允许该下载来源安装应用。后续使用同一签名的新版 APK 覆盖安装，保留手机上的配对记录。
+Android 用户在[官网下载入口](https://lee-sandbox.931200.xyz/#download)选择 Android，下载 APK 后按系统提示允许该下载来源安装应用。后续使用同一签名的新版 APK 覆盖安装，保留手机上的配对记录。
 
 iOS 用户在自己的 Mac 上构建并为设备签名，步骤见下文。
 
@@ -20,7 +20,7 @@ iOS 用户在自己的 Mac 上构建并为设备签名，步骤见下文。
 ## iOS 本地构建
 
 1. 在 Mac 安装完整 Xcode 和 iOS SDK，首次打开 Xcode 完成组件安装。准备 Node.js 24 与 Go，Go 版本遵循仓库中的 `go.mod`。
-2. 下载 [Cage 源码](https://github.com/Lee-xeo/Claude-Cage)，在仓库根目录执行以下命令，生成手机界面、原生连接库和 iOS 应用。
+2. 下载 [Cage 源码](https://github.com/leevir7777/Lee-sandbox)，在仓库根目录执行以下命令，生成手机界面、原生连接库和 iOS 应用。
 
    ```sh
    npm ci --prefix ui
@@ -30,7 +30,7 @@ iOS 用户在自己的 Mac 上构建并为设备签名，步骤见下文。
 
 3. 在 Xcode 选择 `CageMobile` scheme，在 Signing & Capabilities 中选择自己的开发团队，连接 iPhone 并选择该设备，再点击 Run。按设备提示信任开发签名并启用开发者模式。
 
-构建产物位于 `mobile/.build/ios/`，设备证书与签名由自己的 Apple 开发账户管理。安装后按照下文配对电脑。需要导出供本人设备安装的开发 IPA，可查看[移动端构建说明](https://github.com/Lee-xeo/Claude-Cage/blob/main/mobile/README.md#ios-本地构建)。
+构建产物位于 `mobile/.build/ios/`，设备证书与签名由自己的 Apple 开发账户管理。安装后按照下文配对电脑。需要导出供本人设备安装的开发 IPA，可查看[移动端构建说明](https://github.com/leevir7777/Lee-sandbox/blob/main/mobile/README.md#ios-本地构建)。
 
 <figure class="guide-shot">
   <a href="../../www/public/docs/screenshots/mobile-pairing.jpg" target="_blank" rel="noopener" aria-label="查看原图：电脑端的手机配对入口与中继选择"><img src="../../www/public/docs/screenshots/mobile-pairing.jpg" alt="电脑端的手机配对入口与中继选择" width="2560" height="1764" loading="lazy" decoding="async" /></a>
@@ -40,7 +40,7 @@ iOS 用户在自己的 Mac 上构建并为设备签名，步骤见下文。
 ## 扫码或使用配对码
 
 1. 电脑进入“设置 → 远程连接 → 手机连接”，点“生成配对二维码”。二维码约两分钟有效，过期后刷新。
-   没有已配对的手机时，电脑只在点下这个按钮时才经本机网络连接所选的中继，为这次配对开一个转发通道。配对之后，只要还留着已配对的手机，电脑会保持与中继的连接，手机才能找到它；移除全部已配对设备后不再连接。使用“Cage 官方中继”时连接的是 `43.142.88.90`（地址写在 [`internal/mobilelink/link.go`](https://github.com/Lee-xeo/Claude-Cage/blob/main/internal/mobilelink/link.go) 里）。官方中继由 Cage 项目组运营，只转发连接，不存储经它传输的内容。中继能看到什么见下文[使用自建中继](#使用自建中继)。
+   没有已配对的手机时，电脑只在点下这个按钮时才经本机网络连接所选的中继，为这次配对开一个转发通道。配对之后，只要还留着已配对的手机，电脑会保持与中继的连接，手机才能找到它；移除全部已配对设备后不再连接。使用“Cage 官方中继”时连接的是 `43.142.88.90`（地址写在 [`internal/mobilelink/link.go`](https://github.com/leevir7777/Lee-sandbox/blob/main/internal/mobilelink/link.go) 里）。官方中继由 Cage 项目组运营，只转发连接，不存储经它传输的内容。中继能看到什么见下文[使用自建中继](#使用自建中继)。
 2. 手机首页点“连接电脑 → 扫码连接”，允许相机并扫描完整二维码。
 3. 相机不方便时，在电脑点“复制配对码”，手机选择配对码入口，粘贴这串一次性代码。
 4. 连接成功后会打开左侧栏。点工具即可在主区操作，点左上角的 Cage Logo 可以重新打开侧栏。下次可在“连接电脑”里重新连接已配对设备。
@@ -113,6 +113,6 @@ iOS 用户在自己的 Mac 上构建并为设备签名，步骤见下文。
 
 电脑在“设置 → 远程连接”选择自建中继并保存 HTTPS 地址，手机设置也填写同一地址。需管理令牌时只在电脑填写。保存后再生成新配对码，已有配对不会自动搬到另一台中继，迁移需撤销并重新配对。
 
-中继转发连接，不运行你的项目。它可以看到连接地址、时间和流量大小；电脑与手机在转发通道内核对身份并加密通信。自建中继需使用与手机协议匹配的部署程序，部署材料与命令行连接助手见[中继说明](https://github.com/Lee-xeo/Claude-Cage/blob/main/deploy/relay/README.md)。
+中继转发连接，不运行你的项目。它可以看到连接地址、时间和流量大小；电脑与手机在转发通道内核对身份并加密通信。自建中继需使用与手机协议匹配的部署程序，部署材料与命令行连接助手见[中继说明](https://github.com/leevir7777/Lee-sandbox/blob/main/deploy/relay/README.md)。
 
 若手机提示默认 Claude Desktop 已删除或合并，在电脑上打开“Claude 账号管理”，点账号列表下方的“恢复默认 Desktop”并确认。旧默认应用资料会保存在客机的 `~/.local/share/cage/desktop-archives/default-*`。打开恢复的默认实例并登录，即可从手机重试。同一账号已有的编号 Desktop 会保留，两个窗口沿用这个账号的配置和出口。

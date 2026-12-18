@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 func TestProxyDelayBatchBoundsConcurrencyAndKeepsSelection(t *testing.T) {

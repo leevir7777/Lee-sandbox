@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 )
 
 func TestAutomaticRegionSettingsPreserveManualOverrides(t *testing.T) {
@@ -37,14 +37,14 @@ func TestAutomaticRegionSettingsPreserveManualOverrides(t *testing.T) {
 func TestAccountTimezoneEnvironmentRunsBeforePrivilegeDrop(t *testing.T) {
 	setup := accountTimezoneEnvironment("America/New_York")
 	if strings.Contains(setup, "CAGE_") {
-		t.Fatalf("setup exposes a Cage variable:\n%s", setup)
+		t.Fatalf("setup exposes a Lee Sandbox variable:\n%s", setup)
 	}
 	wrapped := wrapAccountNamespace("ip netns exec net-a unshare -m", setup, "true")
 	mount, drop := strings.Index(wrapped, "mount --bind \"$account_environment\""), strings.Index(wrapped, "setpriv")
 	if mount < 0 || drop < mount {
 		t.Fatalf("environment is not replaced before setpriv:\n%s", wrapped)
 	}
-	if plain := wrapAccountNamespace("ip netns exec net-a unshare -m", "", "true"); strings.Contains(plain, "claude-cage/environment") {
+	if plain := wrapAccountNamespace("ip netns exec net-a unshare -m", "", "true"); strings.Contains(plain, "lee-sandbox/environment") {
 		t.Fatalf("account without a node timezone replaced the environment:\n%s", plain)
 	}
 }
@@ -76,7 +76,7 @@ func TestAccountTimezoneEnvironmentReplacesOnlyTimezone(t *testing.T) {
 			if err := os.WriteFile(environment, []byte("TZ=Asia/Shanghai\nLANG=zh_CN.UTF-8\nLC_ALL=zh_CN.UTF-8\nBROWSER=/usr/local/bin/cage-open"), 0644); err != nil {
 				t.Fatal(err)
 			}
-			script := strings.NewReplacer("/etc/workbench/environment", environment, "/etc/claude-cage/environment", filepath.Join(dir, "legacy-env"), "/run/", run+"/").Replace(accountTimezoneEnvironment("America/New_York"))
+			script := strings.NewReplacer("/etc/workbench/environment", environment, "/etc/lee-sandbox/environment", filepath.Join(dir, "legacy-env"), "/run/", run+"/").Replace(accountTimezoneEnvironment("America/New_York"))
 			cmd := exec.Command("bash", "-c", "set -eu\n"+script)
 			cmd.Env = []string{"PATH=" + bin + ":/usr/bin:/bin"}
 			if out, err := cmd.CombinedOutput(); err != nil {

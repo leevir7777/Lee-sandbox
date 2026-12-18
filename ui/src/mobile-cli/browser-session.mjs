@@ -124,7 +124,7 @@ export function connectDisplay(stage, update, id, start, tool, initialURL, optio
     frame = null;
     if (!desktop && operation === "frame" && error.status === 503) opened = mayExist = false;
     const reopen = !opened || [401, 404, 410, 423].includes(error.status) || (error.status === 403 && operation !== "action");
-    const message = error.status === 404 && !opened ? mobileText("这台电脑尚不支持{0}，请更新电脑端 Cage。", toolName) :
+    const message = error.status === 404 && !opened ? mobileText("这台电脑尚不支持{0}，请更新电脑端 Lee Sandbox。", toolName) :
       error.message;
     // A foreground notification may retry a frame, never an open or input.
     // Preserve expired-session and uncertain-write notices across pagehide.

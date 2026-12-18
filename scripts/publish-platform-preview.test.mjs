@@ -66,7 +66,7 @@ test('consolidation preserves macOS checksums and rejects conflicting version as
 
 test('only main CI or main merge queue runs of a commit on main can supply packages', () => {
   const sha = 'a'.repeat(40);
-  const base = { conclusion: 'success', head_repository: { full_name: 'Lee-xeo/Claude-Cage' }, head_sha: sha };
+  const base = { conclusion: 'success', head_repository: { full_name: 'leevir7777/Lee-sandbox' }, head_sha: sha };
   const onMain = () => ({ status: 'ahead' });
   for (const run of [
     { ...base, path: '.github/workflows/ci.yml', event: 'push', head_branch: 'main' },
@@ -78,7 +78,7 @@ test('only main CI or main merge queue runs of a commit on main can supply packa
     { ...base, path: '.github/workflows/pr-checks.yml', event: 'pull_request', head_branch: 'feature' },
     { ...base, path: '.github/workflows/pr-checks.yml', event: 'merge_group', head_branch: 'gh-readonly-queue/other/pr-1' },
     { ...base, path: '.github/workflows/ci.yml', event: 'push', head_branch: 'main', conclusion: 'failure' },
-    { ...base, path: '.github/workflows/ci.yml', event: 'push', head_branch: 'main', head_repository: { full_name: 'fork/Claude-Cage' } },
+    { ...base, path: '.github/workflows/ci.yml', event: 'push', head_branch: 'main', head_repository: { full_name: 'fork/Lee-sandbox' } },
   ]) assert.throws(() => assertPublishableRun(run, onMain));
   // A queue entry that was removed before merging is not on main.
   assert.throws(() => assertPublishableRun({ ...base, path: '.github/workflows/pr-checks.yml', event: 'merge_group',

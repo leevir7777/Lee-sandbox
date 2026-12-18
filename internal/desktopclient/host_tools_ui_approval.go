@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktop"
+	"github.com/leevir7777/Lee-sandbox/internal/desktop"
 )
 
 const (
@@ -23,7 +23,7 @@ var (
 )
 
 // uiApprovalRequest carries structured metadata for a pending host command or
-// plugin tool approval so the trusted Cage desktop window can present a clear,
+// plugin tool approval so the trusted Lee Sandbox desktop window can present a clear,
 // theme-matched confirmation dialog instead of a raw OS alert.
 type UIApprovalRequest struct {
 	ID           string   `json:"id"`
@@ -304,7 +304,7 @@ func (b *UIApprovalBroker) Respond(id string, scope desktop.Scope) error {
 	return nil
 }
 
-// approvalFromWindow reports a request from the Cage window itself. The host
+// approvalFromWindow reports a request from the Lee Sandbox window itself. The host
 // agent channel carries the same trusted cookie, and automation must not be
 // able to read or answer a prompt meant for the person at the window.
 func (s *Endpoint) approvalFromWindow(r *http.Request) bool {
@@ -313,7 +313,7 @@ func (s *Endpoint) approvalFromWindow(r *http.Request) bool {
 
 func (s *Endpoint) HostApprovalEvents(w http.ResponseWriter, r *http.Request) {
 	if !s.approvalFromWindow(r) {
-		http.Error(w, "授权弹窗仅发送到本机 Cage 窗口", http.StatusForbidden)
+		http.Error(w, "授权弹窗仅发送到本机 Lee Sandbox 窗口", http.StatusForbidden)
 		return
 	}
 	controller := http.NewResponseController(w)
@@ -378,7 +378,7 @@ func (s *Endpoint) HostApprovalEvents(w http.ResponseWriter, r *http.Request) {
 
 func (s *Endpoint) HostApprovalRespond(w http.ResponseWriter, r *http.Request) {
 	if !s.approvalFromWindow(r) {
-		http.Error(w, "请在本机 Cage 窗口处理授权请求", http.StatusForbidden)
+		http.Error(w, "请在本机 Lee Sandbox 窗口处理授权请求", http.StatusForbidden)
 		return
 	}
 	id := strings.TrimSpace(r.PathValue("id"))

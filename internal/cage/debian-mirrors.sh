@@ -9,7 +9,7 @@ preference=auto
 # The user's own preference. Before an earlier installation's settings are
 # copied to the current directory, it is still found under its former name.
 source=/etc/workbench/debian-mirror
-for file in /etc/workbench/debian-mirror /etc/claude-cage/debian-mirror; do
+for file in /etc/workbench/debian-mirror /etc/lee-sandbox/debian-mirror; do
   if [ -f "$file" ]; then
     preference=$(cat "$file")
     source=$file

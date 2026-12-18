@@ -2,7 +2,7 @@
 // and the desktop and command-line clients. It has no workload runtime.
 package controlapi
 
-import "github.com/Lee-xeo/Claude-Cage/internal/exitpolicy"
+import "github.com/leevir7777/Lee-sandbox/internal/exitpolicy"
 
 type Preferences struct {
 	TransferAllowUnclean bool `json:"transfer_allow_unclean"`

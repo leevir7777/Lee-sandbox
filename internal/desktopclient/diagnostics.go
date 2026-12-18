@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 // ClientDiagnosticProfile keeps the standalone controller's logs and

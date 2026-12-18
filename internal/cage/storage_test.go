@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 func newStorageFixture(t *testing.T) (string, string) {
@@ -429,7 +429,7 @@ func TestStorageDeletedAndRecreatedEmptyIsMissing(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			profile, root := newStorageFixture(t)
-			dir := filepath.Join(root, "Cage", "CageData")
+			dir := filepath.Join(root, "Lee Sandbox", "CageData")
 			if err := os.MkdirAll(filepath.Dir(dir), 0700); err != nil {
 				t.Fatal(err)
 			}

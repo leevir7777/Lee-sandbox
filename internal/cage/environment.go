@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 type EnvironmentRecord struct {
@@ -38,7 +38,7 @@ func LoadEnvironmentRecord(profile string) (EnvironmentRecord, error) {
 func DefaultEnvironmentDir(profile string) string {
 	path := filepath.Clean(profile) + "-downloads"
 	if home, err := os.UserHomeDir(); err == nil {
-		defaultProfile := filepath.Join(home, ".claude-cage")
+		defaultProfile := filepath.Join(home, ".lee-sandbox")
 		if !paths.Equal(profile, defaultProfile) && storagepath.Contains(defaultProfile, profile) {
 			if relative, err := filepath.Rel(defaultProfile, profile); err == nil {
 				path = filepath.Join(defaultProfile+"-downloads", relative)
@@ -80,7 +80,7 @@ func EnvironmentIdentityDir(profile string) string {
 	return EnvironmentDir(profile)
 }
 
-// InstanceName is shared by the controller and each Cage CLI subprocess.
+// InstanceName is shared by the controller and each Lee Sandbox CLI subprocess.
 // It uses the same spelling as the CLI's AbsDir, including Windows drives.
 func InstanceName(profile, workspace string) string {
 	if saved, err := LoadEnvironmentRecord(profile); err == nil && saved.IdentityDirectory != "" &&

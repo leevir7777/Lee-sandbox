@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -134,7 +134,7 @@ func TestProxyRouteAPIIsAtomicAndSurvivesRefresh(t *testing.T) {
 			if job.Error != "" {
 				t.Fatal(job.Error)
 			}
-			if !strings.Contains(job.Message, "启动 Cage 环境后完成联网检查") || !job.SettingsSaved {
+			if !strings.Contains(job.Message, "启动 Lee Sandbox 环境后完成联网检查") || !job.SettingsSaved {
 				t.Fatalf("an applied chain without a running VM must report the pending check: %+v", job)
 			}
 			break
@@ -458,7 +458,7 @@ func TestProxyStoppedReportsLastCoreStartFailure(t *testing.T) {
 	t.Cleanup(func() { validateProxyCore, startProxyCore, stopProxyCore = oldValidate, oldStart, oldStop })
 	validateProxyCore = func(context.Context, string, managedproxy.Store) error { return nil }
 	stopProxyCore = func(string) error { return nil }
-	const reason = "Cage 代理端口已被占用，请更换独立端口"
+	const reason = "Lee Sandbox 代理端口已被占用，请更换独立端口"
 	startProxyCore = func(context.Context, string, managedproxy.Store) error { return errors.New(reason) }
 	submit := func(action, body string) Job {
 		t.Helper()

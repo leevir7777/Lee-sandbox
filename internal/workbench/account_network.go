@@ -248,8 +248,8 @@ func (s *Server) routeAccountCommand(ctx context.Context, id, command string) (s
 
 func accountTimezoneEnvironment(tz string) string {
 	return `environment=/etc/workbench/environment
-if [ ! -f "$environment" ] && [ -f /etc/claude-cage/environment ]; then
-  environment=/etc/claude-cage/environment
+if [ ! -f "$environment" ] && [ -f /etc/lee-sandbox/environment ]; then
+  environment=/etc/lee-sandbox/environment
 fi
 if [ -f "$environment" ] && account_environment=$(mktemp /run/account-environment.XXXXXX); then
   { grep -v '^TZ=' "$environment" || [ $? -eq 1 ]; } >"$account_environment" &&

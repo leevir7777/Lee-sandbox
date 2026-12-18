@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 // Surge keeps its profiles as INI-style .conf files. Its [Proxy] lines are
@@ -375,7 +375,7 @@ func surgeNode(name string, positional []string, params map[string]string) (node
 		surgeTLS(node, params, "sni")
 	case "ssh":
 		if params["private-key"] != "" {
-			return nil, "SSH 使用 Surge 钥匙串中的私钥，无法读取；请在 Cage 中手动添加 SSH 节点", false
+			return nil, "SSH 使用 Surge 钥匙串中的私钥，无法读取；请在 Lee Sandbox 中手动添加 SSH 节点", false
 		}
 		node["type"] = "ssh"
 		node["username"] = params["username"]

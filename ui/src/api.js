@@ -12,13 +12,13 @@ async function responseError(response, path, method = "GET") {
     httpErrorMessage(path, response.status, body, response.headers.get("Content-Type") || "", method, translate),
   );
   error.status = response.status;
-  if (path === "/proxy/delay") error.delayFailure = response.headers.get("X-Cage-Proxy-Delay");
+  if (path === "/proxy/delay") error.delayFailure = response.headers.get("X-Lee Sandbox-Proxy-Delay");
   // Plugin page calls answer with a JSON-RPC error code and message.
   try {
     const value = JSON.parse(body);
     if (Number.isInteger(value?.code)) { error.code = value.code; error.detail = typeof value.message === "string" ? value.message : ""; }
   } catch { /* Most errors are plain text. */ }
-  error.recovery = response.headers.get("X-Cage-Recovery") || "";
+  error.recovery = response.headers.get("X-Lee Sandbox-Recovery") || "";
   return error;
 }
 async function renewSession() {
@@ -91,7 +91,7 @@ export async function uploadFile(path, file, { signal, onProgress } = {}) {
     request.setRequestHeader("Content-Type", "application/octet-stream");
     for (const [name, value] of Object.entries(headers)) request.setRequestHeader(name, value);
     request.upload.onprogress = event => onProgress?.(event.loaded, event.total || file.size);
-    request.onerror = () => { cleanup(); reject(new Error(translate("上传文件失败：与 Cage 后台的连接中断。请恢复连接后核对目标是否已收到文件，再重新选择文件。"))); };
+    request.onerror = () => { cleanup(); reject(new Error(translate("上传文件失败：与 Lee Sandbox 后台的连接中断。请恢复连接后核对目标是否已收到文件，再重新选择文件。"))); };
     request.onabort = () => { cleanup(); reject(new DOMException(translate("上传已取消"), "AbortError")); };
     request.onload = () => {
       cleanup();

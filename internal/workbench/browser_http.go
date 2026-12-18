@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 func (s *Server) browser(w http.ResponseWriter, r *http.Request) {

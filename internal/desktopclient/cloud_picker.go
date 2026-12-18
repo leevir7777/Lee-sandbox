@@ -34,7 +34,7 @@ func (ft NativeFiles) ShareNativeCloudProject(path string, readonly bool) (Clien
 	}
 	defer client.Close()
 	if current.Mode != "remote" {
-		return result, errors.New("请先选择远程 Cage")
+		return result, errors.New("请先选择远程 Lee Sandbox")
 	}
 	client.HTTP.Timeout = 35 * time.Second
 	body, err := json.Marshal(ClientShareRequest{Token: client.Record.Token, Path: path, Readonly: &readonly})
@@ -57,7 +57,7 @@ func (ft NativeFiles) ShareNativeCloudProject(path string, readonly bool) (Clien
 		return result, errors.New("无法共享本机项目：" + strings.TrimSpace(string(data)))
 	}
 	if err := json.NewDecoder(io.LimitReader(response.Body, 32<<10)).Decode(&result); err != nil {
-		return result, errors.New("本机 Cage 返回了无效的共享结果，请重新查看共享列表")
+		return result, errors.New("本机 Lee Sandbox 返回了无效的共享结果，请重新查看共享列表")
 	}
 	return result, nil
 }

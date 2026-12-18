@@ -25,7 +25,7 @@ func TestNativeUpdateRequiresApprovalAndHandoff(t *testing.T) {
 		{"early-handoff", "1.1.0", "未收到本次终端确认", true},
 		{"success", "1.2.0", "待安装的版本与此次检查不一致", true},
 		{"preparing", "1.1.0", "尚未收到安装程序接手", true},
-		{"busy", "1.1.0", "请先执行 cage stop", true},
+		{"busy", "1.1.0", "请先执行 lee-sandbox stop", true},
 	} {
 		t.Run(fmt.Sprintf("%s/%s/yes=%t", tc.scenario, tc.version, tc.yes), func(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
@@ -66,7 +66,7 @@ func TestNativeUpdateProcess(t *testing.T) {
 	case "preparing":
 		fmt.Println(`{"phase":"installing"}`)
 	case "busy":
-		fmt.Println(`{"phase":"waiting","message":"请先执行 cage stop"}`)
+		fmt.Println(`{"phase":"waiting","message":"请先执行 lee-sandbox stop"}`)
 	default:
 		fmt.Println(`{"phase":"handed_off"}`)
 	}
@@ -75,8 +75,8 @@ func TestNativeUpdateProcess(t *testing.T) {
 
 func TestNativeUpdateTargetsSameInstallation(t *testing.T) {
 	for _, tc := range []struct{ platform, cli, launcher string }{
-		{"darwin", "/test/Cage A.app/Contents/Resources/cage", "/test/Cage A.app/Contents/MacOS/Cage"},
-		{"windows", "/test/Cage A/Resources/Cage.exe", "/test/Cage A/Cage.exe"},
+		{"darwin", "/test/Lee Sandbox A.app/Contents/Resources/cage", "/test/Lee Sandbox A.app/Contents/MacOS/Lee Sandbox"},
+		{"windows", "/test/Lee Sandbox A/Resources/Cage.exe", "/test/Lee Sandbox A/Cage.exe"},
 		{"darwin", "/test/bin/cage", ""},
 		{"windows", "/test/bin/cage.exe", ""},
 	} {

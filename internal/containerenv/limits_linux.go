@@ -42,7 +42,7 @@ func (r *Runtime) ensureResourceSlice(ctx context.Context) error {
 	}
 	defer connection.Close()
 	properties := []systemd.Property{
-		systemd.PropDescription("Cage container " + r.identity),
+		systemd.PropDescription("Lee Sandbox container " + r.identity),
 		{Name: "MemoryMax", Value: dbus.MakeVariant(uint64(r.config.MemoryBytes))},
 		{Name: "CPUQuotaPerSecUSec", Value: dbus.MakeVariant(uint64(r.config.CPUs) * 1000000)},
 		{Name: "TasksMax", Value: dbus.MakeVariant(uint64(PIDLimit))},
@@ -61,7 +61,7 @@ func (r *Runtime) ensureResourceSlice(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		if current["Description"] != "Cage container "+r.identity {
+		if current["Description"] != "Lee Sandbox container "+r.identity {
 			return errors.New("容器资源 slice 名称已被其他单元占用")
 		}
 		if err := connection.SetUnitPropertiesContext(ctx, r.resourceSlice(), true, properties[1:]...); err != nil {
@@ -88,7 +88,7 @@ func (r *Runtime) readParentLimits(ctx context.Context, connection *systemd.Conn
 	if err != nil {
 		return resourceEvidence{}, err
 	}
-	if parent["Description"] != "Cage container "+r.identity || parent["ActiveState"] != "active" {
+	if parent["Description"] != "Lee Sandbox container "+r.identity || parent["ActiveState"] != "active" {
 		return resourceEvidence{}, errors.New("容器的宿主资源边界未运行")
 	}
 	parentPath, ok := parent["ControlGroup"].(string)
@@ -111,7 +111,7 @@ func (r *Runtime) readParentLimits(ctx context.Context, connection *systemd.Conn
 		}
 		path, ok := scope["ControlGroup"].(string)
 		if !ok || !strings.HasPrefix(path, parentPath+"/") || filepath.Clean(path) != path || scope["ActiveState"] != "active" {
-			return resourceEvidence{}, errors.New("实际容器未处于 Cage 的宿主资源边界内")
+			return resourceEvidence{}, errors.New("实际容器未处于 Lee Sandbox 的宿主资源边界内")
 		}
 		limits, err := readCgroupLimits(path)
 		if err != nil {

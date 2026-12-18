@@ -23,7 +23,7 @@ import (
 //go:embed prompt.md
 var prompt string
 
-const origin = "https://claude-cage.com"
+const origin = "https://lee-sandbox.931200.xyz"
 
 type message struct {
 	Role    string `json:"role"`

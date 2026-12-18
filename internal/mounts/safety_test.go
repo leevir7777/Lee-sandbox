@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // What Lima cannot mount, or 0.2 refused: said why.
@@ -83,7 +83,7 @@ func TestUnsafeLocationNoCase(t *testing.T) {
 }
 
 // Subdirectories of the home folder containing credentials or application data
-// may be explicitly shared as projects; the home folder itself, Cage/agent-vm
+// may be explicitly shared as projects; the home folder itself, Lee Sandbox/agent-vm
 // state and git metadata directories remain refused.
 func TestCredentialDirectoriesAllowed(t *testing.T) {
 	s := newSandbox(t)

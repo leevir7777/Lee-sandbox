@@ -19,10 +19,10 @@ import (
 	"github.com/gorilla/websocket"
 	"golang.org/x/term"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/cagecmd"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cagecmd"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
 )
 
 // Terminals is absent from services that predate it.
@@ -43,7 +43,7 @@ func cliTerminalLine(c *terminalCounts) string {
 	return fmt.Sprintf("终端：运行中 %d 个（Claude %d 个，本机终端控制 %d 个），已结束 %d 个。", c.Running, c.Claude, c.HostControlled, c.Ended)
 }
 
-const cliServiceRunning = "Cage 后台服务正在运行。"
+const cliServiceRunning = "Lee Sandbox 后台服务正在运行。"
 const cliStatusPath = "/api/status?view=runtime"
 
 func cliCall(ctx context.Context, c *desktopclient.Controller, method, path string, in, out any) error {
@@ -147,7 +147,7 @@ func launchHostCLIDesktop(config string, windowOnly bool) error {
 		}
 	}
 	if _, err = os.Stat(command); err != nil {
-		return errors.New("无法找到随 Cage 安装的桌面窗口")
+		return errors.New("无法找到随 Lee Sandbox 安装的桌面窗口")
 	}
 	return desktopclient.StartDetached(desktopclient.WindowVisible, func() *exec.Cmd {
 		cmd := exec.Command(command, args...)
@@ -182,7 +182,7 @@ func showHostCLIDesktop(ctx context.Context, config string, workload *desktopcli
 				return err
 			}
 			if view.Mode == "remote" || view.Candidate != nil && view.Candidate.Mode != "local" {
-				return errors.New("Cage 窗口正在使用远程环境。请切换到本机环境后重试此命令。")
+				return errors.New("Lee Sandbox 窗口正在使用远程环境。请切换到本机环境后重试此命令。")
 			}
 			if view.Mode == "local" && view.State.State == "connected" {
 				// A hidden window may still point at the controller replaced by
@@ -203,7 +203,7 @@ func showHostCLIDesktop(ctx context.Context, config string, workload *desktopcli
 					return nil
 				}
 				if code != http.StatusConflict && code != http.StatusBadGateway && code != http.StatusServiceUnavailable {
-					return fmt.Errorf("无法确认 Cage 窗口的本机连接（HTTP %d）", code)
+					return fmt.Errorf("无法确认 Lee Sandbox 窗口的本机连接（HTTP %d）", code)
 				}
 			}
 			input := desktopclient.SwitchRequest{Mode: "local", ConnectionID: view.ConnectionID}
@@ -217,7 +217,7 @@ func showHostCLIDesktop(ctx context.Context, config string, workload *desktopcli
 					input.LocalAction = "auto"
 					path = "commit"
 				case "failed":
-					return fmt.Errorf("无法连接 Cage 本机窗口：%s", view.Candidate.Connection.Message)
+					return fmt.Errorf("无法连接 Lee Sandbox 本机窗口：%s", view.Candidate.Connection.Message)
 				}
 			}
 			if path != "" {
@@ -227,14 +227,14 @@ func showHostCLIDesktop(ctx context.Context, config string, workload *desktopcli
 				}
 				// A concurrent window may have advanced the same generation.
 				if code != http.StatusOK && code != http.StatusAccepted && code != http.StatusConflict {
-					return fmt.Errorf("无法打开 Cage 本机环境（HTTP %d）：%s", code, reason)
+					return fmt.Errorf("无法打开 Lee Sandbox 本机环境（HTTP %d）：%s", code, reason)
 				}
 			}
 		}
 		select {
 		case <-ctx.Done():
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-				return errors.New("Cage 本机窗口未就绪。请在 Cage 中打开本机环境后重试。")
+				return errors.New("Lee Sandbox 本机窗口未就绪。请在 Lee Sandbox 中打开本机环境后重试。")
 			}
 			return ctx.Err()
 		case <-tick.C:
@@ -248,9 +248,9 @@ func cliWorkbenchAccessHint(ctx context.Context, c *desktopclient.Controller) (s
 		return "", err
 	}
 	if account.Exists {
-		return "Cage 本机工作台已锁定，请在 Cage 窗口解锁。", nil
+		return "Lee Sandbox 本机工作台已锁定，请在 Lee Sandbox 窗口解锁。", nil
 	}
-	return "请在 Cage 窗口完成本机工作台的首次设置。", nil
+	return "请在 Lee Sandbox 窗口完成本机工作台的首次设置。", nil
 }
 
 // Resume only a trust grant the user already enabled. The same service that
@@ -301,7 +301,7 @@ func cliWaitAccess(ctx context.Context, c *desktopclient.Controller, config stri
 			if !init.Required {
 				return status, nil
 			}
-			hint = "请在 Cage 窗口完成本机环境的首次配置。"
+			hint = "请在 Lee Sandbox 窗口完成本机环境的首次配置。"
 		}
 		if !interactive {
 			return status, errors.New(hint)
@@ -365,7 +365,7 @@ func stopHostCage(ctx context.Context, config string, interactive bool, stderr i
 		return err
 	}
 	if !view.Known {
-		return errors.New("无法确认本机环境的状态，请在 Cage 工作台检查后重试")
+		return errors.New("无法确认本机环境的状态，请在 Lee Sandbox 工作台检查后重试")
 	}
 	if view.Busy || view.Running || view.LiveTerminals > 0 {
 		if _, err = cliWaitAccess(ctx, c, config, interactive, false, stderr); err != nil {
@@ -385,10 +385,10 @@ func stopHostCage(ctx context.Context, config string, interactive bool, stderr i
 	return releaseLocal(c, ctx, view.DesktopLocalStatus, false)
 }
 
-// HostCLIOptions are Cage's own settings for a host CLI invocation. They are
+// HostCLIOptions are Lee Sandbox's own settings for a host CLI invocation. They are
 // never forwarded to the guest program.
 type HostCLIOptions struct {
-	// CloseOnDisconnect ends an interactive `cage claude` session started by
+	// CloseOnDisconnect ends an interactive `lee-sandbox claude` session started by
 	// this invocation when the host terminal or client disconnects, instead of
 	// leaving it running for the workbench. Pipe and --print runs already end
 	// with their connection.
@@ -403,7 +403,7 @@ func HostCLI(ctx context.Context, config, action string, args []string, in, out,
 
 func HostCLIWithOptions(ctx context.Context, config, action string, args []string, options HostCLIOptions, in, out, errOut *os.File) (int, error) {
 	if options.CloseOnDisconnect && action != "run" {
-		return 2, errors.New("--cage-close-on-disconnect 只能用于 cage claude")
+		return 2, errors.New("--cage-close-on-disconnect 只能用于 lee-sandbox claude")
 	}
 	if action == "up" {
 		if err := launchHostCLIDesktop(config, true); err != nil {
@@ -416,7 +416,7 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 			return 1, err
 		}
 		if action == "stop" {
-			fmt.Fprintln(out, "Cage 环境和后台服务已停止。")
+			fmt.Fprintln(out, "Lee Sandbox 环境和后台服务已停止。")
 			return 0, nil
 		}
 		action = "start"
@@ -443,7 +443,7 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 				args = args[1:]
 			}
 		default:
-			return 2, errors.New("用法：cage account list | use <账号或 auto> | run <账号> [--] [Claude 参数] | rename <账号> <新名称>")
+			return 2, errors.New("用法：lee-sandbox account list | use <账号或 auto> | run <账号> [--] [Claude 参数] | rename <账号> <新名称>")
 		}
 	}
 	profile := filepath.Dir(config)
@@ -452,11 +452,11 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 		if err != nil {
 			return 1, err
 		}
-		fmt.Fprintln(out, "Cage 后台服务未运行。")
+		fmt.Fprintln(out, "Lee Sandbox 后台服务未运行。")
 		if running {
-			fmt.Fprintln(out, "Cage 环境正在运行。")
+			fmt.Fprintln(out, "Lee Sandbox 环境正在运行。")
 		} else {
-			fmt.Fprintln(out, "Cage 环境已停止。")
+			fmt.Fprintln(out, "Lee Sandbox 环境已停止。")
 		}
 		return 0, nil
 	}
@@ -485,9 +485,9 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 					return 1, err
 				}
 				if local.Known && local.Running {
-					fmt.Fprintln(out, "Cage 环境正在运行。")
+					fmt.Fprintln(out, "Lee Sandbox 环境正在运行。")
 				} else if local.Known {
-					fmt.Fprintln(out, "Cage 环境已停止。")
+					fmt.Fprintln(out, "Lee Sandbox 环境已停止。")
 				}
 				fmt.Fprintln(out, hint)
 				return 0, nil
@@ -496,15 +496,15 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 		}
 		terminals := cliTerminalLine(status.Terminals)
 		if status.Ready && status.Running {
-			fmt.Fprintln(out, "Cage 环境已就绪。")
+			fmt.Fprintln(out, "Lee Sandbox 环境已就绪。")
 			if terminals != "" {
 				fmt.Fprintln(out, terminals)
 			}
 			return cliExchange(ctx, c, hostCLIRequest{Action: "account-status"}, in, out, errOut, out)
 		} else if status.Running {
-			fmt.Fprintln(out, "Cage 环境正在准备。")
+			fmt.Fprintln(out, "Lee Sandbox 环境正在准备。")
 		} else {
-			fmt.Fprintln(out, "Cage 环境已停止。")
+			fmt.Fprintln(out, "Lee Sandbox 环境已停止。")
 		}
 		if terminals != "" {
 			fmt.Fprintln(out, terminals)
@@ -559,7 +559,7 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 		}
 	}
 	if !status.Ready || action == "start" && !status.Running || rebuild {
-		fmt.Fprintln(errOut, "正在启动 Cage 环境…")
+		fmt.Fprintln(errOut, "正在启动 Lee Sandbox 环境…")
 		operation := "start"
 		if rebuild {
 			operation = "rebuild"
@@ -571,11 +571,11 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 			return 1, err
 		}
 		if !status.Ready || action == "start" && !status.Running {
-			return 1, errors.New("环境尚未就绪，请在 Cage 工作台查看启动详情")
+			return 1, errors.New("环境尚未就绪，请在 Lee Sandbox 工作台查看启动详情")
 		}
 	}
 	if action == "start" {
-		fmt.Fprintln(out, "Cage 后台服务和本机环境已就绪。")
+		fmt.Fprintln(out, "Lee Sandbox 后台服务和本机环境已就绪。")
 		if status.NetworkOpen != nil && !*status.NetworkOpen {
 			fmt.Fprintln(errOut, "本机环境可用，外网尚未放行。请在工作台查看联网检查。")
 		}
@@ -583,9 +583,9 @@ func HostCLIWithOptions(ctx context.Context, config, action string, args []strin
 	}
 	if status.Running && status.NetworkOpen != nil && !*status.NetworkOpen && (action == "login" || !cliGlobal(args) && !cliSubcommand(args)) {
 		if status.NetworkPaused {
-			fmt.Fprintln(errOut, "Cage 已暂停联网，可在工作台恢复。")
+			fmt.Fprintln(errOut, "Lee Sandbox 已暂停联网，可在工作台恢复。")
 		} else {
-			fmt.Fprintln(errOut, "Cage 外网尚未放行，请在工作台查看联网检查。")
+			fmt.Fprintln(errOut, "Lee Sandbox 外网尚未放行，请在工作台查看联网检查。")
 		}
 	}
 	var dir string
@@ -632,7 +632,7 @@ func cliExchange(ctx context.Context, controller *desktopclient.Controller, in h
 	if err != nil {
 		if resp != nil {
 			defer resp.Body.Close()
-			return 1, fmt.Errorf("Cage 终端连接失败（HTTP %d）", resp.StatusCode)
+			return 1, fmt.Errorf("Lee Sandbox 终端连接失败（HTTP %d）", resp.StatusCode)
 		}
 		return 1, err
 	}
@@ -681,11 +681,11 @@ func cliExchange(ctx context.Context, controller *desktopclient.Controller, in h
 			if ctx.Err() != nil {
 				return 1, ctx.Err()
 			}
-			return 1, errors.New("Cage 终端连接已断开，或工作台已锁定")
+			return 1, errors.New("Lee Sandbox 终端连接已断开，或工作台已锁定")
 		}
 		if kind == websocket.BinaryMessage {
 			if len(data) == 0 {
-				return 1, errors.New("无效的 Cage 终端数据")
+				return 1, errors.New("无效的 Lee Sandbox 终端数据")
 			}
 			dst := stdout
 			chunk := data[1:]
@@ -700,7 +700,7 @@ func cliExchange(ctx context.Context, controller *desktopclient.Controller, in h
 					chunk = display.filter(chunk, data[0] == 'h')
 				}
 			default:
-				return 1, errors.New("未知的 Cage 输出通道")
+				return 1, errors.New("未知的 Lee Sandbox 输出通道")
 			}
 			if _, err = dst.Write(chunk); err != nil {
 				return 1, err

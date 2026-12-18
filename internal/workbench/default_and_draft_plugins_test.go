@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
 )
 
 func trustedPluginRequest(s *Server, method, target, body string) *http.Request {
@@ -145,7 +145,7 @@ func TestGuestMarketCatalogIsNeutralAndFolderIsSanitized(t *testing.T) {
 			Name:        "excel-workbooks",
 			DisplayName: "Excel Workbooks",
 			Version:     "1.0.0",
-			Description: "Read and write spreadsheets in Cage guest VM.",
+			Description: "Read and write spreadsheets in Lee Sandbox guest VM.",
 			Kind:        hostbridge.KindGuest,
 			Permissions: []string{},
 			Categories:  []string{"files"},

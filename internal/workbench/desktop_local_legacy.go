@@ -10,10 +10,10 @@ import (
 	"net/url"
 	"os"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
-const previousLocalWorkbench = "请用 cage desktop --existing 打开已有本机工作台，保存并停止任务后重试"
+const previousLocalWorkbench = "请用 lee-sandbox desktop --existing 打开已有本机工作台，保存并停止任务后重试"
 
 // Only explicit local selection calls this path. An older full controller
 // can release an idle profile via its own authenticated update handoff. Its

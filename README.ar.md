@@ -1,18 +1,18 @@
 <div align="center">
 
-<h1>Claude Cage</h1>
+<h1>Lee Sandbox</h1>
 
 **احتفظ بالآنسة كلود في قفص، حتى نتمكن من حماية وقتنا معًا بشكل أفضل**
 
-<img src="assets/claude-cage-character.png" alt="Claude Cage" width="320" />
+<img src="assets/lee-sandbox-character.png" alt="Lee Sandbox" width="320" />
 
-[![Release](https://img.shields.io/github/v/release/Lee-xeo/Claude-Cage?include_prereleases)](https://github.com/Lee-xeo/Claude-Cage/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/leevir7777/Lee-sandbox?include_prereleases)](https://github.com/leevir7777/Lee-sandbox/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily?language=Go" alt="Trendshift — Go Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly?language=Go" alt="Trendshift — Go Repository of the Week" width="250" height="55" /></a>
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily" alt="Trendshift — Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly" alt="Trendshift — Repository of the Week" width="250" height="55" /></a>
 
-**[موقع المشروع](https://claude-cage.com/) · [تنزيل التطبيق](https://claude-cage.com/ar/#download) · [البدء](docs/getting-started.md) · [الأسئلة الشائعة](docs/troubleshooting.md) · [دليل الاستخدام (بالصينية)](https://claude-cage.com/docs/)**
+**[موقع المشروع](https://lee-sandbox.931200.xyz/) · [تنزيل التطبيق](https://lee-sandbox.931200.xyz/ar/#download) · [البدء](docs/getting-started.md) · [الأسئلة الشائعة](docs/troubleshooting.md) · [دليل الاستخدام (بالصينية)](https://lee-sandbox.931200.xyz/docs/)**
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Español](README.es.md) · [မြန်မာဘာသာ](README.my.md) · [Беларуская](README.be.md) · [پښتو](README.ps.md) · [دری](README.prs.md) · [አማርኛ](README.am.md) · [Soomaali](README.so.md) · [ትግርኛ](README.ti.md) · [Français](README.fr.md)
 
@@ -27,14 +27,14 @@
 وبذلك يحقق Cage ثلاثة أهداف في آنٍ واحد:
 
 - **عزل ما هو خطير، وإتاحة ما هو مفيد.** تبقى الآنسة Claude مطمئنة داخل Cage جالسةً على سلطعونها الصغير، وتمد يدها لإنجاز العمل في الخارج دون الحاجة إلى إعادة بناء مكتب كامل داخل القفص.
-- **تعاون مفصول مع مجتمع المصادر المفتوحة عبر سوق الإضافات.** في [سوق الإضافات المفتوح (cage-plugins)](https://github.com/Lee-xeo/cage-plugins)، **الإضافة = MCP + امتداد**: يوفّر MCP القدرات لـ Claude، ويخصّص الامتداد واجهة Cage. يساهم المجتمع بالأدوات واللوحات في سوق الإضافات بدلًا من تكديسها في قضايا المستودع الرئيسي، بينما يركز فريق Cage على البيئة والعزل والشبكة.
+- **تعاون مفصول مع مجتمع المصادر المفتوحة عبر سوق الإضافات.** في [سوق الإضافات المفتوح (cage-plugins)](https://github.com/leevir7777/cage-plugins)، **الإضافة = MCP + امتداد**: يوفّر MCP القدرات لـ Claude، ويخصّص الامتداد واجهة Cage. يساهم المجتمع بالأدوات واللوحات في سوق الإضافات بدلًا من تكديسها في قضايا المستودع الرئيسي، بينما يركز فريق Cage على البيئة والعزل والشبكة.
 - **امتثال وأمان وخفة ومحلية وتكلفة منخفضة، مع تثبيت وإعداد بنقرة واحدة.** لا حاجة بعد الآن لصيانة أنظمة ضيفة متعددة ومعقدة، ولا قلق من تقييد قدرات Claude أو التكاليف السحابية المرتفعة أو أمان البيانات — كل شيء يعمل بأناقة على جهازك.
 
 ## ضقنا ذرعًا بـ Anthropic
 
-باعتبارنا مستخدمين عاديين يريدون فقط التحدث والتعاون مع Claude، فقد سئمنا تكوين مثيلات VPS وملفات تعريف بصمات المتصفح والتحقق من البيئة، بينما نشعر بالقلق بشأن حظر الحسابات والخسائر المالية. نحن نقدم **Claude Cage** — **تطبيق سطح مكتب جاهز للاستخدام: قم بتكوين وكيل الشبكة الخاص بك وإدارة البيئة المعزولة الخفيفة والمنطقة الزمنية واللغة وفحوصات البيئة والإضافات في مكان واحد.**
+باعتبارنا مستخدمين عاديين يريدون فقط التحدث والتعاون مع Claude، فقد سئمنا تكوين مثيلات VPS وملفات تعريف بصمات المتصفح والتحقق من البيئة، بينما نشعر بالقلق بشأن حظر الحسابات والخسائر المالية. نحن نقدم **Lee Sandbox** — **تطبيق سطح مكتب جاهز للاستخدام: قم بتكوين وكيل الشبكة الخاص بك وإدارة البيئة المعزولة الخفيفة والمنطقة الزمنية واللغة وفحوصات البيئة والإضافات في مكان واحد.**
 
-يجمع Claude Cage الطرفية والمتصفح والمحرر وتطبيق Claude Desktop الرسمي وسوق الإضافات في مساحة عمل واحدة معزولة. على macOS وWindows وLinux يستخدم البيئة الخفيفة نفسها: Debian 13. شارك المشاريع التي تختارها، وأدر الشبكة بشكل مستقل، واستخدم أدوات جهازك بأمان عبر الإضافات، واتصل بخادمك عبر SSH، وتابع مهامك من الهاتف. أبرز الميزات:
+يجمع Lee Sandbox الطرفية والمتصفح والمحرر وتطبيق Claude Desktop الرسمي وسوق الإضافات في مساحة عمل واحدة معزولة. على macOS وWindows وLinux يستخدم البيئة الخفيفة نفسها: Debian 13. شارك المشاريع التي تختارها، وأدر الشبكة بشكل مستقل، واستخدم أدوات جهازك بأمان عبر الإضافات، واتصل بخادمك عبر SSH، وتابع مهامك من الهاتف. أبرز الميزات:
 
 - إعدادات الشبكة معزولة عن المضيف؛ يقوم Cage بتوجيه كل حركة مرور الشبكة داخل بيئته من خلال وكيل الشبكة الخاص به
 - إعدادات بصمة المتصفح معزولة عن المضيف، بما في ذلك المنطقة الزمنية واللغة، مع مزامنة تلقائية لموقع IP الخاص بوكيل الشبكة
@@ -55,9 +55,9 @@
 
 ## ما يمكنك فعله مع كيج
 
-- **استخدم Claude Code من طرفية جهازك (v0.2.2).** يفتح `cage login` متصفح Cage لتسجيل الدخول إلى حساب Claude. شغّل `cage claude` داخل مجلد المشروع لمشاركته وبدء جلسة بالحساب الافتراضي. إذا سمّيت حسابًا `sarah`، فاستخدم `cage sarah` لاختياره لهذا التشغيل فقط. يعرض الأمر `cage` وحده المساعدة. يشغّل `cage start` خدمة Cage والجهاز الظاهري المحلي في الخلفية وينتظر حتى تصبح البيئة جاهزة. يفتح `cage up` تطبيق سطح المكتب أو يُظهر نافذته المفتوحة في المقدمة. لتحديث Cage من الطرفية، شغّل `cage update`. بعد نشر حزمة npm للإصدار v0.2.2، يمكنك تثبيتها بالأمر `npm install -g claude-cage`. [الأوامر والأمثلة](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **استخدم Claude Code من طرفية جهازك (v0.2.2).** يفتح `cage login` متصفح Cage لتسجيل الدخول إلى حساب Claude. شغّل `cage claude` داخل مجلد المشروع لمشاركته وبدء جلسة بالحساب الافتراضي. إذا سمّيت حسابًا `sarah`، فاستخدم `cage sarah` لاختياره لهذا التشغيل فقط. يعرض الأمر `cage` وحده المساعدة. يشغّل `cage start` خدمة Cage والجهاز الظاهري المحلي في الخلفية وينتظر حتى تصبح البيئة جاهزة. يفتح `cage up` تطبيق سطح المكتب أو يُظهر نافذته المفتوحة في المقدمة. لتحديث Cage من الطرفية، شغّل `cage update`. بعد نشر حزمة npm للإصدار v0.2.2، يمكنك تثبيتها بالأمر `npm install -g lee-sandbox`. [الأوامر والأمثلة](docs/guide/workbench.md#在本机终端使用-claude-code)
 - **العمل في نافذة واحدة.** قم بتشغيل Claude Code في الجهاز، وراجع التغييرات في المحرر، واستخدم متصفح Cage لمعاينة الخدمات وتسجيل الدخول.
-- **أطلق جميع القدرات عبر سوق الإضافات.** يضم [سوق الإضافات المفتوح (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) مبدأ «الإضافة = MCP + امتداد»: يتيح لـ Claude استخدام أدوات جهازك بأمان وتحت إشرافك (التحكم بالشاشة ولوحة المفاتيح والفأرة، ومستندات Office، وBlender، والأوامر المحلية) وإضافة صفحات معزولة لتخصيص Cage مع صلاحيات معلنة وتأكيد النظام. [دليل الإضافات](docs/guide/plugins.md) · [مواصفات التطوير](docs/plugins.md)
+- **أطلق جميع القدرات عبر سوق الإضافات.** يضم [سوق الإضافات المفتوح (cage-plugins)](https://github.com/leevir7777/cage-plugins) مبدأ «الإضافة = MCP + امتداد»: يتيح لـ Claude استخدام أدوات جهازك بأمان وتحت إشرافك (التحكم بالشاشة ولوحة المفاتيح والفأرة، ومستندات Office، وBlender، والأوامر المحلية) وإضافة صفحات معزولة لتخصيص Cage مع صلاحيات معلنة وتأكيد النظام. [دليل الإضافات](docs/guide/plugins.md) · [مواصفات التطوير](docs/plugins.md)
 - **بيئة خفيفة واحدة على جميع المنصات.** يستخدم Cage بيئة Debian 13 الخفيفة نفسها على macOS وWindows وLinux دون الحاجة لصيانة أنظمة ضيفة متعددة، بالأدوات نفسها وطريقة العمل نفسها. [بيئة Debian](docs/guide/guest-systems.md)
 - **السيطرة على ما تشاركه.** تتم مشاركة مساحة العمل الافتراضية ومجلدات المشروع المفتوحة بشكل صريح فقط. لا يتم استيراد حالة تسجيل دخول Claude للمضيف وملفات تعريف المتصفح ومفاتيح SSH تلقائيًا.
 - **انظر حالة الشبكة الخاصة بك.** تتيح لك إدارة وكيل الشبكة المضمنة استيراد الاشتراكات وتحديد نقاط النهاية والتحقق من عنوان IP الخاص بالخروج. تظل البيئة غير متصلة بالإنترنت حتى تمر عمليات التحقق المهمة. إذا كان وكيل الشبكة غير متوفر، فلا يمكن الرجوع إلى الاتصال المباشر.
@@ -72,7 +72,7 @@
 أرسل هذا الطلب إلى وكيل الذكاء الاصطناعي لديك (codex، dsh، Workbuddy - ربما ليس Claude Code 😁):
 
 ```markdown
-ثبّت Cage واضبطه باتباع https://claude-cage.com/agent.md. ابحث أولًا عن Cage CLI مثبّت مسبقًا في الموقع الافتراضي لهذه المنصة، وشغّل `agent capabilities` وتحقّق من protocol وoperations في JSON المُعاد. إذا لم يوجد CLI صالح للاستخدام، فثبّت Cage أو حدّثه بحزمة Release رسمية (مع التحقق من SHA256SUMS) ثم أعد الفحص. اطلب موافقتي قبل البناء من الشفرة المصدرية. استورد إلى Cage إعدادات العقدة التي صدّرتها إلى [مسار الملف]. إذا كنت أستخدم سلسلة وكلاء فاضبط عقدة الترحيل ثم عقدة الخروج. تحقّق من أن عنوان IP العام عند الخروج يطابق [العنوان المتوقع]. احتفظ بالحسابات والمشاريع وبيانات الجهاز الافتراضي الموجودة. اسألني قبل أي خطوة تتطلب تفويضًا من النظام أو قبل تقديم issue للمشروع، وعند حدوث مشكلة أخبرني بسببها وبالحل المقترح.
+ثبّت Cage واضبطه باتباع https://lee-sandbox.931200.xyz/agent.md. ابحث أولًا عن Cage CLI مثبّت مسبقًا في الموقع الافتراضي لهذه المنصة، وشغّل `agent capabilities` وتحقّق من protocol وoperations في JSON المُعاد. إذا لم يوجد CLI صالح للاستخدام، فثبّت Cage أو حدّثه بحزمة Release رسمية (مع التحقق من SHA256SUMS) ثم أعد الفحص. اطلب موافقتي قبل البناء من الشفرة المصدرية. استورد إلى Cage إعدادات العقدة التي صدّرتها إلى [مسار الملف]. إذا كنت أستخدم سلسلة وكلاء فاضبط عقدة الترحيل ثم عقدة الخروج. تحقّق من أن عنوان IP العام عند الخروج يطابق [العنوان المتوقع]. احتفظ بالحسابات والمشاريع وبيانات الجهاز الافتراضي الموجودة. اسألني قبل أي خطوة تتطلب تفويضًا من النظام أو قبل تقديم issue للمشروع، وعند حدوث مشكلة أخبرني بسببها وبالحل المقترح.
 ```
 
 لا يمكن استخدام عنوان الاستماع المحلي لـ Clash/Mihomo أو sing-box، مثل `127.0.0.1:7890`، عنوانًا لعقدة المنبع. [نقل سلسلة الوكلاء](docs/guide/network.md#把原客户端的代理链迁到-cage)
@@ -83,13 +83,13 @@
 
 يدعم Cage أنظمة macOS وWindows وLinux: أجهزة Apple Silicon وIntel Mac مع macOS 14+، وWindows 10 22H2 / 11 x64، وDebian 12 / Ubuntu 22.04 / 24.04 x86_64. يمكن بناء حزمة سطح المكتب من المصدر على Ubuntu 24.04 ARM64 باتباع دليل Linux. لا يُدعم Windows ARM64 حاليًا. [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md).
 
-1. تنزيل التطبيق: [macOS / Windows / Linux](https://claude-cage.com/ar/#download).
+1. تنزيل التطبيق: [macOS / Windows / Linux](https://lee-sandbox.931200.xyz/ar/#download).
 2. macOS: افتح حزمة التثبيت واسحب **Cage** في **التطبيقات**; ثم قم بتشغيله من التطبيقات. Windows: [دليل التثبيت](docs/windows.md#安装并开始工作) · Linux: [دليل التثبيت](docs/linux.md#安装并开始工作).
 3. اتبع الإرشادات الموجودة في التطبيق لتكوين وكيل الشبكة الخاص بك، وبدء تشغيل البيئة، وفتح المشروع.
 
 تتضمن حزمة التثبيت مساحة العمل ومحرك الوكيل. لا تحتاج إلى تثبيت Go أو Node.js أو Docker أو Clash مسبقًا. عند إنشاء البيئة اختر مكان التخزين، وسينزّل Cage صورة Debian 13 وأدوات التطوير. لا يوفر Cage خدمة وكيل أو حساب Claude.
 
-الكود المصدري وحزم التثبيت متاحة للعامة. تجد ملاحظات الإصدارات وملفات التحقق في [Releases](https://github.com/Lee-xeo/Claude-Cage/releases).
+الكود المصدري وحزم التثبيت متاحة للعامة. تجد ملاحظات الإصدارات وملفات التحقق في [Releases](https://github.com/leevir7777/Lee-sandbox/releases).
 
 تعتمد الميزات على البناء المستخدم؛ راجع ملاحظات الإصدار لقدرات المثبّت العام ونطاق التحقق منه.
 
@@ -124,11 +124,11 @@
 
 | مهمتك | ابدأ هنا |
 |---|---|
-| Debian 13 | [بيئة Debian](https://claude-cage.com/docs/guest-systems/) |
+| Debian 13 | [بيئة Debian](https://lee-sandbox.931200.xyz/docs/guest-systems/) |
 | قم بتثبيت وكيل الشبكة وتكوينه وافتح مشروعك الأول | [البدء](docs/getting-started.md) |
 | استكشاف أخطاء التنزيلات وبدء التشغيل والاتصال وتسجيل الدخول وإصلاحها | [الأسئلة الشائعة والاسترداد](docs/troubleshooting.md) |
 | تعرف على عناصر التحكم في لوحة المفاتيح والمظهر واستمرارية البيانات وسلوك الخروج | [الاستخدام اليومي](docs/getting-started.md#日常使用) |
-| الإبلاغ عن مشكلة قابلة للتكرار | [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) |
+| الإبلاغ عن مشكلة قابلة للتكرار | [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) |
 | المساهمة بإصلاح أو ميزة أو توثيق: مراجعة Issue ← دعوة متعاون ← PR | [دليل المساهمة (بالصينية)](.github/CONTRIBUTING.md) |
 
 المشروع يتطور بسرعة. انضم إلى مجموعة المجتمع لمشاركة التعليقات؛ مشرفو المجتمع مرحب بهم.
@@ -137,7 +137,7 @@
 | :---: | :---: |
 | <a href="assets/community-qq.png"><img src="assets/community-qq.png" alt="QQ group · 273237690" width="240" /></a> | <a href="www/src/assets/community-wechat.png"><img src="www/src/assets/community-wechat.png" alt="WeChat" width="240" /></a> |
 
-[Telegram](https://t.me/claude_cage)
+[Telegram](https://t.me/lee_sandbox)
 
 ## الأصول والترخيص
 
@@ -163,10 +163,10 @@ Cage هو مشروع مجتمعي مستقل ولا ينتمي إلى Anthropic.
 - [claude-post-ban-cleanup](https://github.com/l2461090/claude-post-ban-cleanup): مرجع لجرد البيانات وحمايتها وتنظيف الذاكرة المؤقتة مع إمكانية الاستعادة؛ تنفيذ مستقل في Cage.
 
 
-<a href="https://www.star-history.com/?repos=Lee-xeo%2FClaude-Cage&amp;type=date">
+<a href="https://www.star-history.com/?repos=leevir7777%2FLee-sandbox&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" />
-    <img alt="Claude Cage GitHub Star History" src="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" />
+    <img alt="Lee Sandbox GitHub Star History" src="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" width="800" />
   </picture>
 </a>

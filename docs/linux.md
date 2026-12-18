@@ -45,7 +45,7 @@ Cage 日常以普通用户运行。不要用 `sudo cage-desktop` 启动工作台
 
 ## 安装并开始工作
 
-在[项目主页](https://claude-cage.com/#download)点击“下载应用”并选择 Linux。从对应 Release 下载 `Cage-<版本>-linux-amd64.deb` 与 `SHA256SUMS`，核对该文件的 SHA-256 后安装。只有对应 Release 提供安装包时，才执行下面的安装命令：
+在[项目主页](https://lee-sandbox.931200.xyz/#download)点击“下载应用”并选择 Linux。从对应 Release 下载 `Cage-<版本>-linux-amd64.deb` 与 `SHA256SUMS`，核对该文件的 SHA-256 后安装。只有对应 Release 提供安装包时，才执行下面的安装命令：
 
 ```sh
 sudo apt install ./Cage-<版本>-linux-amd64.deb
@@ -57,43 +57,43 @@ sudo apt install ./Cage-<版本>-linux-amd64.deb
 
 作为手机远程主机时，Cage 通过系统的 `systemd-inhibit` 和 logind 申请保持系统运行，屏幕仍可熄灭。完整安装包依赖 systemd；服务或用户权限不满足时，“设置 → 远程连接”会显示防休眠失败原因，不会自动改动系统电源策略。
 
-从应用菜单打开 **Cage**，也可运行 `cage-desktop`。系统包名和后台命令为 `claude-cage`，避免与发行版自带的同名 Wayland 程序冲突。导入自己的代理、选择节点，再按[开始使用](getting-started.md#2-导入并选择代理)打开项目。项目路径例如 `/home/alice/Projects/demo`，项目共享只限明确选择的目录，下载使用独立的暂存目录；项目中的修改和删除会同步到主机。已授权项目中的 Git 元数据可读写，环境内的提交直接更新主机仓库；共享范围仍限于授权目录。
+从应用菜单打开 **Cage**，也可运行 `cage-desktop`。系统包名和后台命令为 `lee-sandbox`，避免与发行版自带的同名 Wayland 程序冲突。导入自己的代理、选择节点，再按[开始使用](getting-started.md#2-导入并选择代理)打开项目。项目路径例如 `/home/alice/Projects/demo`，项目共享只限明确选择的目录，下载使用独立的暂存目录；项目中的修改和删除会同步到主机。已授权项目中的 Git 元数据可读写，环境内的提交直接更新主机仓库；共享范围仍限于授权目录。
 
 Linux 使用 Ctrl 快捷键：`Ctrl+O` 打开项目，`Ctrl+T` 新建网页，`Ctrl+L` 定位地址栏，`Ctrl+W` 关闭标签，`Ctrl+Shift+Enter` 新建终端。终端用 `Ctrl+Shift+C/V` 复制粘贴，`Ctrl+C` 中断命令。
 
-使用 v0.2.2 完整版时，从主机终端运行 `claude-cage login`，在 Cage 浏览器中登录 Claude 账号。然后进入项目目录运行 `claude-cage claude`，即可共享该目录并用默认账号启动 Claude Code。输入 `claude-cage sarah` 可为这一次调用指定已命名的账号 `sarah`。若系统中 `cage` 这个命令名空闲，可用 `claude-cage install-cli` 安装短名。[本机终端命令与示例](guide/workbench.md#在本机终端使用-claude-code)
+使用 v0.2.2 完整版时，从主机终端运行 `lee-sandbox login`，在 Cage 浏览器中登录 Claude 账号。然后进入项目目录运行 `lee-sandbox claude`，即可共享该目录并用默认账号启动 Claude Code。输入 `lee-sandbox sarah` 可为这一次调用指定已命名的账号 `sarah`。若系统中 `cage` 这个命令名空闲，可用 `lee-sandbox install-cli` 安装短名。[本机终端命令与示例](guide/workbench.md#在本机终端使用-claude-code)
 
-关闭窗口保留后台环境与任务。用 `claude-cage up` 可唤回桌面工作台，用 `claude-cage start` 可提前启动本机虚拟机。完成工作后，`claude-cage stop` 会结束本机环境里的任务，并停止虚拟机、代理和后台控制服务。Linux 本地账户使用密码解锁，设备快速解锁暂不提供。
+关闭窗口保留后台环境与任务。用 `lee-sandbox up` 可唤回桌面工作台，用 `lee-sandbox start` 可提前启动本机虚拟机。完成工作后，`lee-sandbox stop` 会结束本机环境里的任务，并停止虚拟机、代理和后台控制服务。Linux 本地账户使用密码解锁，设备快速解锁暂不提供。
 
 浏览器上传使用本机文件选择窗口，下载可通过 GTK“另存为”选择保存位置。侧栏“下载”提供打开文件、打开所在文件夹和再次另存为；文件按当前桌面关联的应用打开。操作与限制见[浏览器上传与下载](getting-started.md#浏览器上传与下载)。
 
 ## 更新与卸载
 
-ARM64 自建包通过重新构建并用 APT 安装来升级。官方 x86_64 桌面包从 v0.2.2 起支持在终端运行 `claude-cage update --check` 检查版本，或用 `claude-cage update` 下载并校验官方 `.deb`。确认后由 APT 安装，使用普通账号时按系统提示授权。若安装器提示 Cage 仍在运行，请先保存工作，用 `claude-cage stop` 停止环境，退出工作台，再重试。也可手动安装新版 `.deb`。
+ARM64 自建包通过重新构建并用 APT 安装来升级。官方 x86_64 桌面包从 v0.2.2 起支持在终端运行 `lee-sandbox update --check` 检查版本，或用 `lee-sandbox update` 下载并校验官方 `.deb`。确认后由 APT 安装，使用普通账号时按系统提示授权。若安装器提示 Cage 仍在运行，请先保存工作，用 `lee-sandbox stop` 停止环境，退出工作台，再重试。也可手动安装新版 `.deb`。
 
-更新和卸载保留 `~/.claude-cage` 中的配置、代理与虚拟磁盘，下载暂存、原 `~/.claude-cage-workspace` 及自行打开的项目目录也保留。卸载命令为：
+更新和卸载保留 `~/.lee-sandbox` 中的配置、代理与虚拟磁盘，下载暂存、原 `~/.lee-sandbox-workspace` 及自行打开的项目目录也保留。卸载命令为：
 
 ```sh
-sudo apt remove claude-cage
+sudo apt remove lee-sandbox
 ```
 
 需要删除用户数据时应先自行备份。只保存在虚拟磁盘中的文件和登录状态会随虚拟磁盘删除而丢失。
 
 ## 常见问题
 
-- 工作台无法显示：确认在普通用户的图形桌面会话中启动，且系统 WebKitGTK 安装完整。不要关闭 WebKit 沙箱来绕过桌面配置问题。若主机安装了 NVIDIA GStreamer 插件（`libgstnvcodec.so`）或 gst-libav（`libgstlibav.so`，会导致 WebKit 渲染进程反复崩溃），Cage 会自动为内置 WebKit 建立私有插件目录与注册表缓存并排除这些插件，内置 WebKit 因此不使用 NVIDIA 与 FFmpeg 解码，工作台不受影响；检测到 NVIDIA 专有驱动（`/proc/driver/nvidia/version` 或 `/sys/module/nvidia`）时还会关闭 WebKit DMA-BUF 渲染，其他显卡保持 WebKit 默认；也可自行设置 `WEBKIT_DISABLE_DMABUF_RENDERER=1`（关闭）或 `=0`（保持开启），显式设置始终优先，并在启动阶段渲染进程崩溃时自动回退到软件渲染重试一次。若仍失败，请查看 `~/.claude-cage/logs/events.jsonl` 中的 WebKit 退出诊断记录。
-- Ubuntu 24.04 上窗口出现前报 `bwrap: setting up uid map: Permission denied` 或 `Failed to fully launch dbus-proxy`：系统默认限制非特权用户命名空间，WebKitGTK 的 bubblewrap 沙箱因此无法启动。保留沙箱，为 Cage 桌面程序添加应用专属的 AppArmor 配置，例如以管理员身份创建 `/etc/apparmor.d/claude-cage`：
+- 工作台无法显示：确认在普通用户的图形桌面会话中启动，且系统 WebKitGTK 安装完整。不要关闭 WebKit 沙箱来绕过桌面配置问题。若主机安装了 NVIDIA GStreamer 插件（`libgstnvcodec.so`）或 gst-libav（`libgstlibav.so`，会导致 WebKit 渲染进程反复崩溃），Cage 会自动为内置 WebKit 建立私有插件目录与注册表缓存并排除这些插件，内置 WebKit 因此不使用 NVIDIA 与 FFmpeg 解码，工作台不受影响；检测到 NVIDIA 专有驱动（`/proc/driver/nvidia/version` 或 `/sys/module/nvidia`）时还会关闭 WebKit DMA-BUF 渲染，其他显卡保持 WebKit 默认；也可自行设置 `WEBKIT_DISABLE_DMABUF_RENDERER=1`（关闭）或 `=0`（保持开启），显式设置始终优先，并在启动阶段渲染进程崩溃时自动回退到软件渲染重试一次。若仍失败，请查看 `~/.lee-sandbox/logs/events.jsonl` 中的 WebKit 退出诊断记录。
+- Ubuntu 24.04 上窗口出现前报 `bwrap: setting up uid map: Permission denied` 或 `Failed to fully launch dbus-proxy`：系统默认限制非特权用户命名空间，WebKitGTK 的 bubblewrap 沙箱因此无法启动。保留沙箱，为 Cage 桌面程序添加应用专属的 AppArmor 配置，例如以管理员身份创建 `/etc/apparmor.d/lee-sandbox`：
 
   ```text
   abi <abi/4.0>,
   include <tunables/global>
-  profile claude-cage /usr/lib/claude-cage/cage-desktop flags=(unconfined) {
+  profile lee-sandbox /usr/lib/lee-sandbox/cage-desktop flags=(unconfined) {
     userns,
-    include if exists <local/claude-cage>
+    include if exists <local/lee-sandbox>
   }
   ```
 
-  然后运行 `sudo apparmor_parser -r /etc/apparmor.d/claude-cage`，再从应用菜单打开 Cage。如果此前从终端启动成功、从菜单却闪退，请以菜单启动结果复测：不同启动入口可能继承不同的 AppArmor 配置。可用 `journalctl --user -b` 查看上述报错。不建议用 `kernel.apparmor_restrict_unprivileged_userns=0` 放开整台机器的限制。背景见 [Ubuntu 24.04 发行说明](https://documentation.ubuntu.com/release-notes/24.04/)。
+  然后运行 `sudo apparmor_parser -r /etc/apparmor.d/lee-sandbox`，再从应用菜单打开 Cage。如果此前从终端启动成功、从菜单却闪退，请以菜单启动结果复测：不同启动入口可能继承不同的 AppArmor 配置。可用 `journalctl --user -b` 查看上述报错。不建议用 `kernel.apparmor_restrict_unprivileged_userns=0` 放开整台机器的限制。背景见 [Ubuntu 24.04 发行说明](https://documentation.ubuntu.com/release-notes/24.04/)。
 - 提示 KVM 不可用：按安装前准备检查设备和权限。普通阿里云实例未必提供嵌套虚拟化。
 - 提示 `could not find readable firmware`：按上表安装本机架构对应的 UEFI 固件，并确认固件文件非空且当前用户可读。
 - ARM64 虚拟机启动时报 `failed to find romfile "efi-virtio.rom"`：用 `sudo apt install ipxe-qemu` 补齐虚拟网卡启动 ROM，再启动原环境。

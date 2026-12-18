@@ -1,18 +1,18 @@
 <div align="center">
 
-<h1>Claude Cage</h1>
+<h1>Lee Sandbox</h1>
 
 **خانم Claude را در Cage نگه دارید تا بتوانیم از زمان با هم بودنمان بهتر محافظت کنیم**
 
-<img src="assets/claude-cage-character.png" alt="Claude Cage" width="320" />
+<img src="assets/lee-sandbox-character.png" alt="Lee Sandbox" width="320" />
 
-[![Release](https://img.shields.io/github/v/release/Lee-xeo/Claude-Cage?include_prereleases)](https://github.com/Lee-xeo/Claude-Cage/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/leevir7777/Lee-sandbox?include_prereleases)](https://github.com/leevir7777/Lee-sandbox/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily?language=Go" alt="Trendshift — Go Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly?language=Go" alt="Trendshift — Go Repository of the Week" width="250" height="55" /></a>
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily" alt="Trendshift — Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly" alt="Trendshift — Repository of the Week" width="250" height="55" /></a>
 
-**[وب سایت پروژه](https://claude-cage.com/) · [دانلود برنامه](https://claude-cage.com/prs/#download) · [شروع کردن](docs/getting-started.md) · [سوالات متداول](docs/troubleshooting.md) · [رهنمای استفاده (چینی)](https://claude-cage.com/docs/)**
+**[وب سایت پروژه](https://lee-sandbox.931200.xyz/) · [دانلود برنامه](https://lee-sandbox.931200.xyz/prs/#download) · [شروع کردن](docs/getting-started.md) · [سوالات متداول](docs/troubleshooting.md) · [رهنمای استفاده (چینی)](https://lee-sandbox.931200.xyz/docs/)**
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Español](README.es.md) · [မြန်မာဘာသာ](README.my.md) · [Беларуская](README.be.md) · [پښتو](README.ps.md) · [دری](README.prs.md) · [አማርኛ](README.am.md) · [Soomaali](README.so.md) · [ትግርኛ](README.ti.md) · [Français](README.fr.md)
 
@@ -27,14 +27,14 @@
 بدین ترتیب Cage هم‌زمان سه هدف را برآورده می‌سازد:
 
 - **بخش پرخطر را محصور می‌کند و توانمندی مفید را آزاد می‌سازد.** بانو Claude با آسودگی داخل Cage روی خرچنگ کوچکش می‌نشیند و تنها دستش را برای انجام کارهای بیرون دراز می‌کند — بدون آنکه نیاز باشد یک دفتر کار کامل را دوباره داخل Cage بسازید.
-- **همکاری مستقل با جامعۀ متن‌باز از طریق بازار افزونه‌ها.** در [بازار افزونه‌های باز (cage-plugins)](https://github.com/Lee-xeo/cage-plugins)، **افزونه = MCP + گسترش**: MCP توانمندی‌های Claude را فراهم می‌کند و گسترش، محیط Cage را سفارشی می‌سازد. جامعه در بازار افزونه‌ها سهم می‌گیرد بدون آنکه فهرست Issueهای مخزن اصلی شلوغ شود و تیم Cage بر هستۀ محیط و شبکه متمرکز می‌ماند.
+- **همکاری مستقل با جامعۀ متن‌باز از طریق بازار افزونه‌ها.** در [بازار افزونه‌های باز (cage-plugins)](https://github.com/leevir7777/cage-plugins)، **افزونه = MCP + گسترش**: MCP توانمندی‌های Claude را فراهم می‌کند و گسترش، محیط Cage را سفارشی می‌سازد. جامعه در بازار افزونه‌ها سهم می‌گیرد بدون آنکه فهرست Issueهای مخزن اصلی شلوغ شود و تیم Cage بر هستۀ محیط و شبکه متمرکز می‌ماند.
 - **منطبق، مصؤن، سبک، محلی، کم‌هزینه و آماده به کار با یک کلیک.** دیگر نیازی به نگهداری سیستم‌های مهمان پیچیده و متعدد، نگرانی از محدود شدن توانمندی‌های Claude، هزینه‌های سنگین ابری یا خطر امنیت معلومات نیست — همه‌چیز با ظرافت روی کمپیوتر خودتان انجام می‌شود.
 
 ## از Anthropic خسته شده‌ایم
 
-به عنوان کاربران عادی که فقط می‌خواهیم با Claude صحبت و همکاری کنیم، از پیکربندی نمونه‌های VPS، نمایه‌های اثر انگشت مرورگر و بررسی‌های محیطی خسته شده‌ایم، در حالی که نگران ممنوعیت حساب‌ها و ضررهای مالی هستیم. ارائه می‌کنیم **Claude Cage** — **یک برنامۀ دسکتاپ آماده به کار: پروکسی شبکۀ خود را پیکربندی کنید و محیط ایزولۀ سبک، منطقۀ زمانی، زبان، بررسی‌های محیطی و افزونه‌ها را در یک مکان مدیریت کنید.**
+به عنوان کاربران عادی که فقط می‌خواهیم با Claude صحبت و همکاری کنیم، از پیکربندی نمونه‌های VPS، نمایه‌های اثر انگشت مرورگر و بررسی‌های محیطی خسته شده‌ایم، در حالی که نگران ممنوعیت حساب‌ها و ضررهای مالی هستیم. ارائه می‌کنیم **Lee Sandbox** — **یک برنامۀ دسکتاپ آماده به کار: پروکسی شبکۀ خود را پیکربندی کنید و محیط ایزولۀ سبک، منطقۀ زمانی، زبان، بررسی‌های محیطی و افزونه‌ها را در یک مکان مدیریت کنید.**
 
-Claude Cage ترمینل، مرورگر، ویرایشگر، برنامۀ رسمی Claude Desktop و بازار افزونه‌ها را در یک محیط کاری جدا یکجا می‌کند. در macOS، Windows و Linux از همان محیط سبک Debian 13 استفاده می‌شود. پروژه‌های دلخواه را شریک سازید، شبکه را جداگانه مدیریت کنید، با افزونه‌ها به‌گونۀ مصؤن از ابزارهای کمپیوتر استفاده کنید، با SSH به سرور خود وصل شوید و کارها را از تیلفون ادامه دهید. قابلیت‌های اصلی:
+Lee Sandbox ترمینل، مرورگر، ویرایشگر، برنامۀ رسمی Claude Desktop و بازار افزونه‌ها را در یک محیط کاری جدا یکجا می‌کند. در macOS، Windows و Linux از همان محیط سبک Debian 13 استفاده می‌شود. پروژه‌های دلخواه را شریک سازید، شبکه را جداگانه مدیریت کنید، با افزونه‌ها به‌گونۀ مصؤن از ابزارهای کمپیوتر استفاده کنید، با SSH به سرور خود وصل شوید و کارها را از تیلفون ادامه دهید. قابلیت‌های اصلی:
 
 - تنظیمات شبکه جدا شده از میزبان؛ Cage تمام ترافیک شبکه را در داخل محیط خود از طریق پراکسی شبکه خود هدایت می کند
 - تنظیمات اثر انگشت مرورگر جدا شده از میزبان، از جمله منطقه زمانی و زبان، با همگام‌سازی خودکار با مکان IP پروکسی شبکه
@@ -55,9 +55,9 @@ Claude Cage ترمینل، مرورگر، ویرایشگر، برنامۀ رسم
 
 ## کاری که می توانید با Cage انجام دهید
 
-- **از ترمینال کمپیوتر خود با Claude Code کار کنید (v0.2.2).** فرمان `cage login` مرورگر Cage را برای ورود به حساب Claude باز می‌کند. در پوشۀ پروژه `cage claude` را اجرا کنید تا پوشه به اشتراک گذاشته شود و یک نشست با حساب پیش‌فرض آغاز گردد. اگر حسابی را `sarah` نام‌گذاری کرده‌اید، با `cage sarah` فقط برای همین اجرا از آن استفاده کنید. دستور `cage` به‌تنهایی راهنما را نشان می‌دهد. `cage start` سرویس Cage و ماشین مجازی محلی را در پس‌زمینه راه‌اندازی می‌کند و تا آماده‌شدن محیط منتظر می‌ماند. `cage up` برنامۀ دسکتاپ را باز می‌کند یا پنجرۀ باز آن را به پیش‌زمینه می‌آورد. برای به‌روزرسانی Cage از ترمینال، `cage update` را اجرا کنید. پس از نشر بستهٔ npm نسخهٔ v0.2.2، می‌توانید آن را با `npm install -g claude-cage` نصب کنید. [فرمان‌ها و نمونه‌ها](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **از ترمینال کمپیوتر خود با Claude Code کار کنید (v0.2.2).** فرمان `cage login` مرورگر Cage را برای ورود به حساب Claude باز می‌کند. در پوشۀ پروژه `cage claude` را اجرا کنید تا پوشه به اشتراک گذاشته شود و یک نشست با حساب پیش‌فرض آغاز گردد. اگر حسابی را `sarah` نام‌گذاری کرده‌اید، با `cage sarah` فقط برای همین اجرا از آن استفاده کنید. دستور `cage` به‌تنهایی راهنما را نشان می‌دهد. `cage start` سرویس Cage و ماشین مجازی محلی را در پس‌زمینه راه‌اندازی می‌کند و تا آماده‌شدن محیط منتظر می‌ماند. `cage up` برنامۀ دسکتاپ را باز می‌کند یا پنجرۀ باز آن را به پیش‌زمینه می‌آورد. برای به‌روزرسانی Cage از ترمینال، `cage update` را اجرا کنید. پس از نشر بستهٔ npm نسخهٔ v0.2.2، می‌توانید آن را با `npm install -g lee-sandbox` نصب کنید. [فرمان‌ها و نمونه‌ها](docs/guide/workbench.md#在本机终端使用-claude-code)
 - **در یک پنجره واحد کار کنید.** Claude Code را در ترمینال اجرا کنید، تغییرات ویرایشگر را بررسی کنید و از مرورگر Cage برای پیش نمایش خدمات و ورود به سیستم استفاده کنید.
-- **تمام قابلیت‌ها را با بازار افزونه‌ها باز کنید.** [بازار افزونه‌های باز (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) با الگوی «افزونه = MCP + گسترش» به Claude اجازه می‌دهد با صلاحیت‌های شفاف و تأیید سیستم از ابزارهای کمپیوتر شما (کنترل صفحه و کیبورد/ماوس، اسناد Office، Blender، فرمان‌ها) استفاده کند و صفحات اختصاصی به Cage بیفزاید. [رهنمای افزونه‌ها](docs/guide/plugins.md) · [مشخصات توسعه](docs/plugins.md)
+- **تمام قابلیت‌ها را با بازار افزونه‌ها باز کنید.** [بازار افزونه‌های باز (cage-plugins)](https://github.com/leevir7777/cage-plugins) با الگوی «افزونه = MCP + گسترش» به Claude اجازه می‌دهد با صلاحیت‌های شفاف و تأیید سیستم از ابزارهای کمپیوتر شما (کنترل صفحه و کیبورد/ماوس، اسناد Office، Blender، فرمان‌ها) استفاده کند و صفحات اختصاصی به Cage بیفزاید. [رهنمای افزونه‌ها](docs/guide/plugins.md) · [مشخصات توسعه](docs/plugins.md)
 - **یک محیط سبک در همۀ پلتفرم‌ها.** Cage در macOS، Windows و Linux از همان محیط سبک Debian 13 بدون نیاز به نگهداری چند سیستم مهمان پیچیده و با همان ابزارها و روش کار استفاده می‌کند. [محیط Debian](docs/guide/guest-systems.md)
 - **آنچه را که به اشتراک می گذارید کنترل کنید.** فقط فضای کاری پیش‌فرض و فولدر‌های پروژه به‌صراحت باز شده به اشتراک گذاشته می‌شوند. وضعیت ورود به سیستم Claude میزبان، نمایه‌های مرورگر و کلیدهای SSH به‌طور خودکار وارد نمی‌شوند.
 - **وضعیت شبکه خود را ببینید.** مدیریت پروکسی شبکه داخلی به شما امکان می‌دهد اشتراک‌ها را وارد کنید، نقاط پایانی را انتخاب کنید و IP خروجی را بررسی کنید. محیط آفلاین می‌ماند تا زمانی که بررسی‌های حیاتی با موفقیت انجام شوند. اگر پراکسی شبکه در دسترس نباشد، هیچ بازگشتی به اتصال مستقیم وجود ندارد.
@@ -72,7 +72,7 @@ Claude Cage ترمینل، مرورگر، ویرایشگر، برنامۀ رسم
 این درخواست را برای عامل هوش مصنوعی خود (codex، dsh، workbuddy - احتمالاً Claude Code) ارسال کنید:
 
 ```markdown
-Cage را مطابق https://claude-cage.com/agent.md نصب و تنظیم کن. نخست Cage CLI نصب‌شده را در مسیر پیش‌فرض این پلتفرم پیدا کن، `agent capabilities` را اجرا کن و protocol و operations را در JSON برگشتی بررسی کن. اگر CLI قابل استفاده‌ای نبود، Cage را با بستهٔ رسمی Release (با بررسی SHA256SUMS) نصب یا تازه کن و دوباره بررسی کن. پیش از ساختن از کد منبع، از من اجازه بگیر. تنظیمات گره را از فایلی که صادر کرده‌ام [مسیر فایل] به Cage وارد کن. اگر از زنجیرهٔ پراکسی استفاده می‌کنم، نخست گره واسط و سپس گره خروجی را تنظیم کن. بررسی کن که IP عمومی خروجی با [IP مورد انتظار] مطابقت داشته باشد. حساب‌ها، پروژه‌ها و معلومات ماشین مجازی موجود را نگه دار. پیش از هر کاری که به اجازهٔ سیستم نیاز دارد یا پیش از ثبت issue در پروژه از من بپرس؛ اگر مشکلی پیش آمد، علت و راه‌حل پیشنهادی را برایم بگو.
+Cage را مطابق https://lee-sandbox.931200.xyz/agent.md نصب و تنظیم کن. نخست Cage CLI نصب‌شده را در مسیر پیش‌فرض این پلتفرم پیدا کن، `agent capabilities` را اجرا کن و protocol و operations را در JSON برگشتی بررسی کن. اگر CLI قابل استفاده‌ای نبود، Cage را با بستهٔ رسمی Release (با بررسی SHA256SUMS) نصب یا تازه کن و دوباره بررسی کن. پیش از ساختن از کد منبع، از من اجازه بگیر. تنظیمات گره را از فایلی که صادر کرده‌ام [مسیر فایل] به Cage وارد کن. اگر از زنجیرهٔ پراکسی استفاده می‌کنم، نخست گره واسط و سپس گره خروجی را تنظیم کن. بررسی کن که IP عمومی خروجی با [IP مورد انتظار] مطابقت داشته باشد. حساب‌ها، پروژه‌ها و معلومات ماشین مجازی موجود را نگه دار. پیش از هر کاری که به اجازهٔ سیستم نیاز دارد یا پیش از ثبت issue در پروژه از من بپرس؛ اگر مشکلی پیش آمد، علت و راه‌حل پیشنهادی را برایم بگو.
 ```
 
 آدرس محلی که Clash/Mihomo یا sing-box روی آن اتصال می‌پذیرد، مانند `127.0.0.1:7890`، نمی‌تواند آدرس گره بالادست باشد. [انتقال زنجیرهٔ پراکسی](docs/guide/network.md#把原客户端的代理链迁到-cage)
@@ -83,13 +83,13 @@ Cage را مطابق https://claude-cage.com/agent.md نصب و تنظیم کن.
 
 Cage از macOS، Windows و Linux پشتیبانی می‌کند: Apple Silicon و Intel Mac با macOS 14+، Windows 10 22H2 / 11 x64 و Debian 12 / Ubuntu 22.04 / 24.04 x86_64. در Ubuntu 24.04 ARM64 می‌توانید بستهٔ دسکتاپ را طبق راهنمای Linux از کد منبع بسازید. Windows ARM64 فعلاً پشتیبانی نمی‌شود. [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md).
 
-1. دانلود برنامه: [macOS / Windows / Linux](https://claude-cage.com/prs/#download).
+1. دانلود برنامه: [macOS / Windows / Linux](https://lee-sandbox.931200.xyz/prs/#download).
 2. macOS: بسته نصب را باز کرده و بکشید **Cage** به **برنامه های کاربردی**; سپس آن را از Applications اجرا کنید. Windows: [راهنمای نصب](docs/windows.md#安装并开始工作) · Linux: [راهنمای نصب](docs/linux.md#安装并开始工作).
 3. دستورالعمل های درون برنامه را دنبال کنید تا پروکسی شبکه خود را پیکربندی کنید، محیط را راه اندازی کنید و یک پروژه را باز کنید.
 
 بستۀ نصب شامل محیط کاری و موتور پراکسی است. نصب قبلی Go، Node.js، Docker یا Clash لازم نیست. هنگام ایجاد محیط، محل ذخیره را انتخاب کنید؛ Cage تصویر Debian 13 و ابزارهای توسعه را دانلود می‌کند. Cage خدمت پراکسی یا حساب Claude فراهم نمی‌کند.
 
-کد منبع و بسته‌های نصب عمومی هستند. یادداشت نسخه‌ها و فایل‌های بررسی صحت در [Releases](https://github.com/Lee-xeo/Claude-Cage/releases) قرار دارند.
+کد منبع و بسته‌های نصب عمومی هستند. یادداشت نسخه‌ها و فایل‌های بررسی صحت در [Releases](https://github.com/leevir7777/Lee-sandbox/releases) قرار دارند.
 
 قابلیت‌ها به ساخت مورد استفاده بستگی دارند؛ قابلیت‌ها و دامنهٔ بررسی نصب‌کنندهٔ عمومی در یادداشت انتشار آمده‌اند.
 
@@ -124,11 +124,11 @@ macOS و نسخه‌های امضاشدهٔ Windows از پراکسی انتخا
 
 | وظیفه شماست | از اینجا شروع کنید |
 |---|---|
-| Debian 13 | [محیط Debian](https://claude-cage.com/docs/guest-systems/) |
+| Debian 13 | [محیط Debian](https://lee-sandbox.931200.xyz/docs/guest-systems/) |
 | یک پروکسی شبکه را نصب کنید، پیکربندی کنید و اولین پروژه خود را باز کنید | [شروع کردن](docs/getting-started.md) |
 | عیب‌یابی دانلود، راه‌اندازی، اتصال و ورود به سیستم | [سوالات متداول و بازیابی](docs/troubleshooting.md) |
 | کنترل های صفحه کلید، ظاهر، ماندگاری داده ها و رفتار خروج را بیاموزید | [استفاده روزانه](docs/getting-started.md#日常使用) |
-| یک مشکل قابل تکرار را گزارش کنید | [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) |
+| یک مشکل قابل تکرار را گزارش کنید | [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) |
 | مشارکت در اصلاح، قابلیت یا مستندات: بررسی Issue ← دعوت همکار ← PR | [راهنمای مشارکت (چینی)](.github/CONTRIBUTING.md) |
 
 این پروژه به سرعت در حال پیشرفت است. برای به اشتراک گذاشتن بازخورد به گروه جامعه بپیوندید. از نگهبانان جامعه استقبال می شود.
@@ -137,7 +137,7 @@ macOS و نسخه‌های امضاشدهٔ Windows از پراکسی انتخا
 | :---: | :---: |
 | <a href="assets/community-qq.png"><img src="assets/community-qq.png" alt="QQ group · 273237690" width="240" /></a> | <a href="www/src/assets/community-wechat.png"><img src="www/src/assets/community-wechat.png" alt="WeChat" width="240" /></a> |
 
-[Telegram](https://t.me/claude_cage)
+[Telegram](https://t.me/lee_sandbox)
 
 ## مبدا و مجوز
 
@@ -163,10 +163,10 @@ Cage یک پروژه اجتماعی مستقل است و به آنتروپیک �
 - [claude-post-ban-cleanup](https://github.com/l2461090/claude-post-ban-cleanup): مرجع برای فهرست‌برداری دقیق، حفاظت از داده‌ها و پاک‌سازی قابل‌بازیابی حافظهٔ نهان؛ پیاده‌سازی مستقل در Cage.
 
 
-<a href="https://www.star-history.com/?repos=Lee-xeo%2FClaude-Cage&amp;type=date">
+<a href="https://www.star-history.com/?repos=leevir7777%2FLee-sandbox&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" />
-    <img alt="Claude Cage GitHub Star History" src="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" />
+    <img alt="Lee Sandbox GitHub Star History" src="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" width="800" />
   </picture>
 </a>

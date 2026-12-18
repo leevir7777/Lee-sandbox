@@ -12,7 +12,7 @@ try { $administrator = [Security.Principal.WindowsPrincipal]::new($identity).IsI
 finally { $identity.Dispose() }
 if (!$administrator) { throw 'Use an elevated disposable Windows runner for temporary test certificate trust.' }
 $repository = Split-Path $PSScriptRoot -Parent
-$registration = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeCage'
+$registration = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox'
 if (Test-Path $registration) { throw 'Use a test account without an installed Cage application.' }
 $root = Join-Path ([IO.Path]::GetTempPath()) ('cage-update-flow-' + [guid]::NewGuid().ToString('N'))
 $reportBase = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
@@ -65,7 +65,7 @@ function Open-RegistrationKey([System.Security.AccessControl.RegistryRights]$Rig
     # the deny rule below must still leave this handle open for unlock.
     $check = if ($Writable) { [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree } else { [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadSubTree }
     $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey(
-        'Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeCage', $check, $Rights)
+        'Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox', $check, $Rights)
     if ($null -eq $key) { throw 'The fixture uninstall key is missing.' }
     return $key
 }
@@ -180,7 +180,7 @@ function Build-Package([string]$Version) {
     Sign (Join-Path $app 'Cage.exe')
     [IO.Directory]::CreateDirectory((Join-Path $app 'resources')) | Out-Null
     Copy-Item -LiteralPath (Join-Path $app 'Cage.exe') -Destination (Join-Path $app 'resources/cage.exe')
-    Write-Text (Join-Path $app 'Cage.install-id') 'io.github.lee-xeo.claude-cage'
+    Write-Text (Join-Path $app 'Cage.install-id') 'io.github.leevir7777.lee-sandbox'
     Write-Text (Join-Path $app 'version.txt') $Version
     Write-Text (Join-Path $app 'LICENSE.txt') 'Isolated updater transaction fixture; not a Cage distribution.'
     $files = @(Get-ChildItem -LiteralPath $app -File -Recurse | ForEach-Object {
@@ -273,7 +273,7 @@ try {
                 $writable = $null
                 $denied = $false
                 try {
-                    $writable = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeCage', $true)
+                    $writable = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox', $true)
                     if ($null -eq $writable) { throw 'The uninstall key disappeared.' }
                     $writable.SetValue('CageRegistrationProbe', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
                 } catch [System.UnauthorizedAccessException] {

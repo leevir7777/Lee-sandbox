@@ -1,18 +1,18 @@
 <div align="center">
 
-<h1>Claude Cage</h1>
+<h1>Lee Sandbox</h1>
 
 **Miss Claude ကို လှောင်အိမ်ထဲတွင် ထားပါ၊ ထို့ကြောင့် ကျွန်ုပ်တို့၏အချိန်များကို အတူတကွ ပိုမိုကောင်းမွန်စွာ ကာကွယ်နိုင်မည်ဖြစ်သည်။**
 
-<img src="assets/claude-cage-character.png" alt="Claude Cage" width="320" />
+<img src="assets/lee-sandbox-character.png" alt="Lee Sandbox" width="320" />
 
-[![Release](https://img.shields.io/github/v/release/Lee-xeo/Claude-Cage?include_prereleases)](https://github.com/Lee-xeo/Claude-Cage/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/leevir7777/Lee-sandbox?include_prereleases)](https://github.com/leevir7777/Lee-sandbox/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily?language=Go" alt="Trendshift — Go Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly?language=Go" alt="Trendshift — Go Repository of the Week" width="250" height="55" /></a>
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily" alt="Trendshift — Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly" alt="Trendshift — Repository of the Week" width="250" height="55" /></a>
 
-**[ပရောဂျက်ဝက်ဘ်ဆိုက်](https://claude-cage.com/) · [အက်ပ်ကို ဒေါင်းလုဒ်လုပ်ရန်](https://claude-cage.com/my/#download) · [စတင်လုပ်ဆောင်ခြင်း။](docs/getting-started.md) · [FAQ](docs/troubleshooting.md) · [အသုံးပြုမှုလမ်းညွှန် (တရုတ်ဘာသာ)](https://claude-cage.com/docs/)**
+**[ပရောဂျက်ဝက်ဘ်ဆိုက်](https://lee-sandbox.931200.xyz/) · [အက်ပ်ကို ဒေါင်းလုဒ်လုပ်ရန်](https://lee-sandbox.931200.xyz/my/#download) · [စတင်လုပ်ဆောင်ခြင်း။](docs/getting-started.md) · [FAQ](docs/troubleshooting.md) · [အသုံးပြုမှုလမ်းညွှန် (တရုတ်ဘာသာ)](https://lee-sandbox.931200.xyz/docs/)**
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Español](README.es.md) · [မြန်မာဘာသာ](README.my.md) · [Беларуская](README.be.md) · [پښتو](README.ps.md) · [دری](README.prs.md) · [አማርኛ](README.am.md) · [Soomaali](README.so.md) · [ትግርኛ](README.ti.md) · [Français](README.fr.md)
 
@@ -27,14 +27,14 @@
 ဤနည်းဖြင့် Cage သည် ရည်မှန်းချက်သုံးခုကို တစ်ပြိုင်နက် အကောင်အထည်ဖော်သည်-
 
 - **အန္တရာယ်ရှိသောအပိုင်းကို ပိတ်လှောင်ပြီး အသုံးဝင်သောစွမ်းရည်ကို ဖွင့်ထုတ်ပေးခြင်း။** မစ္စ Claude သည် Cage အတွင်းရှိ သူမ၏ ကဏန်းငယ်လေးပေါ်တွင် စိတ်ချလက်ချထိုင်လျက် အပြင်ဘက်အလုပ်များကို လက်လှမ်း၍ လုပ်ဆောင်နိုင်ပြီး Cage အတွင်း ရုံးခန်းတစ်ခုလုံး အသစ်တည်ဆောက်ရန် မလိုအပ်ပါ။
-- **Plugin စျေးကွက်မှတစ်ဆင့် Open-Source အသိုင်းအဝိုင်းနှင့် လွတ်လပ်စွာ ပူးပေါင်းဆောင်ရွက်ခြင်း။** ကျွန်ုပ်တို့၏ ပွင့်လင်းသော [Plugin စျေးကွက် (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) တွင် **Plugin = MCP + တိုးချဲ့မှု** ဖြစ်ပြီး Claude ၏ စွမ်းရည်နှင့် Cage ကို စိတ်ကြိုက်ပြင်ဆင်မှုအတွက် အသီးသီးဖြစ်သည်။ အသိုင်းအဝိုင်းသည် Cage ၏ issue စာရင်းအစား plugin စျေးကွက်တွင် ပံ့ပိုးနိုင်ပြီး Cage အဖွဲ့သည် အဓိကပတ်ဝန်းကျင်နှင့် ကွန်ရက်ပေါ်တွင်သာ အာရုံစိုက်နိုင်သည်။
+- **Plugin စျေးကွက်မှတစ်ဆင့် Open-Source အသိုင်းအဝိုင်းနှင့် လွတ်လပ်စွာ ပူးပေါင်းဆောင်ရွက်ခြင်း။** ကျွန်ုပ်တို့၏ ပွင့်လင်းသော [Plugin စျေးကွက် (cage-plugins)](https://github.com/leevir7777/cage-plugins) တွင် **Plugin = MCP + တိုးချဲ့မှု** ဖြစ်ပြီး Claude ၏ စွမ်းရည်နှင့် Cage ကို စိတ်ကြိုက်ပြင်ဆင်မှုအတွက် အသီးသီးဖြစ်သည်။ အသိုင်းအဝိုင်းသည် Cage ၏ issue စာရင်းအစား plugin စျေးကွက်တွင် ပံ့ပိုးနိုင်ပြီး Cage အဖွဲ့သည် အဓိကပတ်ဝန်းကျင်နှင့် ကွန်ရက်ပေါ်တွင်သာ အာရုံစိုက်နိုင်သည်။
 - **စည်းမျဉ်းကိုက်ညီ၊ ဘေးကင်း၊ ပေါ့ပါး၊ ဒေသတွင်း၊ ကုန်ကျစရိတ်သက်သာပြီး တစ်ချက်နှိပ်ရုံဖြင့် အဆင်သင့်သုံးနိုင်ခြင်း။** ရှုပ်ထွေးသော စနစ်မျိုးစုံ guest VM များကို ထိန်းသိမ်းရန်မလိုတော့ဘဲ Claude ၏ စွမ်းရည်ကန့်သတ်ခံရမည် သို့မဟုတ် ဈေးကြီးသော cloud ကုန်ကျစရိတ်နှင့် ဒေတာလုံခြုံရေးကို စိုးရိမ်စရာမလိုဘဲ မိမိစက်ပေါ်တွင် လှပစွာ လုပ်ဆောင်နိုင်သည်။
 
 ## Anthropic ကို စိတ်ကုန်နေပြီ
 
-Claude နှင့် စကားပြောပြီး ပူးပေါင်းလိုသည့် သာမန်အသုံးပြုသူများအနေဖြင့် VPS ဖြစ်ရပ်များ၊ ဘရောက်ဆာလက်ဗွေရာပရိုဖိုင်များနှင့် ပတ်ဝန်းကျင်စစ်ဆေးမှုများကို ပြင်ဆင်ရာတွင် ငြီးငွေ့နေပြီး အကောင့်ပိတ်ပင်မှုနှင့် ငွေကြေးဆုံးရှုံးမှုများအတွက် စိုးရိမ်နေပါသည်။ ကျွန်ုပ်တို့တင်ဆက်သော **Claude Cage** — **အဆင်သင့်အသုံးပြုနိုင်သော ဒက်စတော့အပလီကေးရှင်း- သင့်ကိုယ်ပိုင်ကွန်ရက်ပရောက်စီကို စီစဉ်သတ်မှတ်ပြီး ပေါ့ပါးသော သီးခြားပတ်ဝန်းကျင်၊ အချိန်ဇုန်၊ ဘာသာစကား၊ ပတ်ဝန်းကျင်စစ်ဆေးမှုနှင့် plugin များကို တစ်နေရာတည်းတွင် စီမံခန့်ခွဲပါ။**
+Claude နှင့် စကားပြောပြီး ပူးပေါင်းလိုသည့် သာမန်အသုံးပြုသူများအနေဖြင့် VPS ဖြစ်ရပ်များ၊ ဘရောက်ဆာလက်ဗွေရာပရိုဖိုင်များနှင့် ပတ်ဝန်းကျင်စစ်ဆေးမှုများကို ပြင်ဆင်ရာတွင် ငြီးငွေ့နေပြီး အကောင့်ပိတ်ပင်မှုနှင့် ငွေကြေးဆုံးရှုံးမှုများအတွက် စိုးရိမ်နေပါသည်။ ကျွန်ုပ်တို့တင်ဆက်သော **Lee Sandbox** — **အဆင်သင့်အသုံးပြုနိုင်သော ဒက်စတော့အပလီကေးရှင်း- သင့်ကိုယ်ပိုင်ကွန်ရက်ပရောက်စီကို စီစဉ်သတ်မှတ်ပြီး ပေါ့ပါးသော သီးခြားပတ်ဝန်းကျင်၊ အချိန်ဇုန်၊ ဘာသာစကား၊ ပတ်ဝန်းကျင်စစ်ဆေးမှုနှင့် plugin များကို တစ်နေရာတည်းတွင် စီမံခန့်ခွဲပါ။**
 
-Claude Cage သည် terminal၊ browser၊ editor၊ တရားဝင် Claude Desktop နှင့် plugin စျေးကွက်ကို သီးခြားအလုပ်ခွင်တစ်ခုတွင် စုစည်းပေးသည်။ macOS၊ Windows နှင့် Linux အားလုံးတွင် တူညီသော ပေါ့ပါးသည့် Debian 13 ပတ်ဝန်းကျင်တစ်ခုကို အသုံးပြုသည်။ ရွေးချယ်ထားသော project များကိုသာ မျှဝေပြီး ကွန်ရက်ကို သီးခြားစီမံပါ၊ plugin များမှတစ်ဆင့် မိမိစက်ကိရိယာများကို ဘေးကင်းစွာသုံးပါ၊ ကိုယ်ပိုင် server ကို SSH ဖြင့် ချိတ်ဆက်ပြီး ဖုန်းမှလည်း အလုပ်ဆက်လုပ်နိုင်သည်။ အဓိကလုပ်ဆောင်ချက်များမှာ—
+Lee Sandbox သည် terminal၊ browser၊ editor၊ တရားဝင် Claude Desktop နှင့် plugin စျေးကွက်ကို သီးခြားအလုပ်ခွင်တစ်ခုတွင် စုစည်းပေးသည်။ macOS၊ Windows နှင့် Linux အားလုံးတွင် တူညီသော ပေါ့ပါးသည့် Debian 13 ပတ်ဝန်းကျင်တစ်ခုကို အသုံးပြုသည်။ ရွေးချယ်ထားသော project များကိုသာ မျှဝေပြီး ကွန်ရက်ကို သီးခြားစီမံပါ၊ plugin များမှတစ်ဆင့် မိမိစက်ကိရိယာများကို ဘေးကင်းစွာသုံးပါ၊ ကိုယ်ပိုင် server ကို SSH ဖြင့် ချိတ်ဆက်ပြီး ဖုန်းမှလည်း အလုပ်ဆက်လုပ်နိုင်သည်။ အဓိကလုပ်ဆောင်ချက်များမှာ—
 
 - ကွန်ရက်ဆက်တင်များကို လက်ခံဆောင်ရွက်ပေးသူမှ သီးခြားခွဲထားသည်။ Cage သည် ၎င်း၏ပတ်ဝန်းကျင်အတွင်းရှိ ကွန်ရက်အသွားအလာအားလုံးကို ၎င်း၏ကိုယ်ပိုင်ကွန်ရက် proxy မှတစ်ဆင့် လမ်းကြောင်းပေးသည်။
 - အချိန်ဇုန်နှင့် ဘာသာစကားအပါအဝင် ကွန်ရက်ပရောက်စီ၏ IP တည်နေရာသို့ အလိုအလျောက်ထပ်တူပြုခြင်းဖြင့် ဘရောက်ဆာလက်ဗွေဆက်တင်များကို ခွဲထုတ်ထားသည်။
@@ -55,9 +55,9 @@ Claude Cage သည် terminal၊ browser၊ editor၊ တရားဝင် Cla
 
 ## Cage နဲ့ သင်ဘာလုပ်နိုင်လဲ။
 
-- **ကွန်ပျူတာ၏ terminal မှ Claude Code ကို သုံးပါ (v0.2.2)။** `cage login` သည် Claude အကောင့်သို့ ဝင်ရောက်ရန် Cage ဘရောက်ဇာကို ဖွင့်ပေးသည်။ ပရောဂျက်ဖိုင်တွဲထဲတွင် `cage claude` ကို အသုံးပြုလျှင် ထိုဖိုင်တွဲကို မျှဝေပြီး ပုံသေအကောင့်ဖြင့် Claude Code စက်ရှင် စတင်မည်။ အကောင့်တစ်ခုကို `sarah` ဟု အမည်ပေးထားပါက ယခုတစ်ကြိမ်အတွက် ထိုအကောင့်ကို `cage sarah` ဖြင့် ရွေးနိုင်သည်။ `cage` တစ်ခုတည်းကို ရိုက်လျှင် အကူအညီကို ပြသမည်။ `cage start` သည် Cage ဝန်ဆောင်မှုနှင့် စက်တွင်းရှိ virtual machine ကို နောက်ခံတွင် စတင်ပြီး လုပ်ငန်းပတ်ဝန်းကျင် အဆင်သင့်ဖြစ်သည်အထိ စောင့်ပေးသည်။ `cage up` သည် Cage ဒက်စ်တော့အက်ပ်ကို ဖွင့်ပေးသည် သို့မဟုတ် ဖွင့်ထားပြီးသား ဝင်းဒိုးကို ရှေ့သို့ ယူလာပေးသည်။ တာမီနယ်မှ Cage ကို အပ်ဒိတ်လုပ်ရန် `cage update` ကို အသုံးပြုပါ။ v0.2.2 အတွက် npm ပက်ကေ့ချ် ထွက်ရှိလာသည့်အခါ `npm install -g claude-cage` ဖြင့် ထည့်သွင်းနိုင်ပါသည်။ [အမိန့်များနှင့် ဥပမာများ](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **ကွန်ပျူတာ၏ terminal မှ Claude Code ကို သုံးပါ (v0.2.2)။** `cage login` သည် Claude အကောင့်သို့ ဝင်ရောက်ရန် Cage ဘရောက်ဇာကို ဖွင့်ပေးသည်။ ပရောဂျက်ဖိုင်တွဲထဲတွင် `cage claude` ကို အသုံးပြုလျှင် ထိုဖိုင်တွဲကို မျှဝေပြီး ပုံသေအကောင့်ဖြင့် Claude Code စက်ရှင် စတင်မည်။ အကောင့်တစ်ခုကို `sarah` ဟု အမည်ပေးထားပါက ယခုတစ်ကြိမ်အတွက် ထိုအကောင့်ကို `cage sarah` ဖြင့် ရွေးနိုင်သည်။ `cage` တစ်ခုတည်းကို ရိုက်လျှင် အကူအညီကို ပြသမည်။ `cage start` သည် Cage ဝန်ဆောင်မှုနှင့် စက်တွင်းရှိ virtual machine ကို နောက်ခံတွင် စတင်ပြီး လုပ်ငန်းပတ်ဝန်းကျင် အဆင်သင့်ဖြစ်သည်အထိ စောင့်ပေးသည်။ `cage up` သည် Cage ဒက်စ်တော့အက်ပ်ကို ဖွင့်ပေးသည် သို့မဟုတ် ဖွင့်ထားပြီးသား ဝင်းဒိုးကို ရှေ့သို့ ယူလာပေးသည်။ တာမီနယ်မှ Cage ကို အပ်ဒိတ်လုပ်ရန် `cage update` ကို အသုံးပြုပါ။ v0.2.2 အတွက် npm ပက်ကေ့ချ် ထွက်ရှိလာသည့်အခါ `npm install -g lee-sandbox` ဖြင့် ထည့်သွင်းနိုင်ပါသည်။ [အမိန့်များနှင့် ဥပမာများ](docs/guide/workbench.md#在本机终端使用-claude-code)
 - **ပြတင်းပေါက်တစ်ခုတည်းတွင် အလုပ်လုပ်ပါ။** Terminal တွင် Claude ကုဒ်ကိုဖွင့်ပါ၊ တည်းဖြတ်သူရှိပြောင်းလဲမှုများကိုစစ်ဆေးပါ၊ ဝန်ဆောင်မှုများကိုအစမ်းကြည့်ရှုရန်နှင့် လက်မှတ်ထိုးဝင်ရန်အတွက် Cage ဘရောက်ဆာကိုအသုံးပြုပါ။
-- **Plugin စျေးကွက်ဖြင့် စွမ်းရည်အားလုံးကို ဖွင့်လှစ်ပါ။** ပွင့်လင်းသော [Plugin စျေးကွက် (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) သည် «Plugin = MCP + တိုးချဲ့မှု» ဖြင့် Claude အား မိမိစက်ကိရိယာများ (မျက်နှာပြင်နှင့် ကီးဘုတ်/မောက်စ်၊ Office ဖိုင်များ၊ Blender၊ command များ) ကို ခွင့်ပြုချက်အတည်ပြုမှုဖြင့် ဘေးကင်းစွာသုံးစေပြီး Cage တွင် စိတ်ကြိုက်စာမျက်နှာများ ထည့်သွင်းနိုင်သည်။ [Plugin လမ်းညွှန်](docs/guide/plugins.md) · [ဖွံ့ဖြိုးရေးစံ](docs/plugins.md)
+- **Plugin စျေးကွက်ဖြင့် စွမ်းရည်အားလုံးကို ဖွင့်လှစ်ပါ။** ပွင့်လင်းသော [Plugin စျေးကွက် (cage-plugins)](https://github.com/leevir7777/cage-plugins) သည် «Plugin = MCP + တိုးချဲ့မှု» ဖြင့် Claude အား မိမိစက်ကိရိယာများ (မျက်နှာပြင်နှင့် ကီးဘုတ်/မောက်စ်၊ Office ဖိုင်များ၊ Blender၊ command များ) ကို ခွင့်ပြုချက်အတည်ပြုမှုဖြင့် ဘေးကင်းစွာသုံးစေပြီး Cage တွင် စိတ်ကြိုက်စာမျက်နှာများ ထည့်သွင်းနိုင်သည်။ [Plugin လမ်းညွှန်](docs/guide/plugins.md) · [ဖွံ့ဖြိုးရေးစံ](docs/plugins.md)
 - **ပလက်ဖောင်းအားလုံးတွင် ပေါ့ပါးသော ပတ်ဝန်းကျင်တစ်ခုတည်း။** Cage သည် macOS၊ Windows နှင့် Linux တွင် ရှုပ်ထွေးသော guest စနစ်မျိုးစုံမလိုဘဲ တူညီသော ပေါ့ပါးသည့် Debian 13 ပတ်ဝန်းကျင်ကို အသုံးပြုသည်။ [Debian ပတ်ဝန်းကျင်](docs/guide/guest-systems.md)
 - **သင်မျှဝေသောအရာကို ထိန်းချုပ်ပါ။** ပုံသေအလုပ်ခွင်နှင့် အတိအလင်းဖွင့်ထားသော ပရောဂျက်ဖိုင်တွဲများကိုသာ မျှဝေပါသည်။ လက်ခံသူ၏ Claude အကောင့်ဝင်ခြင်းအခြေအနေ၊ ဘရောက်ဆာပရိုဖိုင်များနှင့် SSH ကီးများကို အလိုအလျောက် ထည့်သွင်းမည်မဟုတ်ပါ။
 - **သင်၏ကွန်ရက်အခြေအနေကိုကြည့်ပါ။** Built-in ကွန်ရက် proxy စီမံခန့်ခွဲမှုသည် သင့်အား စာရင်းသွင်းမှုများကို တင်သွင်းရန်၊ အဆုံးမှတ်များကို ရွေးချယ်ကာ ထွက်ပေါက် IP ကို ​​စစ်ဆေးနိုင်စေပါသည်။ အရေးကြီးသောစစ်ဆေးမှုများမပြီးမချင်း ပတ်ဝန်းကျင်သည် အော့ဖ်လိုင်းဖြစ်နေသည်။ ကွန်ရက်ပရောက်စီကို မရရှိနိုင်ပါက၊ တိုက်ရိုက်ချိတ်ဆက်မှုသို့ ပြန်လှည့်စရာမရှိပါ။
@@ -72,7 +72,7 @@ Claude Cage သည် terminal၊ browser၊ editor၊ တရားဝင် Cla
 ဤတောင်းဆိုချက်ကို သင်၏ AI အေးဂျင့် (codex၊ dsh၊ workbuddy — Claude Code ဖြစ်နိုင်သည် 😁) ။
 
 ```markdown
-https://claude-cage.com/agent.md အတိုင်း Cage ကို install လုပ်ပြီး configure လုပ်ပေးပါ။ ပထမဦးစွာ ဤ platform ၏ default တည်နေရာတွင် ထည့်သွင်းပြီးသား Cage CLI ကို ရှာပြီး `agent capabilities` ကို run ကာ ပြန်လာသော JSON ထဲရှိ protocol နှင့် operations ကို စစ်ဆေးပါ။ အသုံးပြုနိုင်သော CLI မရှိပါက တရားဝင် Release package (SHA256SUMS စစ်ဆေးပြီး) ဖြင့် install သို့မဟုတ် upgrade လုပ်ပြီး ထပ်မံစစ်ဆေးပါ။ source code မှ build မလုပ်မီ ကျွန်ုပ်၏ ခွင့်ပြုချက်ကို အရင်တောင်းပါ။ ကျွန်ုပ် export လုပ်ထားသော node configuration ကို [ဖိုင်လမ်းကြောင်း] မှ Cage သို့ import လုပ်ပေးပါ။ Proxy chain သုံးပါက relay node နှင့် exit node ကို အစဉ်လိုက် သတ်မှတ်ပေးပါ။ အပြင်သို့ထွက်သည့် public IP သည် [မျှော်မှန်းထားသော IP] နှင့် ကိုက်ညီကြောင်း စစ်ဆေးပေးပါ။ ရှိပြီးသား account များ၊ project များနှင့် virtual machine data များကို ထိန်းသိမ်းထားပါ။ system ခွင့်ပြုချက် လိုအပ်သည့် အဆင့်မလုပ်မီ သို့မဟုတ် project တွင် issue မတင်မီ ကျွန်ုပ်ကို အရင်မေးပါ။ ပြဿနာရှိပါက အကြောင်းရင်းနှင့် အကြံပြုဖြေရှင်းနည်းကို ပြောပြပါ။
+https://lee-sandbox.931200.xyz/agent.md အတိုင်း Cage ကို install လုပ်ပြီး configure လုပ်ပေးပါ။ ပထမဦးစွာ ဤ platform ၏ default တည်နေရာတွင် ထည့်သွင်းပြီးသား Cage CLI ကို ရှာပြီး `agent capabilities` ကို run ကာ ပြန်လာသော JSON ထဲရှိ protocol နှင့် operations ကို စစ်ဆေးပါ။ အသုံးပြုနိုင်သော CLI မရှိပါက တရားဝင် Release package (SHA256SUMS စစ်ဆေးပြီး) ဖြင့် install သို့မဟုတ် upgrade လုပ်ပြီး ထပ်မံစစ်ဆေးပါ။ source code မှ build မလုပ်မီ ကျွန်ုပ်၏ ခွင့်ပြုချက်ကို အရင်တောင်းပါ။ ကျွန်ုပ် export လုပ်ထားသော node configuration ကို [ဖိုင်လမ်းကြောင်း] မှ Cage သို့ import လုပ်ပေးပါ။ Proxy chain သုံးပါက relay node နှင့် exit node ကို အစဉ်လိုက် သတ်မှတ်ပေးပါ။ အပြင်သို့ထွက်သည့် public IP သည် [မျှော်မှန်းထားသော IP] နှင့် ကိုက်ညီကြောင်း စစ်ဆေးပေးပါ။ ရှိပြီးသား account များ၊ project များနှင့် virtual machine data များကို ထိန်းသိမ်းထားပါ။ system ခွင့်ပြုချက် လိုအပ်သည့် အဆင့်မလုပ်မီ သို့မဟုတ် project တွင် issue မတင်မီ ကျွန်ုပ်ကို အရင်မေးပါ။ ပြဿနာရှိပါက အကြောင်းရင်းနှင့် အကြံပြုဖြေရှင်းနည်းကို ပြောပြပါ။
 ```
 
 Clash/Mihomo သို့မဟုတ် sing-box ၏ local listener လိပ်စာ (ဥပမာ `127.0.0.1:7890`) ကို upstream node အဖြစ် အသုံးမပြုနိုင်ပါ။ [Proxy chain ကို Cage သို့ ပြောင်းရွှေ့နည်း](docs/guide/network.md#把原客户端的代理链迁到-cage)
@@ -83,13 +83,13 @@ Clash/Mihomo သို့မဟုတ် sing-box ၏ local listener လိပ�
 
 Cage သည် macOS၊ Windows နှင့် Linux ကို ပံ့ပိုးသည်။ macOS 14+ ရှိ Apple Silicon Mac နှင့် Intel Mac၊ Windows 10 22H2 / 11 x64 နှင့် Debian 12 / Ubuntu 22.04 / 24.04 x86_64. Ubuntu 24.04 ARM64 တွင် Linux လမ်းညွှန်အတိုင်း desktop ပက်ကေ့ချ်ကို မူရင်းကုဒ်မှ တည်ဆောက်နိုင်သည်။ Windows ARM64 ကို မပံ့ပိုးသေးပါ။ [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md).
 
-1. အက်ပ်ကို ဒေါင်းလုဒ်လုပ်ရန်: [macOS / Windows / Linux](https://claude-cage.com/my/#download).
+1. အက်ပ်ကို ဒေါင်းလုဒ်လုပ်ရန်: [macOS / Windows / Linux](https://lee-sandbox.931200.xyz/my/#download).
 2. macOS: တပ်ဆင်မှုပက်ကေ့ချ်ကိုဖွင့်ပြီး ဆွဲယူပါ။ **Cage** ထဲသို့ **အသုံးချမှု**; ထို့နောက် ၎င်းကို Applications မှ စတင်လိုက်ပါ။ Windows: [တပ်ဆင်နည်း](docs/windows.md#安装并开始工作) · Linux: [တပ်ဆင်နည်း](docs/linux.md#安装并开始工作).
 3. သင့်ကိုယ်ပိုင်ကွန်ရက်ပရောက်စီကို စီစဉ်သတ်မှတ်ရန်၊ ပတ်ဝန်းကျင်ကို စတင်ရန်နှင့် ပရောဂျက်တစ်ခုဖွင့်ရန် အက်ပ်အတွင်း ညွှန်ကြားချက်များကို လိုက်နာပါ။
 
 တပ်ဆင်ဖိုင်တွင် အလုပ်ခွင်နှင့် proxy engine ပါဝင်သည်။ Go၊ Node.js၊ Docker သို့မဟုတ် Clash ကို ကြိုတင်တပ်ဆင်ရန် မလိုပါ။ ပတ်ဝန်းကျင်ဖန်တီးချိန်တွင် သိမ်းဆည်းရာနေရာကို ရွေးပါ။ Cage သည် Debian 13 image နှင့် ဖွံ့ဖြိုးရေးကိရိယာများကို ဒေါင်းလုဒ်လုပ်သည်။ Cage သည် proxy ဝန်ဆောင်မှု သို့မဟုတ် Claude အကောင့် မပေးပါ။
 
-မူရင်းကုဒ်နှင့် တပ်ဆင်ဖိုင်များကို အများပြည်သူရယူနိုင်သည်။ ဗားရှင်းမှတ်စုနှင့် checksum များကို [Releases](https://github.com/Lee-xeo/Claude-Cage/releases) တွင် ကြည့်ပါ။
+မူရင်းကုဒ်နှင့် တပ်ဆင်ဖိုင်များကို အများပြည်သူရယူနိုင်သည်။ ဗားရှင်းမှတ်စုနှင့် checksum များကို [Releases](https://github.com/leevir7777/Lee-sandbox/releases) တွင် ကြည့်ပါ။
 
 လုပ်ဆောင်ချက်များသည် အသုံးပြုသော build ပေါ်မူတည်သည်။ အများပြည်သူ installer ၏ စွမ်းရည်နှင့် စမ်းသပ်မှုနယ်ပယ်ကို release မှတ်စုတွင် ကြည့်ပါ။
 
@@ -124,11 +124,11 @@ macOS နှင့် လက်မှတ်ထိုးထားသော Window
 
 | မင်းရဲ့တာဝန် | ဤနေရာတွင် စတင်ပါ။ |
 |---|---|
-| Debian 13 | [Debian ပတ်ဝန်းကျင်](https://claude-cage.com/docs/guest-systems/) |
+| Debian 13 | [Debian ပတ်ဝန်းကျင်](https://lee-sandbox.931200.xyz/docs/guest-systems/) |
 | ထည့်သွင်းပါ၊ ကွန်ရက်ပရောက်စီကို စီစဉ်သတ်မှတ်ပါ၊ သင်၏ပထမဆုံးပရောဂျက်ကိုဖွင့်ပါ။ | [စတင်လုပ်ဆောင်ခြင်း။](docs/getting-started.md) |
 | ဒေါင်းလုဒ်များ၊ စတင်ခြင်း၊ ချိတ်ဆက်မှုနှင့် လက်မှတ်ထိုးဝင်ခြင်းတို့ကို ပြဿနာဖြေရှင်းပါ။ | [FAQ နှင့် ပြန်လည်ရယူခြင်း။](docs/troubleshooting.md) |
 | ကီးဘုတ်ထိန်းချုပ်မှုများ၊ အသွင်အပြင်၊ ဒေတာ ခိုင်မြဲမှုနှင့် ထွက်ပေါက်အပြုအမူတို့ကို လေ့လာပါ။ | [နေ့စဉ်အသုံးပြုခြင်း။](docs/getting-started.md#日常使用) |
-| မျိုးပွားနိုင်သော ပြဿနာကို သတင်းပို့ပါ။ | [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) |
+| မျိုးပွားနိုင်သော ပြဿနာကို သတင်းပို့ပါ။ | [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) |
 | ပြင်ဆင်ချက်၊ လုပ်ဆောင်ချက် သို့မဟုတ် စာရွက်စာတမ်း ပံ့ပိုးရန်: Issue စစ်ဆေးမှု → ပူးပေါင်းသူဖိတ်ခေါ်မှု → PR | [ပံ့ပိုးမှုလမ်းညွှန် (တရုတ်ဘာသာ)](.github/CONTRIBUTING.md) |
 
 ပရောဂျက်က အရှိန်အဟုန်နဲ့ တိုးတက်နေတယ်။ တုံ့ပြန်ချက်မျှဝေရန် ကွန်မြူနတီအဖွဲ့သို့ ဝင်ရောက်ပါ။ ရပ်ရွာထိန်းသိမ်းသူ များကို ကြိုဆိုပါတယ်။
@@ -137,7 +137,7 @@ macOS နှင့် လက်မှတ်ထိုးထားသော Window
 | :---: | :---: |
 | <a href="assets/community-qq.png"><img src="assets/community-qq.png" alt="QQ group · 273237690" width="240" /></a> | <a href="www/src/assets/community-wechat.png"><img src="www/src/assets/community-wechat.png" alt="WeChat" width="240" /></a> |
 
-[Telegram](https://t.me/claude_cage)
+[Telegram](https://t.me/lee_sandbox)
 
 ## မူရင်းနှင့်လိုင်စင်
 
@@ -163,10 +163,10 @@ Cage သည် လွတ်လပ်သောအသိုင်းအဝို�
 - [claude-post-ban-cleanup](https://github.com/l2461090/claude-post-ban-cleanup): တိကျသောစာရင်းစစ်ဆေးမှု၊ အသုံးပြုသူဒေတာကာကွယ်မှုနှင့် ပြန်လည်ရယူနိုင်သော cache ရှင်းလင်းမှုလုပ်ငန်းစဉ်ကို ကိုးကားထားပြီး Cage တွင် သီးခြားအကောင်အထည်ဖော်ထားသည်။
 
 
-<a href="https://www.star-history.com/?repos=Lee-xeo%2FClaude-Cage&amp;type=date">
+<a href="https://www.star-history.com/?repos=leevir7777%2FLee-sandbox&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" />
-    <img alt="Claude Cage GitHub Star History" src="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" />
+    <img alt="Lee Sandbox GitHub Star History" src="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" width="800" />
   </picture>
 </a>

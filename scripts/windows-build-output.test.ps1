@@ -7,7 +7,7 @@ $output = Join-Path $root 'out'
 [IO.Directory]::CreateDirectory("$app/resources") | Out-Null
 try {
     [IO.Directory]::CreateDirectory($output) | Out-Null
-    [IO.File]::WriteAllText("$output/Cage.install-id", 'io.github.lee-xeo.claude-cage')
+    [IO.File]::WriteAllText("$output/Cage.install-id", 'io.github.leevir7777.lee-sandbox')
     [IO.File]::WriteAllText("$output/original", 'old')
     [IO.File]::WriteAllText("$app/resources/keep", 'new')
     [IO.File]::WriteAllText("$app/first", 'new')

@@ -1,4 +1,4 @@
-package io.github.leexeo.cage.mobile;
+package io.github.leevir7777.cage.mobile;
 
 import android.app.Activity;
 import android.content.res.Configuration;

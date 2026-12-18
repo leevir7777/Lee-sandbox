@@ -33,24 +33,24 @@ func AgentResponseError(code int, recovery string) *AgentError {
 	e := AgentHTTPError(code)
 	if code == http.StatusLocked && recovery == AccountMissingRecovery {
 		e.Code = "account_missing"
-		e.Message = "Create the Cage account before configuring the environment."
+		e.Message = "Create the Lee Sandbox account before configuring the environment."
 		e.NextAction = "account.create"
 	}
 	return e
 }
 
 func AgentHTTPError(code int) *AgentError {
-	e := &AgentError{Code: "request_rejected", Message: "Cage rejected the operation. Check the input and run doctor.", NextAction: "doctor", HTTPStatus: code}
+	e := &AgentError{Code: "request_rejected", Message: "Lee Sandbox rejected the operation. Check the input and run doctor.", NextAction: "doctor", HTTPStatus: code}
 	switch code {
 	case 401:
 		// service.start reuses a running controller, so it cannot renew a
 		// rejected session.
 		e.Code = "authentication_failed"
-		e.Message = "The controller rejected this session. Reopen the workbench from the Cage app, then retry."
+		e.Message = "The controller rejected this session. Reopen the workbench from the Lee Sandbox app, then retry."
 		e.NextAction = "open_desktop"
 	case 423:
 		e.Code = "account_locked"
-		e.Message = "Unlock Cage before configuring the environment."
+		e.Message = "Unlock Lee Sandbox before configuring the environment."
 		e.NextAction = "account.unlock"
 	case 403:
 		e.Code = "user_action_required"
@@ -111,7 +111,7 @@ func AgentCheckController(c *Controller, configPath string) error {
 func AgentConnect(ctx context.Context, configPath string) (*Controller, error) {
 	c, err := ConnectController(filepath.Dir(configPath))
 	if err != nil {
-		return nil, &AgentError{Code: "service_unavailable", Message: "The local Cage controller is unavailable. Run the top-level command cage agent service.start (not call), open the Cage app, or run doctor.", NextAction: "service.start"}
+		return nil, &AgentError{Code: "service_unavailable", Message: "The local Lee Sandbox controller is unavailable. Run the top-level command lee-sandbox agent service.start (not call), open the Lee Sandbox app, or run doctor.", NextAction: "service.start"}
 	}
 	fail := func(err error) (*Controller, error) { c.Close(); return nil, err }
 	if err := AgentCheckController(c, configPath); err != nil {

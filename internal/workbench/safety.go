@@ -21,14 +21,14 @@ import (
 	"al.essio.dev/pkg/shellescape"
 	"go.yaml.in/yaml/v3"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/exitpolicy"
-	"github.com/Lee-xeo/Claude-Cage/internal/managedproxy"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/exitpolicy"
+	"github.com/leevir7777/Lee-sandbox/internal/managedproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 //go:embed safety_probe.py
@@ -439,7 +439,7 @@ func filesystemBoundaryVerified(layout bool, boundary guestObservation, data, ch
 func filesystemBoundaryFailure(layout bool, boundary guestObservation, data, challenge string) (evidence, remedy string) {
 	const (
 		scopeEvidence     = "挂载范围不符合预期"
-		scopeRemedy       = "检查共享目录；不要共享主目录或 Cage 配置目录"
+		scopeRemedy       = "检查共享目录；不要共享主目录或 Lee Sandbox 配置目录"
 		unmountedEvidence = "基础共享已脱挂：客机看不到宿主刚写入的共享探针，期间写入会落在环境自己的磁盘上"
 		unmountedRemedy   = "请先保存工作，停止环境后重新启动以重新挂载；本次检查不会重启正在运行的环境"
 	)
@@ -447,11 +447,11 @@ func filesystemBoundaryFailure(layout bool, boundary guestObservation, data, cha
 	case !layout:
 		return scopeEvidence, scopeRemedy
 	case boundary.PrivateFile == "readable":
-		return "宿主私有目录探针可读", "不要共享主目录、Cage 配置目录或包含配置的上级目录"
+		return "宿主私有目录探针可读", "不要共享主目录、Lee Sandbox 配置目录或包含配置的上级目录"
 	case shareUnmounted(boundary, data, challenge):
 		return unmountedEvidence, unmountedRemedy
 	case boundary.PrivateFile != "unreachable":
-		return "宿主私有目录探针未能确认不可读", "重新检测；不要共享主目录或 Cage 配置目录"
+		return "宿主私有目录探针未能确认不可读", "重新检测；不要共享主目录或 Lee Sandbox 配置目录"
 	case boundary.SharedFileStatus == "readonly":
 		return "共享探针可见但客机无法写入", "确认共享目录可写后重新检测"
 	default:
@@ -1198,7 +1198,7 @@ func (s *Server) runSafetyCheck() (returned error) {
 	shares, networkLayout := s.inspectVMLayout()
 	private, err := os.CreateTemp(s.profile, ".cage-private-probe-*")
 	if err != nil {
-		return usererror.Wrap("创建私有目录检查文件", err, "请检查 Cage 配置目录的写入权限和磁盘剩余空间，然后重新检测。外网保持关闭。")
+		return usererror.Wrap("创建私有目录检查文件", err, "请检查 Lee Sandbox 配置目录的写入权限和磁盘剩余空间，然后重新检测。外网保持关闭。")
 	}
 	defer os.Remove(private.Name())
 	defer private.Close()
@@ -1387,7 +1387,7 @@ func (s *Server) runSafetyCheck() (returned error) {
 		}
 	}
 	set("exit_consistency", result, message, "选择非中国大陆出口，并核对静态 IP 或允许地区；静态 IP 和不限地区均须确认出口国家，已有基准不会随重检改变")
-	report.Checks = append(report.Checks, cage.SafetyCheck{ID: "third_party_reputation", Title: "第三方 IP 信誉", State: cage.CheckUnknown, CheckedAt: time.Now(), Evidence: "未自动获取社区评分。可在 Cage 浏览器中打开补充检查；结果不替代底层隔离证据。"})
+	report.Checks = append(report.Checks, cage.SafetyCheck{ID: "third_party_reputation", Title: "第三方 IP 信誉", State: cage.CheckUnknown, CheckedAt: time.Now(), Evidence: "未自动获取社区评分。可在 Lee Sandbox 浏览器中打开补充检查；结果不替代底层隔离证据。"})
 	s.mu.Lock()
 	autoLanguage, location := s.preferences.AutoLanguage, s.location
 	s.mu.Unlock()

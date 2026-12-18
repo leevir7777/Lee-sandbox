@@ -269,7 +269,7 @@ index 00000000..21e98938
 --- /dev/null
 +++ b/pkg/osutil/process_start_darwin.go
 @@ -0,0 +1,26 @@
-+// SPDX-FileCopyrightText: 2026 Claude Cage contributors
++// SPDX-FileCopyrightText: 2026 Lee Sandbox contributors
 +// SPDX-License-Identifier: MIT
 +
 +package osutil
@@ -301,7 +301,7 @@ index 00000000..d31f458b
 --- /dev/null
 +++ b/pkg/osutil/process_start_linux.go
 @@ -0,0 +1,39 @@
-+// SPDX-FileCopyrightText: 2026 Claude Cage contributors
++// SPDX-FileCopyrightText: 2026 Lee Sandbox contributors
 +// SPDX-License-Identifier: MIT
 +
 +package osutil
@@ -348,7 +348,7 @@ index 00000000..320e3999
 @@ -0,0 +1,9 @@
 +//go:build !windows && !linux && !darwin
 +
-+// SPDX-FileCopyrightText: 2026 Claude Cage contributors
++// SPDX-FileCopyrightText: 2026 Lee Sandbox contributors
 +// SPDX-License-Identifier: MIT
 +
 +package osutil
@@ -361,7 +361,7 @@ index 00000000..fbfe4e70
 --- /dev/null
 +++ b/pkg/osutil/process_start_windows.go
 @@ -0,0 +1,27 @@
-+// SPDX-FileCopyrightText: 2026 Claude Cage contributors
++// SPDX-FileCopyrightText: 2026 Lee Sandbox contributors
 +// SPDX-License-Identifier: MIT
 +
 +package osutil

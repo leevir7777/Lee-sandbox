@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 // defaultPluginsFile records which bundled default plugins were deployed,
@@ -254,7 +254,7 @@ func (d *defaultPlugins) restore(name string, replace bool) error {
 		return errors.New("这个插件不支持此系统")
 	}
 	if bundled.Manifest.Unavailable(version.Version, true) != "" {
-		return errors.New("需要更新 Cage 才能安装这个插件")
+		return errors.New("需要更新 Lee Sandbox 才能安装这个插件")
 	}
 
 	dir := d.dir

@@ -8,9 +8,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
 )
 
 func (s *Server) linuxTemplate(script string) (string, error) {
@@ -28,7 +28,7 @@ func (s *Server) linuxPathHasPrefix(path, prefix string) bool {
 
 func (s *Server) guestProfileOptions(w http.ResponseWriter, r *http.Request) {
 	if !s.hasTrustedView(r) {
-		http.Error(w, "请在已信任的 Cage 窗口配置客机", http.StatusForbidden)
+		http.Error(w, "请在已信任的 Lee Sandbox 窗口配置客机", http.StatusForbidden)
 		return
 	}
 	if r.Method == http.MethodPost {

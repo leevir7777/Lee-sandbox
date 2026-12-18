@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -98,7 +98,7 @@ func TestTransferMountMigrationRequiresRestartAtEveryEntry(t *testing.T) {
 func TestStartRefusesTransferDirectoryLimaCannotShare(t *testing.T) {
 	for _, name := range []string{"Jae Young", "JaeYoung"} {
 		s := testServer(t)
-		transfer := filepath.Join(t.TempDir(), name, ".claude-cage-downloads")
+		transfer := filepath.Join(t.TempDir(), name, ".lee-sandbox-downloads")
 		if err := os.MkdirAll(transfer, 0700); err != nil {
 			t.Fatal(err)
 		}

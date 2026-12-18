@@ -10,7 +10,7 @@ import (
 	_ "embed"
 	"fmt"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/vmname"
 )
 
 //go:embed help.txt
@@ -50,7 +50,7 @@ func needsState(args []string) bool {
 // Main runs agent-vm with args (os.Args[1:]) and returns its exit status.
 func Main(args []string, io IO) int { return MainInVMDir(args, io, "") }
 
-// MainInVMDir lets Cage select its persistent VM without changing the host working directory.
+// MainInVMDir lets Lee Sandbox select its persistent VM without changing the host working directory.
 func MainInVMDir(args []string, io IO, dir string) int {
 	ctx := context.Background()
 	if !needsState(args) {

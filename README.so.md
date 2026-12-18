@@ -1,18 +1,18 @@
 <div align="center">
 
-<h1>Claude Cage</h1>
+<h1>Lee Sandbox</h1>
 
 **Ku hay Miss Claude qafis, si aan si wanaagsan u ilaalin karno waqtigeena wada jirka ah**
 
-<img src="assets/claude-cage-character.png" alt="Claude Cage" width="320" />
+<img src="assets/lee-sandbox-character.png" alt="Lee Sandbox" width="320" />
 
-[![Release](https://img.shields.io/github/v/release/Lee-xeo/Claude-Cage?include_prereleases)](https://github.com/Lee-xeo/Claude-Cage/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/leevir7777/Lee-sandbox?include_prereleases)](https://github.com/leevir7777/Lee-sandbox/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily?language=Go" alt="Trendshift — Go Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly?language=Go" alt="Trendshift — Go Repository of the Week" width="250" height="55" /></a>
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily" alt="Trendshift — Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly" alt="Trendshift — Repository of the Week" width="250" height="55" /></a>
 
-**[Mareegta mashruuca](https://claude-cage.com/) · [Soo dejiso abka](https://claude-cage.com/so/#download) · [Bilaabidda](docs/getting-started.md) · [FAQ](docs/troubleshooting.md) · [Hagaha isticmaalka (Shiine)](https://claude-cage.com/docs/)**
+**[Mareegta mashruuca](https://lee-sandbox.931200.xyz/) · [Soo dejiso abka](https://lee-sandbox.931200.xyz/so/#download) · [Bilaabidda](docs/getting-started.md) · [FAQ](docs/troubleshooting.md) · [Hagaha isticmaalka (Shiine)](https://lee-sandbox.931200.xyz/docs/)**
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Español](README.es.md) · [မြန်မာဘာသာ](README.my.md) · [Беларуская](README.be.md) · [پښتو](README.ps.md) · [دری](README.prs.md) · [አማርኛ](README.am.md) · [Soomaali](README.so.md) · [ትግርኛ](README.ti.md) · [Français](README.fr.md)
 
@@ -27,14 +27,14 @@
 Habkan Cage wuxuu hal mar ku xaqiijiyaa saddex yool:
 
 - **Xir qaybta khatarta ah, fur awoodda faa’iidada leh.** Marwo Claude waxay si nabad ah ugu fadhiisataa carsaanyadeeda yar gudaha Cage, gacanta ayayna u soo taagtaa si ay u qabato shaqada dibadda — iyadoon loo baahnayn in xafiis dhan dib loogu dhiso gudaha Cage.
-- **Iskaashi ka madax-bannaan bulshada open-source iyadoo loo marayo suuqa plugins-ka.** [Suuqa plugins-ka furan (cage-plugins)](https://github.com/Lee-xeo/cage-plugins), **plugin = MCP + fidinta**: MCP waxay bixisaa awoodda Claude, fidintuna waxay habaysaa Cage. Bulshadu waxay ku biirisaa qalabka iyo boggaga suuqa plugins-ka halkii ay buuxin lahayd liiska issues-ka Cage, kooxda Cage-na waxay diiradda saartaa xudunta barnaamijka.
+- **Iskaashi ka madax-bannaan bulshada open-source iyadoo loo marayo suuqa plugins-ka.** [Suuqa plugins-ka furan (cage-plugins)](https://github.com/leevir7777/cage-plugins), **plugin = MCP + fidinta**: MCP waxay bixisaa awoodda Claude, fidintuna waxay habaysaa Cage. Bulshadu waxay ku biirisaa qalabka iyo boggaga suuqa plugins-ka halkii ay buuxin lahayd liiska issues-ka Cage, kooxda Cage-na waxay diiradda saartaa xudunta barnaamijka.
 - **Waafaqsan xeerarka, ammaan, fudud, maxalli ah, qiimo jaban oo hal gujin diyaar ku ah.** Looma baahna in la dayactiro nidaamyo marti oo badan oo adag, looma walwalo in awoodda Claude xaddidanto, mana jiraan kharashyo cloud oo qaali ah ama halis xog — wax walba si qurux badan ayay kombiyuutarkaaga ugu shaqeeyaan.
 
 ## Waan ka daalnay Anthropic
 
-Isticmaalayaasha caadiga ah ee raba inay la hadlaan Claude, waanu ka daalnay habaynta tusaalooyinka VPS, sawirka faraha browserka, iyo hubinta deegaanka, anagoo ka walwalsanayn xayiraadaha akoonnada iyo khasaaraha maaliyadeed. Waxaan soo bandhigaynaa **Claude Cage** — **codsi desktop diyaar u ah in la isticmaalo: habayso wakiilkaaga shabakadda oo maamul deegaankaaga go'doonsan ee fudud, aagga wakhtiga, luqadda, hubinta deegaanka iyo plugins-ka hal meel.**
+Isticmaalayaasha caadiga ah ee raba inay la hadlaan Claude, waanu ka daalnay habaynta tusaalooyinka VPS, sawirka faraha browserka, iyo hubinta deegaanka, anagoo ka walwalsanayn xayiraadaha akoonnada iyo khasaaraha maaliyadeed. Waxaan soo bandhigaynaa **Lee Sandbox** — **codsi desktop diyaar u ah in la isticmaalo: habayso wakiilkaaga shabakadda oo maamul deegaankaaga go'doonsan ee fudud, aagga wakhtiga, luqadda, hubinta deegaanka iyo plugins-ka hal meel.**
 
-Claude Cage wuxuu terminalka, biraawsarka, tafatiraha, Claude Desktop-ka rasmiga ah iyo suuqa plugins-ka ku mideeyaa hal goob shaqo oo go’doonsan. macOS, Windows iyo Linux dhammaantood waxay isticmaalaan isla deegaan fudud oo Debian 13 ah. Wadaag mashaariicda aad doorato, shabakadda si gaar ah u maamul, qalabka kombiyuutarka si ammaan ah ugu adeegso plugins, serverkaaga SSH ku xir, hawlahana telefoonka ka sii wad. Astaamaha ugu waaweyn:
+Lee Sandbox wuxuu terminalka, biraawsarka, tafatiraha, Claude Desktop-ka rasmiga ah iyo suuqa plugins-ka ku mideeyaa hal goob shaqo oo go’doonsan. macOS, Windows iyo Linux dhammaantood waxay isticmaalaan isla deegaan fudud oo Debian 13 ah. Wadaag mashaariicda aad doorato, shabakadda si gaar ah u maamul, qalabka kombiyuutarka si ammaan ah ugu adeegso plugins, serverkaaga SSH ku xir, hawlahana telefoonka ka sii wad. Astaamaha ugu waaweyn:
 
 - Dejinta shabakada oo ka go'an martigeliyaha; Dariiqyada qafisku waxay maraa dhammaan taraafikada shabakada gudaha deegaankeeda iyada oo u sii marinaysa wakiilkeeda shabakadeeda
 - Dejinta faraha browserka ee ka go'doon martigeliyaha, oo ay ku jiraan aaga wakhtiga iyo luqadda, oo leh si toos ah ula mid ah goobta wakiilka shabakada
@@ -55,9 +55,9 @@ Claude Cage wuxuu terminalka, biraawsarka, tafatiraha, Claude Desktop-ka rasmiga
 
 ## Maxaad ku samayn kartaa Cage
 
-- **Claude Code ka isticmaal terminalka kombiyuutarkaaga (v0.2.2).** `cage login` wuxuu furaa biraawsarka Cage si aad u gasho koontadaada Claude. Ku qor `cage claude` galka mashruuca si aad galkaas ula wadaagto Cage oo aad kulan ugu bilowdo koontada caadiga ah. Haddii aad koonto u bixisay `sarah`, ku qor `cage sarah` si aad koontadaas u isticmaasho markan oo keliya. Amarka `cage` oo keliya wuxuu muujiyaa caawimada. `cage start` wuxuu gadaal ka bilaabaa adeegga Cage iyo mashiinka dalwadda ah ee kombiyuutarkaaga, wuxuuna sugaa ilaa deegaanku diyaar noqdo. `cage up` wuxuu furaa barnaamijka Cage ama wuxuu soo hormariyaa daaqaddiisa furan. Si aad Cage uga cusboonaysiiso terminalka, socodsii `cage update`. Marka xirmada npm ee v0.2.2 la daabaco, ku rakib `npm install -g claude-cage`. [Amarro iyo tusaalooyin](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **Claude Code ka isticmaal terminalka kombiyuutarkaaga (v0.2.2).** `cage login` wuxuu furaa biraawsarka Cage si aad u gasho koontadaada Claude. Ku qor `cage claude` galka mashruuca si aad galkaas ula wadaagto Cage oo aad kulan ugu bilowdo koontada caadiga ah. Haddii aad koonto u bixisay `sarah`, ku qor `cage sarah` si aad koontadaas u isticmaasho markan oo keliya. Amarka `cage` oo keliya wuxuu muujiyaa caawimada. `cage start` wuxuu gadaal ka bilaabaa adeegga Cage iyo mashiinka dalwadda ah ee kombiyuutarkaaga, wuxuuna sugaa ilaa deegaanku diyaar noqdo. `cage up` wuxuu furaa barnaamijka Cage ama wuxuu soo hormariyaa daaqaddiisa furan. Si aad Cage uga cusboonaysiiso terminalka, socodsii `cage update`. Marka xirmada npm ee v0.2.2 la daabaco, ku rakib `npm install -g lee-sandbox`. [Amarro iyo tusaalooyin](docs/guide/workbench.md#在本机终端使用-claude-code)
 - **Ka shaqee hal daaqad.** Orod Claude Code gudaha terminalka, dib u eeg isbeddelada tifaftiraha, oo isticmaal browserka Cage si aad u aragto adeegyada oo aad u soo gasho.
-- **Fur dhammaan awoodaha adigoo adeegsanaya suuqa plugins-ka.** [Suuqa plugins-ka furan (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) ee «plugin = MCP + fidinta» wuxuu u ogolaadaa Claude inuu si ammaan ah oo la xakameeyo u adeegsado qalabka kombiyuutarkaaga (shaashadda iyo kiiboodhka/jiirka, faylasha Office, Blender, amarro) kuna daro boggag gaar ah Cage iyadoo leh oggolaansho cad iyo xaqiijinta nidaamka. [Hagaha plugins-ka](docs/guide/plugins.md) · [Tilmaanta horumarinta](docs/plugins.md)
+- **Fur dhammaan awoodaha adigoo adeegsanaya suuqa plugins-ka.** [Suuqa plugins-ka furan (cage-plugins)](https://github.com/leevir7777/cage-plugins) ee «plugin = MCP + fidinta» wuxuu u ogolaadaa Claude inuu si ammaan ah oo la xakameeyo u adeegsado qalabka kombiyuutarkaaga (shaashadda iyo kiiboodhka/jiirka, faylasha Office, Blender, amarro) kuna daro boggag gaar ah Cage iyadoo leh oggolaansho cad iyo xaqiijinta nidaamka. [Hagaha plugins-ka](docs/guide/plugins.md) · [Tilmaanta horumarinta](docs/plugins.md)
 - **Hal deegaan oo fudud dhammaan nidaamyada.** Cage wuxuu macOS, Windows iyo Linux ku isticmaalaa isla deegaanka fudud ee Debian 13 isagoon u baahnayn nidaamyo marti oo badan oo adag, isla qalabka iyo isla habka shaqada. [Deegaanka Debian](docs/guide/guest-systems.md)
 - **Xakamee waxa aad wadaagto.** Kaliya goobta shaqada ee caadiga ah iyo galka mashruuca ee si cad loo furay ayaa la wadaagaa. Xaaladda soo galitaanka Claude ee martida loo yahay, boggaga browserka, iyo furayaasha SSH si toos ah looma soo dejiyo.
 - **Eeg heerka shabakadaada** Maaraynta wakiilnimada shabakada ee ku dhex jirta ayaa kuu ogolaanaysa inaad soo dejiso rukunsiyada, dooro meelaha dhamaadka, oo aad hubiso IP-ga ka baxa. Deegaanku internetka kuma xirmayo ilaa hubinnada muhiimka ahi ay si guul leh u gudbaan. Haddii wakiillada shabakadu maqan tahay, ma dhacayso xiriir toos ah.
@@ -72,7 +72,7 @@ Claude Cage wuxuu terminalka, biraawsarka, tafatiraha, Claude Desktop-ka rasmiga
 U dir codsigan wakiilkaaga AI (codex, dsh, workbuddy - malaha maaha Claude Code 😁):
 
 ```markdown
-Ku rakib oo habee Cage adigoo raacaya https://claude-cage.com/agent.md. Marka hore ka raadi Cage CLI horay loo rakibay goobta caadiga ah ee madalkan, socodsii `agent capabilities`, kana hubi protocol iyo operations JSON-ka la soo celiyay. Haddii aanu jirin CLI la isticmaali karo, ku rakib ama ku cusboonaysii xirmo rasmi ah oo Release ah (adigoo hubinaya SHA256SUMS), kadibna mar kale hubi. Ka hor intaadan ka dhisin koodhka isha, ogolaanshahayga weydii. Cage ku soo geli habaynta node-ka aan ku dhoofiyay [jidka faylka]. Haddii aan isticmaalo silsilad proxy, marka hore habee node-ka dhexdhexaadka ah, ka dibna kan bixitaanka. Hubi in IP-ga guud ee bixitaanku yahay [IP-ga la filayo]. Ilaali xisaabaadka, mashaariicda iyo xogta mashiinka farsamada ee hadda jira. I weydii ka hor tallaabo kasta oo u baahan ogolaansho nidaam, ama ka hor intaadan issue u gudbin mashruuca; haddii dhibaato timaado, ii sheeg sababta iyo xalka la soo jeediyay.
+Ku rakib oo habee Cage adigoo raacaya https://lee-sandbox.931200.xyz/agent.md. Marka hore ka raadi Cage CLI horay loo rakibay goobta caadiga ah ee madalkan, socodsii `agent capabilities`, kana hubi protocol iyo operations JSON-ka la soo celiyay. Haddii aanu jirin CLI la isticmaali karo, ku rakib ama ku cusboonaysii xirmo rasmi ah oo Release ah (adigoo hubinaya SHA256SUMS), kadibna mar kale hubi. Ka hor intaadan ka dhisin koodhka isha, ogolaanshahayga weydii. Cage ku soo geli habaynta node-ka aan ku dhoofiyay [jidka faylka]. Haddii aan isticmaalo silsilad proxy, marka hore habee node-ka dhexdhexaadka ah, ka dibna kan bixitaanka. Hubi in IP-ga guud ee bixitaanku yahay [IP-ga la filayo]. Ilaali xisaabaadka, mashaariicda iyo xogta mashiinka farsamada ee hadda jira. I weydii ka hor tallaabo kasta oo u baahan ogolaansho nidaam, ama ka hor intaadan issue u gudbin mashruuca; haddii dhibaato timaado, ii sheeg sababta iyo xalka la soo jeediyay.
 ```
 
 Cinwaanka maxalliga ah ee Clash/Mihomo ama sing-box ku qaabilo xiriirrada, sida `127.0.0.1:7890`, looma adeegsan karo node-ka sare. [U soo wareeji silsiladda proxy-ga](docs/guide/network.md#把原客户端的代理链迁到-cage)
@@ -83,13 +83,13 @@ Waxa kaliya ee aad u baahan tahay waa barta ugu dambeysa ee wakiil shabakad la i
 
 Cage wuxuu taageeraa macOS, Windows iyo Linux: Apple Silicon iyo Intel Mac oo leh macOS 14+, Windows 10 22H2 / 11 x64 iyo Debian 12 / Ubuntu 22.04 / 24.04 x86_64. Ubuntu 24.04 ARM64, waxaad xirmada desktop-ka ka dhisi kartaa koodhka isha adigoo raacaya hagaha Linux. Windows ARM64 weli lama taageero. [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md).
 
-1. Soo dejiso abka: [macOS / Windows / Linux](https://claude-cage.com/so/#download).
+1. Soo dejiso abka: [macOS / Windows / Linux](https://lee-sandbox.931200.xyz/so/#download).
 2. macOS: Fur xirmada rakibaadda oo jiid **Cage** galay **Codsiyada**; ka dibna ka bilow Applications. Windows: [Hagaha rakibidda](docs/windows.md#安装并开始工作) · Linux: [Hagaha rakibidda](docs/linux.md#安装并开始工作).
 3. Raac tilmaamaha app-ka si aad u habayso wakiilkaaga shabakad, bilaw deegaanka, oo aad u furto mashruuc.
 
 Rakibuhu wuxuu ka kooban yahay goobta shaqada iyo matoorka proxy-ga. Uma baahnid inaad horay u rakibto Go, Node.js, Docker ama Clash. Markaad deegaanka abuurayso, dooro goobta kaydinta; Cage wuxuu soo dejiyaa sawirka Debian 13 iyo qalabka horumarinta. Cage ma bixiyo adeeg proxy ama akoon Claude.
 
-Koodhka isha iyo rakibayaashu waa dadweyne. Qoraallada noocyada iyo checksum-yada ka eeg [Releases](https://github.com/Lee-xeo/Claude-Cage/releases).
+Koodhka isha iyo rakibayaashu waa dadweyne. Qoraallada noocyada iyo checksum-yada ka eeg [Releases](https://github.com/leevir7777/Lee-sandbox/releases).
 
 Awooduhu waxay ku xiran yihiin build-ka la isticmaalayo; awoodaha iyo xadka tijaabada rakibaha dadweynaha waxay ku qoran yihiin qoraalka sii-deynta.
 
@@ -124,11 +124,11 @@ Si aad u hesho tusmada buuxda, eeg [Tusmada dhokumentiyada](docs/README.md).
 
 | Hawshaada | Halkan ka bilow |
 |---|---|
-| Debian 13 | [Deegaanka Debian](https://claude-cage.com/docs/guest-systems/) |
+| Debian 13 | [Deegaanka Debian](https://lee-sandbox.931200.xyz/docs/guest-systems/) |
 | Ku rakib, habee wakiil shabakad, oo fur mashruucaaga ugu horreeya | [Bilaabidda](docs/getting-started.md) |
 | Xallinta soo dejinta, bilaabista, isku xidhka, iyo soo gelista | [FAQ iyo soo kabashada](docs/troubleshooting.md) |
 | Baro kontaroolada kiiboodhka, muuqaalka, adkaysiga xogta, iyo habdhaqanka bixista | [Isticmaalka maalinlaha ah](docs/getting-started.md#日常使用) |
-| Ka warbixi arrin dib loo soo saari karo | [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) |
+| Ka warbixi arrin dib loo soo saari karo | [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) |
 | Ku biiri sixid, hawl cusub ama dukumenti: dib-u-eegista Issue → martiqaadka wada-shaqeeyaha → PR | [Hagaha wax-ku-biirinta (Shiine)](.github/CONTRIBUTING.md) |
 
 Mashruucu si xawli ah ayuu u socdaa. Ku biir kooxda bulshada si aad ula wadaagto jawaab celinta; ilaaliyayaasha bulshada waa la soo dhawaynayaa.
@@ -137,7 +137,7 @@ Mashruucu si xawli ah ayuu u socdaa. Ku biir kooxda bulshada si aad ula wadaagto
 | :---: | :---: |
 | <a href="assets/community-qq.png"><img src="assets/community-qq.png" alt="QQ group · 273237690" width="240" /></a> | <a href="www/src/assets/community-wechat.png"><img src="www/src/assets/community-wechat.png" alt="WeChat" width="240" /></a> |
 
-[Telegram](https://t.me/claude_cage)
+[Telegram](https://t.me/lee_sandbox)
 
 ## Asalka iyo shatiga
 
@@ -163,10 +163,10 @@ Waad ku mahadsan tahay mashaariicda soo socota ee kartida aasaasiga ah iyo tixra
 - [claude-post-ban-cleanup](https://github.com/l2461090/claude-post-ban-cleanup): tixraac loogu talagalay tirakoob sax ah, ilaalinta xogta iyo nadiifinta kaydka oo dib loo soo celin karo; Cage ayaa si madax-bannaan u hirgeliyey.
 
 
-<a href="https://www.star-history.com/?repos=Lee-xeo%2FClaude-Cage&amp;type=date">
+<a href="https://www.star-history.com/?repos=leevir7777%2FLee-sandbox&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" />
-    <img alt="Claude Cage GitHub Star History" src="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" />
+    <img alt="Lee Sandbox GitHub Star History" src="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" width="800" />
   </picture>
 </a>

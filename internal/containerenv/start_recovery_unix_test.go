@@ -45,7 +45,7 @@ type startFixture struct {
 }
 
 // newStartFixture models a rootless Docker container exited by OOM whose
-// scope still sits, populated, in Cage's slice. The fake engine fails the
+// scope still sits, populated, in Lee Sandbox's slice. The fake engine fails the
 // first `failures` starts with stderr.
 func newStartFixture(t *testing.T, failures int, stderr string) *startFixture {
 	t.Helper()
@@ -60,7 +60,7 @@ func newStartFixture(t *testing.T, failures int, stderr string) *startFixture {
 	c.HostConfig.NetworkMode, c.HostConfig.IpcMode, c.HostConfig.CgroupnsMode, c.HostConfig.CgroupParent = "none", "private", "private", r.resourceSlice()
 	parent := "/user.slice/user-1000.slice/user@1000.service/" + r.resourceSlice()
 	f.scopes = &fakeScopes{props: map[string]map[string]any{
-		r.resourceSlice(): {"Description": "Cage container " + r.identity, "ActiveState": "active", "ControlGroup": parent},
+		r.resourceSlice(): {"Description": "Lee Sandbox container " + r.identity, "ActiveState": "active", "ControlGroup": parent},
 		f.unit:            {"Slice": r.resourceSlice(), "ActiveState": "active", "ControlGroup": parent + "/" + f.unit},
 	}}
 	r.scopes = func(context.Context) (containerScopes, error) { f.opened++; return f.scopes, nil }
@@ -129,7 +129,7 @@ func TestStartExistingRecoveryGuardRails(t *testing.T) {
 		{"dead", func(f *startFixture) { f.container.State.Status, f.container.State.Dead = "dead", true }},
 		{"other container", func(f *startFixture) { f.container.ID = strings.Repeat("f", 64) }},
 		{"other name", func(f *startFixture) { f.container.Name = "/" + f.r.Name() + "-copy" }},
-		{"outside Cage slice", func(f *startFixture) { f.container.HostConfig.CgroupParent = "user.slice" }},
+		{"outside Lee Sandbox slice", func(f *startFixture) { f.container.HostConfig.CgroupParent = "user.slice" }},
 		{"unsafe configuration", func(f *startFixture) { f.container.HostConfig.Privileged = true }},
 		{"systemd unavailable", func(f *startFixture) {
 			f.r.scopes = func(context.Context) (containerScopes, error) { return nil, errors.New("no bus") }

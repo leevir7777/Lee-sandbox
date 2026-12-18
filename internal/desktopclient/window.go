@@ -7,7 +7,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 func ValidWindowOwner(pid int) bool {
@@ -50,7 +50,7 @@ func (l Launcher) DesktopLaunch(profile string, gateway bool, options DesktopOpt
 		return result, nil
 	}
 	// Only the native window that owns this entry receives the trusted-view
-	// proof. `cage desktop` without a window opens a browser and stays untrusted.
+	// proof. `lee-sandbox desktop` without a window opens a browser and stays untrusted.
 	var launch LaunchResponse
 	input := map[string]any{"token": c.Record.Token, "trusted_view": true}
 	if l.clientOnly {

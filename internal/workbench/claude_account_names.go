@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cagecmd"
+	"github.com/leevir7777/Lee-sandbox/internal/cagecmd"
 )
 
 // A name selects a registry ID. Sessions, guest directories and identity
@@ -91,7 +91,7 @@ func (list *claudeAccountList) assignSuggestedNames(claimed map[string]int, sugg
 
 func (list claudeAccountList) byCLIName(name string) (string, error) {
 	if !cagecmd.ValidAccountName(name) {
-		return "", errors.New("Claude 账号命令名无效，请运行 cage account list 查看")
+		return "", errors.New("Claude 账号命令名无效，请运行 lee-sandbox account list 查看")
 	}
 	key := cagecmd.AccountNameKey(name)
 	var id string
@@ -105,7 +105,7 @@ func (list claudeAccountList) byCLIName(name string) (string, error) {
 		id = a.ID
 	}
 	if id == "" {
-		return "", errors.New("找不到这个 Cage 账号名称。运行 cage account list 查看名称，或使用 cage claude 传入提示词和 Claude 子命令。")
+		return "", errors.New("找不到这个 Lee Sandbox 账号名称。运行 lee-sandbox account list 查看名称，或使用 lee-sandbox claude 传入提示词和 Claude 子命令。")
 	}
 	return id, nil
 }
@@ -113,7 +113,7 @@ func (list claudeAccountList) byCLIName(name string) (string, error) {
 func (list *claudeAccountList) renameCLIAccount(id, name string) error {
 	a := list.find(id)
 	if a == nil {
-		return errors.New("未找到 Claude 账号，请运行 cage account list 查看")
+		return errors.New("未找到 Claude 账号，请运行 lee-sandbox account list 查看")
 	}
 	if !cagecmd.ValidAccountName(name) {
 		return errors.New("账号命令名须以字母或数字开头，最多 64 个字符，可含 -、_ 和 .。不能使用纯数字、内部 ID 或保留命令。")

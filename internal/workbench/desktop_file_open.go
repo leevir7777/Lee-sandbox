@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 // Resolve a guest path against one host root, never against the host filesystem root.
@@ -59,14 +59,14 @@ func resolveProjectFilePath(guest string, projects []string) (string, error) {
 		target, matched, err := resolveFileWithinRoot(
 			guest,
 			project,
-			"文件指向 Cage 项目目录之外，无法打开",
-			"请选择 Cage 项目中的普通文件或文件夹",
+			"文件指向 Lee Sandbox 项目目录之外，无法打开",
+			"请选择 Lee Sandbox 项目中的普通文件或文件夹",
 		)
 		if matched {
 			return target, err
 		}
 	}
-	return "", errors.New("只能打开 Cage 项目目录中的文件和文件夹")
+	return "", errors.New("只能打开 Lee Sandbox 项目目录中的文件和文件夹")
 }
 
 func resolveDownloadDirFilePath(guest, envDir string) (string, bool, error) {

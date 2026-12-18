@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/keepawake"
+	"github.com/leevir7777/Lee-sandbox/internal/keepawake"
 )
 
 func TestAgentAwakeSettingsAndPairing(t *testing.T) {

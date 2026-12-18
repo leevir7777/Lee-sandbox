@@ -1,4 +1,4 @@
-// Package cage supplies the configuration and network boundary of Claude Cage.
+// Package cage supplies the configuration and network boundary of Lee Sandbox.
 package cage
 
 import (
@@ -15,8 +15,8 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/guestprofile"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/guestprofile"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 const ConfigEnv = host.ConfigEnv

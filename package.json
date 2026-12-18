@@ -1,16 +1,16 @@
 {
-  "name": "claude-cage",
+  "name": "lee-sandbox",
   "version": "0.2.7-rc",
   "description": "Install Cage and run its isolated Claude Code from your terminal",
   "license": "MIT",
-  "repository": "github:Lee-xeo/Claude-Cage",
-  "homepage": "https://claude-cage.com/",
+  "repository": "github:leevir7777/Lee-sandbox",
+  "homepage": "https://lee-sandbox.931200.xyz/",
   "engines": {
     "node": ">=20"
   },
   "bin": {
     "cage": "packaging/npm/cage.mjs",
-    "claude-cage": "packaging/npm/cage.mjs"
+    "lee-sandbox": "packaging/npm/cage.mjs"
   },
   "files": [
     "packaging/npm/cage.mjs",

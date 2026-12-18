@@ -1,18 +1,18 @@
 <div align="center">
 
-<h1>Claude Cage</h1>
+<h1>Lee Sandbox</h1>
 
 **Трымайце міс Клод у клетцы, каб мы маглі лепш абараніць наш час разам**
 
-<img src="assets/claude-cage-character.png" alt="Claude Cage" width="320" />
+<img src="assets/lee-sandbox-character.png" alt="Lee Sandbox" width="320" />
 
-[![Release](https://img.shields.io/github/v/release/Lee-xeo/Claude-Cage?include_prereleases)](https://github.com/Lee-xeo/Claude-Cage/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/leevir7777/Lee-sandbox?include_prereleases)](https://github.com/leevir7777/Lee-sandbox/releases) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily?language=Go" alt="Trendshift — Go Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly?language=Go" alt="Trendshift — Go Repository of the Week" width="250" height="55" /></a>
 
 <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/daily" alt="Trendshift — Repository of the Day" width="250" height="55" /></a> <a href="https://trendshift.io/repositories/339051#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/339051/weekly" alt="Trendshift — Repository of the Week" width="250" height="55" /></a>
 
-**[Сайт праекта](https://claude-cage.com/) · [Спампаваць праграму](https://claude-cage.com/be/#download) · [Пачатак працы](docs/getting-started.md) · [FAQ](docs/troubleshooting.md) · [Дапаможнік (па-кітайску)](https://claude-cage.com/docs/)**
+**[Сайт праекта](https://lee-sandbox.931200.xyz/) · [Спампаваць праграму](https://lee-sandbox.931200.xyz/be/#download) · [Пачатак працы](docs/getting-started.md) · [FAQ](docs/troubleshooting.md) · [Дапаможнік (па-кітайску)](https://lee-sandbox.931200.xyz/docs/)**
 
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [한국어](README.ko.md) · [Español](README.es.md) · [မြန်မာဘာသာ](README.my.md) · [Беларуская](README.be.md) · [پښتو](README.ps.md) · [دری](README.prs.md) · [አማርኛ](README.am.md) · [Soomaali](README.so.md) · [ትግርኛ](README.ti.md) · [Français](README.fr.md)
 
@@ -27,14 +27,14 @@
 Такім чынам Cage адначасова вырашае тры задачы:
 
 - **Ізаляваць небяспечнае, адкрыць карыснае.** Спадарыня Клод спакойна сядзіць на сваім крабіку ўнутры Cage і проста працягвае руку для працы звонку — не трэба наноў будаваць цэлы офіс унутры клеткі.
-- **Незалежнае супрацоўніцтва з open-source супольнасцю праз краму плагінаў.** У адкрытай [краме плагінаў (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) **плагін = MCP + пашырэнне**: MCP дае здольнасці Claude, а пашырэнне наладжвае сам Cage. Супольнасць развівае інструменты і панэлі ў краме плагінаў, не перагружаючы спіс Issue асноўнага рэпазіторыя, а каманда Cage засяроджваецца на ядры асяроддзя і сеткі.
+- **Незалежнае супрацоўніцтва з open-source супольнасцю праз краму плагінаў.** У адкрытай [краме плагінаў (cage-plugins)](https://github.com/leevir7777/cage-plugins) **плагін = MCP + пашырэнне**: MCP дае здольнасці Claude, а пашырэнне наладжвае сам Cage. Супольнасць развівае інструменты і панэлі ў краме плагінаў, не перагружаючы спіс Issue асноўнага рэпазіторыя, а каманда Cage засяроджваецца на ядры асяроддзя і сеткі.
 - **Адпаведнасць патрабаванням, бяспека, лёгкасць, лакальнасць і нізкі кошт з скрынкі.** Больш не трэба падтрымліваць складаныя шматсістэмныя гасцявыя АС, баяцца абмежаванняў Claude, пераплачваць за воблака або хвалявацца за даныя — усё працуе элегантна на вашым камп’ютары.
 
 ## Надакучыла Anthropic
 
-Як звычайныя карыстальнікі, якія проста хочуць паразмаўляць і супрацоўнічаць з Клодам, мы стаміліся ад наладжвання асобнікаў VPS, профіляў адбіткаў пальцаў у браўзеры і праверкі асяроддзя, адначасова турбуючыся аб забароне ўліковых запісаў і фінансавых стратах. Мы прадстаўляем **Claude Cage** — **гатовае да выкарыстання настольнае прыкладанне: наладзьце свой уласны сеткавы проксі і кіруйце лёгкім ізаляваным асяроддзем, гадзінным поясам, мовай, праверкай асяроддзя і плагінамі ў адным месцы.**
+Як звычайныя карыстальнікі, якія проста хочуць паразмаўляць і супрацоўнічаць з Клодам, мы стаміліся ад наладжвання асобнікаў VPS, профіляў адбіткаў пальцаў у браўзеры і праверкі асяроддзя, адначасова турбуючыся аб забароне ўліковых запісаў і фінансавых стратах. Мы прадстаўляем **Lee Sandbox** — **гатовае да выкарыстання настольнае прыкладанне: наладзьце свой уласны сеткавы проксі і кіруйце лёгкім ізаляваным асяроддзем, гадзінным поясам, мовай, праверкай асяроддзя і плагінамі ў адным месцы.**
 
-Claude Cage аб’ядноўвае тэрмінал, браўзер, рэдактар, афіцыйны Claude Desktop і краму плагінаў у адным ізаляваным працоўным асяроддзі. На macOS, Windows і Linux выкарыстоўваецца адно і тое ж лёгкае асяроддзе Debian 13. Адкрывайце доступ да выбраных праектаў, кіруйце сеткай асобна, бяспечна выкарыстоўвайце інструменты камп’ютара праз плагіны, падключайце свой сервер праз SSH і працягвайце працу з тэлефона. Асноўныя магчымасці:
+Lee Sandbox аб’ядноўвае тэрмінал, браўзер, рэдактар, афіцыйны Claude Desktop і краму плагінаў у адным ізаляваным працоўным асяроддзі. На macOS, Windows і Linux выкарыстоўваецца адно і тое ж лёгкае асяроддзе Debian 13. Адкрывайце доступ да выбраных праектаў, кіруйце сеткай асобна, бяспечна выкарыстоўвайце інструменты камп’ютара праз плагіны, падключайце свой сервер праз SSH і працягвайце працу з тэлефона. Асноўныя магчымасці:
 
 - Налады сеткі ізаляваны ад хаста; Cage накіроўвае ўвесь сеткавы трафік унутр свайго асяроддзя праз уласны сеткавы проксі
 - Налады адбіткаў пальцаў браўзера, ізаляваныя ад хаста, уключаючы гадзінны пояс і мову, з аўтаматычнай сінхранізацыяй з IP-месцазнаходжаннем сеткавага проксі
@@ -55,9 +55,9 @@ Claude Cage аб’ядноўвае тэрмінал, браўзер, рэдак
 
 ## Што ты можаш зрабіць з Cageам
 
-- **Запускайце Claude Code з тэрмінала свайго камп’ютара (v0.2.2).** Каманда `cage login` адкрывае браўзер Cage для ўваходу ва ўліковы запіс Claude. Запусціце `cage claude` у каталогу праекта, каб адкрыць да яго доступ і пачаць сеанс з прадвызначаным уліковым запісам. Калі вы далі ўліковаму запісу імя `sarah`, каманда `cage sarah` выбера яго толькі для гэтага запуску. Каманда `cage` без аргументаў паказвае даведку. Каманда `cage start` запускае службу Cage і лакальную віртуальную машыну ў фонавым рэжыме і чакае гатоўнасці асяроддзя. Каманда `cage up` адкрывае праграму Cage або выводзіць яе акно на пярэдні план. Каб абнавіць Cage з тэрмінала, запусціце `cage update`. Пасля публікацыі пакета npm для v0.2.2 яго можна будзе ўсталяваць камандай `npm install -g claude-cage`. [Каманды і прыклады](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **Запускайце Claude Code з тэрмінала свайго камп’ютара (v0.2.2).** Каманда `cage login` адкрывае браўзер Cage для ўваходу ва ўліковы запіс Claude. Запусціце `cage claude` у каталогу праекта, каб адкрыць да яго доступ і пачаць сеанс з прадвызначаным уліковым запісам. Калі вы далі ўліковаму запісу імя `sarah`, каманда `cage sarah` выбера яго толькі для гэтага запуску. Каманда `cage` без аргументаў паказвае даведку. Каманда `cage start` запускае службу Cage і лакальную віртуальную машыну ў фонавым рэжыме і чакае гатоўнасці асяроддзя. Каманда `cage up` адкрывае праграму Cage або выводзіць яе акно на пярэдні план. Каб абнавіць Cage з тэрмінала, запусціце `cage update`. Пасля публікацыі пакета npm для v0.2.2 яго можна будзе ўсталяваць камандай `npm install -g lee-sandbox`. [Каманды і прыклады](docs/guide/workbench.md#在本机终端使用-claude-code)
 - **Праца ў адным акне.** Запусціце Claude Code у тэрмінале, праглядзіце змены ў рэдактары і выкарыстоўвайце браўзер Cage для папярэдняга прагляду паслуг і ўваходу.
-- **Адкрыйце ўсе магчымасці праз краму плагінаў.** Убудаваная адкрытая [крама плагінаў (cage-plugins)](https://github.com/Lee-xeo/cage-plugins) па прынцыпе «плагін = MCP + пашырэнне» дазваляе Claude бяспечна і пад вашым кантролем карыстацца інструментамі камп’ютара (кіраванне экранам і клавіятурай/мышшу, дакументы Office, Blender, каманды) і дадаваць уласныя старонкі ў Cage з яўным пацвярджэннем дазволаў. [Кіраўніцтва па плагінах](docs/guide/plugins.md) · [Спецыфікацыя](docs/plugins.md)
+- **Адкрыйце ўсе магчымасці праз краму плагінаў.** Убудаваная адкрытая [крама плагінаў (cage-plugins)](https://github.com/leevir7777/cage-plugins) па прынцыпе «плагін = MCP + пашырэнне» дазваляе Claude бяспечна і пад вашым кантролем карыстацца інструментамі камп’ютара (кіраванне экранам і клавіятурай/мышшу, дакументы Office, Blender, каманды) і дадаваць уласныя старонкі ў Cage з яўным пацвярджэннем дазволаў. [Кіраўніцтва па плагінах](docs/guide/plugins.md) · [Спецыфікацыя](docs/plugins.md)
 - **Адно лёгкае асяроддзе на ўсіх платформах.** Cage на macOS, Windows і Linux выкарыстоўвае адно і тое ж лёгкае асяроддзе Debian 13 без складаных шматсістэмных гасцявых АС, з аднолькавымі інструментамі і парадкам працы. [Асяроддзе Debian](docs/guide/guest-systems.md)
 - **Кантралюйце, чым вы дзеліцеся.** Абагульваюцца толькі працоўная вобласць па змаўчанні і адкрытыя папкі праекта. Стан уваходу Claude, профілі браўзера і ключы SSH не імпартуюцца аўтаматычна.
 - **Глядзіце стан вашай сеткі.** Убудаванае кіраванне сеткавым проксі-серверам дазваляе імпартаваць падпіскі, выбіраць канчатковыя кропкі і правяраць выхадны IP. Асяроддзе застаецца ў аўтаномным рэжыме, пакуль не пройдуць крытычныя праверкі. Калі сеткавы проксі-сервер недаступны, няма магчымасці вярнуцца да прамога злучэння.
@@ -72,7 +72,7 @@ Claude Cage аб’ядноўвае тэрмінал, браўзер, рэдак
 Адпраўце гэты запыт свайму агенту штучнага інтэлекту (codex, dsh, workbuddy — верагодна, не Claude Code 😁):
 
 ```markdown
-Усталюй і наладзь Cage паводле інструкцыі https://claude-cage.com/agent.md. Спачатку знайдзі ўжо ўсталяваны Cage CLI у стандартным месцы для гэтай платформы, выканай `agent capabilities` і правер protocol і operations у вернутым JSON. Калі працоўнага CLI няма, усталюй або абнаві Cage афіцыйным пакетам з Release (з праверкай SHA256SUMS), потым правер яшчэ раз. Перад зборкай з зыходнага кода спытай маёй згоды. Імпартуй у Cage канфігурацыю вузла з майго файла [шлях]. Калі выкарыстоўваецца ланцужок проксі, наладзь спачатку прамежкавы вузел, затым выхадны. Правер, што публічны IP-адрас на выхадзе супадае з [чаканы IP]. Захавай існуючыя ўліковыя запісы, праекты і даныя віртуальнай машыны. Калі патрэбны сістэмныя дазволы або ты хочаш стварыць issue ў праекце, спачатку спытай мяне; пры праблемах паведамі прычыну і прапанаванае рашэнне.
+Усталюй і наладзь Cage паводле інструкцыі https://lee-sandbox.931200.xyz/agent.md. Спачатку знайдзі ўжо ўсталяваны Cage CLI у стандартным месцы для гэтай платформы, выканай `agent capabilities` і правер protocol і operations у вернутым JSON. Калі працоўнага CLI няма, усталюй або абнаві Cage афіцыйным пакетам з Release (з праверкай SHA256SUMS), потым правер яшчэ раз. Перад зборкай з зыходнага кода спытай маёй згоды. Імпартуй у Cage канфігурацыю вузла з майго файла [шлях]. Калі выкарыстоўваецца ланцужок проксі, наладзь спачатку прамежкавы вузел, затым выхадны. Правер, што публічны IP-адрас на выхадзе супадае з [чаканы IP]. Захавай існуючыя ўліковыя запісы, праекты і даныя віртуальнай машыны. Калі патрэбны сістэмныя дазволы або ты хочаш стварыць issue ў праекце, спачатку спытай мяне; пры праблемах паведамі прычыну і прапанаванае рашэнне.
 ```
 
 Лакальны адрас, на якім Clash/Mihomo або sing-box прымае злучэнні, напрыклад `127.0.0.1:7890`, нельга выкарыстоўваць як вузел проксі. [Перанос ланцужка проксі](docs/guide/network.md#把原客户端的代理链迁到-cage)
@@ -83,13 +83,13 @@ Claude Cage аб’ядноўвае тэрмінал, браўзер, рэдак
 
 Cage падтрымлівае macOS, Windows і Linux: Apple Silicon і Intel Mac з macOS 14+, Windows 10 22H2 / 11 x64 і Debian 12 / Ubuntu 22.04 / 24.04 x86_64. У Ubuntu 24.04 ARM64 пакет для працоўнага стала можна сабраць з зыходнага кода паводле інструкцыі для Linux. Windows ARM64 пакуль не падтрымліваецца. [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md).
 
-1. Спампаваць праграму: [macOS / Windows / Linux](https://claude-cage.com/be/#download).
+1. Спампаваць праграму: [macOS / Windows / Linux](https://lee-sandbox.931200.xyz/be/#download).
 2. macOS: Адкрыйце ўсталявальны пакет і перацягнуць **Cage** у **Прыкладанні**; затым запусціце яго з праграм. Windows: [Інструкцыя па ўсталяванні](docs/windows.md#安装并开始工作) · Linux: [Інструкцыя па ўсталяванні](docs/linux.md#安装并开始工作).
 3. Выконвайце інструкцыі ў дадатку, каб наладзіць свой уласны сеткавы проксі, запусціць асяроддзе і адкрыць праект.
 
 Усталёўшчык змяшчае працоўнае асяроддзе і ядро проксі. Загадзя ўсталёўваць Go, Node.js, Docker ці Clash не трэба. Пры стварэнні асяроддзя выберыце месца захоўвання; Cage спампуе вобраз Debian 13 і інструменты распрацоўкі. Cage не дае паслуг проксі ці акаўнтаў Claude.
 
-Зыходны код і ўсталёўшчыкі публічныя. Заўвагі да версій і кантрольныя сумы даступныя ў [Releases](https://github.com/Lee-xeo/Claude-Cage/releases).
+Зыходны код і ўсталёўшчыкі публічныя. Заўвагі да версій і кантрольныя сумы даступныя ў [Releases](https://github.com/leevir7777/Lee-sandbox/releases).
 
 Магчымасці залежаць ад зборкі; магчымасці і аб’ём праверкі публічнага ўсталёўшчыка пазначаны ў нататках да выпуску.
 
@@ -124,11 +124,11 @@ macOS і падпісаныя версіі Windows абнаўляюцца пра
 
 | Ваша задача | Пачаць тут |
 |---|---|
-| Debian 13 | [Асяроддзе Debian](https://claude-cage.com/docs/guest-systems/) |
+| Debian 13 | [Асяроддзе Debian](https://lee-sandbox.931200.xyz/docs/guest-systems/) |
 | Усталюйце, наладзьце сеткавы проксі і адкрыйце свой першы праект | [Пачатак працы](docs/getting-started.md) |
 | Выпраўленне непаладак спампоўкі, запуску, падключэння і ўваходу ў сістэму | [FAQ і аднаўленне](docs/troubleshooting.md) |
 | Вывучыце элементы кіравання з клавіятуры, знешні выгляд, захаванне даных і паводзіны пры выхадзе | [Штодзённае выкарыстанне](docs/getting-started.md#日常使用) |
-| Паведаміць аб узнаўляльнай праблеме | [GitHub Issues](https://github.com/Lee-xeo/Claude-Cage/issues) |
+| Паведаміць аб узнаўляльнай праблеме | [GitHub Issues](https://github.com/leevir7777/Lee-sandbox/issues) |
 | Унесці выпраўленне, функцыю або дакументацыю: праверка Issue → запрашэнне суаўтара → PR | [Кіраўніцтва для ўдзельнікаў (кітайская)](.github/CONTRIBUTING.md) |
 
 Праект імкліва развіваецца. Далучайцеся да групы супольнасці, каб падзяліцца водгукамі; вітаюцца супрацоўнікі супольнасці.
@@ -137,7 +137,7 @@ macOS і падпісаныя версіі Windows абнаўляюцца пра
 | :---: | :---: |
 | <a href="assets/community-qq.png"><img src="assets/community-qq.png" alt="QQ group · 273237690" width="240" /></a> | <a href="www/src/assets/community-wechat.png"><img src="www/src/assets/community-wechat.png" alt="WeChat" width="240" /></a> |
 
-[Telegram](https://t.me/claude_cage)
+[Telegram](https://t.me/lee_sandbox)
 
 ## Паходжанне і ліцэнзаванне
 
@@ -163,10 +163,10 @@ Cage з'яўляецца незалежным грамадскім праект�
 - [claude-post-ban-cleanup](https://github.com/l2461090/claude-post-ban-cleanup): прыклад дакладнай інвентарызацыі, абароны даных і ачысткі кэша з аднаўленнем; незалежная рэалізацыя ў Cage.
 
 
-<a href="https://www.star-history.com/?repos=Lee-xeo%2FClaude-Cage&amp;type=date">
+<a href="https://www.star-history.com/?repos=leevir7777%2FLee-sandbox&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" />
-    <img alt="Claude Cage GitHub Star History" src="https://api.star-history.com/svg?repos=Lee-xeo/Claude-Cage&amp;type=Date" width="800" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" />
+    <img alt="Lee Sandbox GitHub Star History" src="https://api.star-history.com/svg?repos=leevir7777/Lee-sandbox&amp;type=Date" width="800" />
   </picture>
 </a>

@@ -110,15 +110,15 @@ func (o *VMOpts) takeAll(args []string) (taken, rest []string, err error) {
 	}
 }
 
-// StartArgs validates the options of Cage's persistent start. Only --reset
-// and --repair are accepted: every Cage start applies the app's CPU and
+// StartArgs validates the options of Lee Sandbox's persistent start. Only --reset
+// and --repair are accepted: every Lee Sandbox start applies the app's CPU and
 // memory allocation, so a value given here would be silently replaced.
 //
 // --repair is always applied. start, login and vm-start asked for a usable
 // environment. A project share that dropped while the VM is still running
 // cannot be mounted again without stopping it, and an unmounted share hides
 // host files and keeps the outside network closed. Restarting is that start,
-// not a surprise during cage run. cage run does not come through here, so a
+// not a surprise during lee-sandbox run. lee-sandbox run does not come through here, so a
 // read-only command still asks or fails instead of restarting.
 func StartArgs(args []string) ([]string, error) {
 	reset := false
@@ -128,10 +128,10 @@ func StartArgs(args []string) ([]string, error) {
 		case arg == "--reset":
 			reset = true
 		case arg == "--repair":
-			// Accepted so `cage start --repair` is not an unknown flag.
+			// Accepted so `lee-sandbox start --repair` is not an unknown flag.
 			// The restart is applied either way; see above.
 		case name == "--cpus" || name == "--memory" || name == "--ram":
-			return nil, fmt.Errorf("%s is not supported: Cage sets CPUs and memory from the resource settings in the Cage app", name)
+			return nil, fmt.Errorf("%s is not supported: Lee Sandbox sets CPUs and memory from the resource settings in the Lee Sandbox app", name)
 		default:
 			return nil, fmt.Errorf("unsupported start argument: %s", arg)
 		}

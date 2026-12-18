@@ -70,9 +70,9 @@ Initial setup downloads the selected guest system and developer tools.
 Requires $chip and macOS 14+. Your own proxy and Claude account are required.
 
 入门 / Getting started:
-https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/getting-started.md
+https://github.com/leevir7777/Lee-sandbox/blob/main/docs/getting-started.md
 问题反馈 / Issues:
-https://github.com/Lee-xeo/Claude-Cage/issues
+https://github.com/leevir7777/Lee-sandbox/issues
 EOF
 artifact="Cage-$version-macos-$arch.dmg"
 bash scripts/create-macos-dmg.sh "$stage" -volname Cage -ov "$release/$artifact"

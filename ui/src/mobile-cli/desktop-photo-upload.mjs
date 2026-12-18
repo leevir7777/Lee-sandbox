@@ -192,7 +192,7 @@ export async function uploadDesktopPhotoBatch({
         return { completed, remaining: items.slice(index), aborted: true, error: "" };
       }
       const message = error?.status === 404
-        ? mobileText("这台电脑尚不支持手机相册传图，请更新电脑端 Cage。")
+        ? mobileText("这台电脑尚不支持手机相册传图，请更新电脑端 Lee Sandbox。")
         : (error?.message || mobileText("图片添加失败，请重试。"));
       const remaining = items.slice(index);
       onUpdate?.({ active: false, total, current: index + 1, completed, percent: 0, error: message, remaining });

@@ -180,7 +180,7 @@ func TestBaseCloudInitAPTProgress(t *testing.T) {
 		relay("Fetched 10.6 MB in 3min 2s (58.1 kB/s)"),
 		relay("Cloud-init v. 25.1.4 running 'modules:final' at Wed, 26 Nov 2026 02:00:00 +0000."),
 		relay("Err:3 http://deb.debian.org/debian trixie/main Sources"),
-		// Cage's own setup script installs later, under its own labels.
+		// Lee Sandbox's own setup script installs later, under its own labels.
 		"Get:3 http://deb.debian.org/debian trixie/main Sources [10.5 MB]",
 		"Setting up rsync (3.4.1+ds1-5) ...",
 		`time="2026-11-26T10:00:00+08:00" level=info msg="SSH Local Port: 60022"`,

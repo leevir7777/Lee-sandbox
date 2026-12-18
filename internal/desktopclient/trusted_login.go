@@ -65,7 +65,7 @@ func (d *DesktopGateway) trustedLogin(w http.ResponseWriter, r *http.Request) {
 	var reply TrustedLoginReply
 	status, err := c.CallContext(r.Context(), "POST", "/api/desktop-local/trusted-login", in, &reply)
 	if err != nil || status != http.StatusOK {
-		http.Error(w, "本机后台未接受登录请求，请确认已更新 Cage", 409)
+		http.Error(w, "本机后台未接受登录请求，请确认已更新 Lee Sandbox", 409)
 		return
 	}
 	if reply.Error != "" {

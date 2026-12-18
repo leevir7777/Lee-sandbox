@@ -29,7 +29,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
 )
 
 func TestHostCLIProtocolRunsNativeArgvAndPipes(t *testing.T) {
@@ -152,7 +152,7 @@ func TestHostCLIFirstLoginWaitsForVerifiedManagedAccount(t *testing.T) {
 				}
 				return
 			}
-			if err != nil || code != 0 || !strings.Contains(stderr.String(), "在 Cage 浏览器") || !strings.Contains(stderr.String(), "Claude 账号已登录") {
+			if err != nil || code != 0 || !strings.Contains(stderr.String(), "在 Lee Sandbox 浏览器") || !strings.Contains(stderr.String(), "Claude 账号已登录") {
 				t.Fatalf("login: %d %v %q", code, err, stderr.String())
 			}
 			pin, err := s.cliPinnedAccount()
@@ -706,13 +706,13 @@ func TestHostCLICloseOnDisconnectEndsOnlyOwnedSession(t *testing.T) {
 	}
 }
 
-// Set this only to the SSH configuration of a disposable Cage Debian VM.
+// Set this only to the SSH configuration of a disposable Lee Sandbox Debian VM.
 // The test uses its real Claude executable and reverse-SSHFS server. All
 // host files and the workbench account belong to temporary test directories.
 func TestHostCLIDebianPassiveProject(t *testing.T) {
 	config := os.Getenv("CAGE_TEST_ISOLATED_SSH_CONFIG")
 	if !filepath.IsAbs(config) {
-		t.Skip("set CAGE_TEST_ISOLATED_SSH_CONFIG to a disposable Cage VM's SSH configuration")
+		t.Skip("set CAGE_TEST_ISOLATED_SSH_CONFIG to a disposable Lee Sandbox VM's SSH configuration")
 	}
 	s := agentTestController(t)
 	s.ready = true

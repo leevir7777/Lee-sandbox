@@ -16,9 +16,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
-	"github.com/Lee-xeo/Claude-Cage/internal/ui"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/ui"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
 )
 
 // codePrep runs in the VM before the editor starts, the candidate ports as

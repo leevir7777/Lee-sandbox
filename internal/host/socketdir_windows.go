@@ -35,24 +35,24 @@ func PrivateSocketDir(profile string, room int, create bool) (string, error) {
 		return "", err
 	}
 	if err != nil {
-		return "", fmt.Errorf("Cage 找不到可用于本机控制通道的私有目录：配置目录与用户目录需位于本地 NTFS 等支持权限设置的磁盘、路径不超过约 %d 个字符，并在含中文等非英文字符时提供 8.3 短文件名；系统盘根目录下的备用目录也无法使用。可通过 CLAUDE_CAGE_CONFIG 改用英文路径下的配置（%w）", windowsSocketPathLimit-room, err)
+		return "", fmt.Errorf("Lee Sandbox 找不到可用于本机控制通道的私有目录：配置目录与用户目录需位于本地 NTFS 等支持权限设置的磁盘、路径不超过约 %d 个字符，并在含中文等非英文字符时提供 8.3 短文件名；系统盘根目录下的备用目录也无法使用。可通过 CLAUDE_CAGE_CONFIG 改用英文路径下的配置（%w）", windowsSocketPathLimit-room, err)
 	}
 	if dir == system {
 		// The socket is reopened by name. The parent must protect the name
 		// even after ownedPrivateDir releases its handle to the child.
 		root := filepath.Dir(system)
 		if err := checkSocketParent(root); err != nil {
-			return "", fmt.Errorf("Cage 无法确认系统盘 %s 的权限能保护本机控制通道，请通过 CLAUDE_CAGE_CONFIG 指定仅当前用户可访问的英文配置路径：%w", root, err)
+			return "", fmt.Errorf("Lee Sandbox 无法确认系统盘 %s 的权限能保护本机控制通道，请通过 CLAUDE_CAGE_CONFIG 指定仅当前用户可访问的英文配置路径：%w", root, err)
 		}
 		if err := openSharedSocketDir(dir, fs, create); errors.Is(err, errSocketDirNotCreated) {
 			return "", err
 		} else if err != nil {
-			return "", fmt.Errorf("Cage 无法使用系统盘上的本机控制通道备用目录 %s：它须支持当前用户创建私有目录。可通过 CLAUDE_CAGE_CONFIG 指定仅当前用户可访问的英文配置路径（%w）", dir, err)
+			return "", fmt.Errorf("Lee Sandbox 无法使用系统盘上的本机控制通道备用目录 %s：它须支持当前用户创建私有目录。可通过 CLAUDE_CAGE_CONFIG 指定仅当前用户可访问的英文配置路径（%w）", dir, err)
 		}
 	}
 	if create {
 		if err := EnsurePrivateDir(dir); err != nil {
-			return "", fmt.Errorf("Cage 无法将本机控制通道目录 %s 设为仅当前用户可访问：%w", dir, err)
+			return "", fmt.Errorf("Lee Sandbox 无法将本机控制通道目录 %s 设为仅当前用户可访问：%w", dir, err)
 		}
 	} else if !existingDir(dir) {
 		// Not created yet: the core is not running.

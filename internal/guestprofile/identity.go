@@ -1,6 +1,6 @@
 package guestprofile
 
-import "github.com/Lee-xeo/Claude-Cage/shared/guestidentity"
+import "github.com/leevir7777/Lee-sandbox/shared/guestidentity"
 
 // IdentityInfo describes the current persisted hardware/machine identity of a
 // Lima instance without starting it.

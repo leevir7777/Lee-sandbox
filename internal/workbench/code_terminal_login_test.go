@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
 )
 
 // Two independent sign-ins may resolve to the same (manual-only) account.

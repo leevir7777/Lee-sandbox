@@ -3,7 +3,7 @@ package workbench
 import (
 	"errors"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/storagepath"
+	"github.com/leevir7777/Lee-sandbox/internal/storagepath"
 )
 
 func (s *Server) validateStoragePlacement(directory string) error {

@@ -11,7 +11,7 @@ const run = promisify(execFile);
 // unfamiliar words to Claude and must never see the user's arguments.
 const cliFloor = '0.2.2-0';
 const updateUsage = 'Usage: cage update [--check] [--yes]';
-const installationGuide = 'https://claude-cage.com/docs/installation/';
+const installationGuide = 'https://lee-sandbox.931200.xyz/docs/installation/';
 // These commands were already handled by Cage in the first 0.2.2 previews.
 // Other first words may be account names and must never reach their Claude fallback.
 const legacyManagement = new Set([
@@ -161,7 +161,7 @@ export async function nativeCommand(version, adapter, args = [], planFor = makeP
     return null;
   }
   if (compareVersions(version, cliFloor) < 0) {
-    throw new Error('The terminal launcher requires Cage 0.2.2 or later. Install the claude-cage npm package for that release once it is published.');
+    throw new Error('The terminal launcher requires Cage 0.2.2 or later. Install the lee-sandbox npm package for that release once it is published.');
   }
   if (existing && adapter.upgradeExisting) {
     const executable = await adapter.upgradeExisting(existing, installed, version);
@@ -173,7 +173,7 @@ export async function nativeCommand(version, adapter, args = [], planFor = makeP
   try {
     let installer = plan;
     if (process.platform !== 'linux') {
-      directory = await mkdtemp(join(tmpdir(), 'claude-cage-npm-'));
+      directory = await mkdtemp(join(tmpdir(), 'lee-sandbox-npm-'));
       installer = await download(plan, directory, fetchOfficial);
     }
     const executable = await adapter.installRelease(installer, existing);

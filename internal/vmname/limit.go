@@ -3,7 +3,7 @@ package vmname
 import (
 	"path/filepath"
 
-	"github.com/Lee-xeo/Claude-Cage/shared/socketpath"
+	"github.com/leevir7777/Lee-sandbox/shared/socketpath"
 )
 
 // HomeLimit fits the longest Lima socket in this profile's UNIX socket path.

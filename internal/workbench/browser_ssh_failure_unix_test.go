@@ -18,8 +18,8 @@ import (
 
 	"al.essio.dev/pkg/shellescape"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 // standInSSH replaces the OpenSSH client of browser control with a Bash

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
 )
 
 type hostCLIFocus struct {
@@ -123,7 +123,7 @@ func (s *Server) hostCLILogin(ctx context.Context, c *hostCLIConn) error {
 			}
 			var tab struct{ ID string }
 			if json.Unmarshal(reply, &tab) != nil || tab.ID == "" {
-				return errors.New("Cage 浏览器未能打开 Claude 页面")
+				return errors.New("Lee Sandbox 浏览器未能打开 Claude 页面")
 			}
 			s.requestCLIBrowser(hostCLIFocus{Tab: tab.ID})
 			return c.event(hostCLIEvent{Type: "exit", Message: "Claude 账号已登录，可使用 Claude Code。"})
@@ -135,7 +135,7 @@ func (s *Server) hostCLILogin(ctx context.Context, c *hostCLIConn) error {
 	}
 	focus := hostCLIFocus{Desktop: t.browserInstanceID}
 	s.requestCLIBrowser(focus)
-	if err := c.event(hostCLIEvent{Type: "notice", Message: "请在 Cage 浏览器中完成 Claude 账号授权。"}); err != nil {
+	if err := c.event(hostCLIEvent{Type: "notice", Message: "请在 Lee Sandbox 浏览器中完成 Claude 账号授权。"}); err != nil {
 		return err
 	}
 	select {

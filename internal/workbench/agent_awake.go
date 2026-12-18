@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/keepawake"
+	"github.com/leevir7777/Lee-sandbox/internal/keepawake"
 )
 
 //go:embed agent_activity.py
@@ -224,7 +224,7 @@ func awakeTaskID(session, request string) string {
 	return hex.EncodeToString(sum[:16])
 }
 
-// Cage owns the live subprocess and the approval channel of mobile CLI turns.
+// Lee Sandbox owns the live subprocess and the approval channel of mobile CLI turns.
 // Only the current turn id and its original approval deadline enter the policy.
 func (m *mobileCLIStore) awakeTasks(now time.Time) []keepawake.Task {
 	m.mu.Lock()

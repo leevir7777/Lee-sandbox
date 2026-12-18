@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import { compareVersions, parseVersion } from './version.mjs';
 
 const run = promisify(execFile);
-const bundleID = 'io.github.lee-xeo.claude-cage';
+const bundleID = 'io.github.leevir7777.lee-sandbox';
 const publisher = 'anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "WBR2J2NFHN"';
 const bundleRequirement = publisher + ' and identifier "' + bundleID + '"';
 const cliPath = bundle => join(bundle, 'Contents', 'Resources', 'cage');
@@ -64,7 +64,7 @@ export async function upgradeExisting(cli, installedVersion, requestedVersion) {
   }
   const tty = await open('/dev/tty', 'r+').catch(() => null);
   if (!tty) throw new Error('Open a terminal and update the existing application from About Cage or its native cage update command, then retry.');
-  const config = resolve(process.env.CLAUDE_CAGE_CONFIG || join(homedir(), '.claude-cage', 'config.json'));
+  const config = resolve(process.env.CLAUDE_CAGE_CONFIG || join(homedir(), '.lee-sandbox', 'config.json'));
   const receipt = join(dirname(config), 'updates', 'last-result.json');
   const prior = await installReceipt(receipt);
   try {
@@ -113,7 +113,7 @@ export async function installRelease(plan, currentCLI) {
   const arch = process.arch === 'arm64' ? 'arm64' : process.arch === 'x64' ? 'amd64' : '';
   const asset = `Cage-${version}-macos-${arch}.dmg`;
   if (currentCLI || !arch || plan.unsigned || plan.release !== 'v' + version || plan.platform !== 'darwin-' + arch ||
-      plan.asset !== asset || plan.url !== `https://github.com/Lee-xeo/Claude-Cage/releases/download/${plan.release}/${asset}` ||
+      plan.asset !== asset || plan.url !== `https://github.com/leevir7777/Lee-sandbox/releases/download/${plan.release}/${asset}` ||
       typeof plan.path !== 'string' || !isAbsolute(plan.path) || basename(plan.path) !== asset ||
       !/^[a-f0-9]{64}$/.test(plan.sha256)) throw new Error('Invalid official macOS release or existing installation.');
   const file = await lstat(plan.path);

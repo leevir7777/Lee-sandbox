@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 type SavedDownload struct {
@@ -142,7 +142,7 @@ func (ft NativeFiles) BrowserFile(action, id, destination string) (SavedDownload
 	} else {
 		status, err := client.Call("GET", "/api/browser/files/downloads/"+id, nil, &item)
 		if err != nil || status != 200 {
-			return result, errors.New("下载文件不可用，请确认 Cage 已解锁且下载已完成")
+			return result, errors.New("下载文件不可用，请确认 Lee Sandbox 已解锁且下载已完成")
 		}
 		result = SavedDownload{ID: id, Name: item.Name, Path: item.Path}
 		if connection.Mode == "remote" {

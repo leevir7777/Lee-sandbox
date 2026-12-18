@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 // Run the actual callbacks with controllable UI queues. No devices, accounts or network.
 const here = dirname(fileURLToPath(import.meta.url));
-const android = join(here, "src/io/github/leexeo/cage/mobile");
+const android = join(here, "src/io/github/leevir7777/cage/mobile");
 const zxing = process.env.ZXING_CORE || join(here, "../.build/android/zxing-core-3.5.3.jar");
 function part(source, from, to) {
   const start = source.indexOf(from), end = source.indexOf(to, start);

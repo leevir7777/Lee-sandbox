@@ -107,7 +107,7 @@ class LifecycleTest(unittest.TestCase):
 
     def test_default_probe_finds_managed_profile_despite_environment_override(self):
         self.environment["CLAUDE_CAGE_CONFIG"] = str(self.profile)
-        default = Path(self.environment["HOME"]) / ".claude-cage" / "config.json"
+        default = Path(self.environment["HOME"]) / ".lee-sandbox" / "config.json"
         installed = default.parent / "cloud-host"
         installed.mkdir(parents=True)
         (installed / "owner").write_text(str(default), encoding="ascii")
@@ -157,8 +157,8 @@ class LifecycleTest(unittest.TestCase):
             if legacy and target == self.engine_unit:
                 src = "".join(line for line in src.splitlines(True)
                               if not line.startswith(("#", "Environment=DOCKER_IGNORE_BR_NETFILTER_ERROR=")))
-            target.write_text(src.replace("%h/.claude-cage/container-engine", str(self.host_root / "engine"))
-                              .replace("%h/.claude-cage/config.json", str(self.profile))
+            target.write_text(src.replace("%h/.lee-sandbox/container-engine", str(self.host_root / "engine"))
+                              .replace("%h/.lee-sandbox/config.json", str(self.profile))
                               .replace("%h/.local/lib/cage", str(self.host_root / "bin"))
                               .replace("cage-container-engine", unit + "-engine"))
         payload = self.archive(entries)

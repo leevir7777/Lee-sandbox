@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/hostproxy"
+	"github.com/leevir7777/Lee-sandbox/internal/hostproxy"
 )
 
 // Updater uses the host transport. A full installation can also supply a
@@ -105,7 +105,7 @@ type routeBody struct {
 type networkUnavailableError struct{ cause error }
 
 func (e *networkUnavailableError) Error() string {
-	return "主机网络无法连接更新源，Cage 代理也不可用：" + e.cause.Error()
+	return "主机网络无法连接更新源，Lee Sandbox 代理也不可用：" + e.cause.Error()
 }
 func (e *networkUnavailableError) Unwrap() error { return e.cause }
 

@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 type Reply struct {
@@ -66,7 +66,7 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 			if errors.As(err, &ae) {
 				reply.Error = ae
 			} else {
-				reply.Error = &desktopclient.AgentError{Code: "operation_failed", Message: "Cage could not complete the operation. Inspect diagnostics.", NextAction: "doctor"}
+				reply.Error = &desktopclient.AgentError{Code: "operation_failed", Message: "Lee Sandbox could not complete the operation. Inspect diagnostics.", NextAction: "doctor"}
 			}
 			if reply.Error.Code == "invalid_input" || reply.Error.Code == "unknown_operation" {
 				code = 2
@@ -105,7 +105,7 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 		}
 		requestPath, args = args[0], args[1:]
 	}
-	flags := flag.NewFlagSet("cage agent", flag.ContinueOnError)
+	flags := flag.NewFlagSet("lee-sandbox agent", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	config := flags.String("config", os.Getenv(host.ConfigEnv), "")
 	input := flags.String("input", "", "")
@@ -120,7 +120,7 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 	contentType := flags.String("content-type", "application/json", "")
 	_ = flags.Bool("json", true, "")
 	if flags.Parse(args) != nil || flags.NArg() != 0 {
-		return bad("Usage: cage agent capabilities|doctor|init|service.start|host.inspect|call NAME|request METHOD /api/PATH|socket /api/PATH|routes|job ID|diagnostics [--config PATH] [--input -|FILE] [--wait 5m] [--output PATH]")
+		return bad("Usage: lee-sandbox agent capabilities|doctor|init|service.start|host.inspect|call NAME|request METHOD /api/PATH|socket /api/PATH|routes|job ID|diagnostics [--config PATH] [--input -|FILE] [--wait 5m] [--output PATH]")
 	}
 	if *wait < 0 || *wait > 24*time.Hour {
 		return bad("--wait must be between 0 and 24h.")
@@ -159,9 +159,9 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 		if err != nil {
 			return finish(nil, err)
 		}
-		*config = filepath.Join(home, ".claude-cage", "config.json")
+		*config = filepath.Join(home, ".lee-sandbox", "config.json")
 		if clientOnly {
-			*config = filepath.Join(home, ".claude-cage", "client", "config.json")
+			*config = filepath.Join(home, ".lee-sandbox", "client", "config.json")
 		}
 	}
 	path, err := filepath.Abs(*config)
@@ -221,10 +221,10 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 			"platform": runtime.GOOS, "arch": runtime.GOARCH,
 			"commands":      []string{"capabilities", "doctor", "init", "service.start", "host.inspect", "call NAME", "request METHOD /api/PATH", "socket /api/PATH", "routes", "job ID", "diagnostics"},
 			"operations":    target.Operations(),
-			"call":          "call NAME accepts only names listed in operations; the other commands run directly as cage agent COMMAND",
+			"call":          "call NAME accepts only names listed in operations; the other commands run directly as lee-sandbox agent COMMAND",
 			"routes":        "agent routes reads the actual registered routes from the chosen live listener",
 			"exit_codes":    map[string]int{"completed_or_accepted": 0, "operation_failed": 1, "invalid_input": 2, "user_action_required": 3, "wait_timeout": 4},
-			"guide":         "https://claude-cage.com/docs/agent/",
+			"guide":         "https://lee-sandbox.931200.xyz/docs/agent/",
 			"scope":         scopeHelp,
 			"request":       map[string]any{"methods": []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"}, "path": "relative /api/ endpoint from the UI", "binary": "--input FILE --content-type application/octet-stream; --output ABSOLUTE_NEW_FILE", "native": nativeHelp},
 			"job_retention": "the latest job and the job it replaced (initiator records agent/desktop/setup; canceled_by and superseded_by name the cancellation source and replacement job when a running job is canceled or replaced by a stop); query promptly and never resubmit an unknown mutation automatically",
@@ -237,7 +237,7 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 		return finish(workload.Init(path))
 	case "service.start":
 		if clientOnly {
-			return finish(nil, &desktopclient.AgentError{Code: "user_action_required", Message: "Open the installed Cage client to start its connection service", NextAction: "open_desktop"})
+			return finish(nil, &desktopclient.AgentError{Code: "user_action_required", Message: "Open the installed Lee Sandbox client to start its connection service", NextAction: "open_desktop"})
 		}
 		startup, cancel := context.WithTimeout(ctx, 15*time.Second)
 		defer cancel()
@@ -298,7 +298,7 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 	case "call", "job":
 		var result desktopclient.AgentResponse
 		if command == "call" && directCommand(target, operand) {
-			return finish(nil, &desktopclient.AgentError{Code: "unknown_operation", Message: operand + " is a top-level command, not a call operation. Run cage agent " + operand + " without call.", NextAction: operand})
+			return finish(nil, &desktopclient.AgentError{Code: "unknown_operation", Message: operand + " is a top-level command, not a call operation. Run lee-sandbox agent " + operand + " without call.", NextAction: operand})
 		}
 		if command == "call" {
 			body := []byte("{}")
@@ -375,7 +375,7 @@ func Run(args []string, stdin io.Reader, stdout io.Writer, workload Workload) in
 		}
 		return finish(data, nil)
 	default:
-		return bad("Unknown agent command. Run cage agent capabilities.")
+		return bad("Unknown agent command. Run lee-sandbox agent capabilities.")
 	}
 }
 
@@ -470,7 +470,7 @@ func directCommand(target desktopclient.AgentTarget, name string) bool {
 	return false
 }
 
-const clientVirtualizationNote = "轻量客户端连接远程主机，本机不运行虚拟机，无需本机虚拟化。远程主机的虚拟化由该主机检查：在远程主机上运行 cage agent doctor 或 cage agent host.inspect。"
+const clientVirtualizationNote = "轻量客户端连接远程主机，本机不运行虚拟机，无需本机虚拟化。远程主机的虚拟化由该主机检查：在远程主机上运行 lee-sandbox agent doctor 或 lee-sandbox agent host.inspect。"
 
 // targetVirtualizationNote: a doctor aimed at another listener reads that
 // target's snapshot; this machine's probe would not describe its host.
@@ -480,7 +480,7 @@ func targetVirtualizationNote(scope string) map[string]any {
 			"message": clientVirtualizationNote}
 	}
 	return map[string]any{"code": "host_virtualization_not_checked", "status": "unknown", "next_action": "host.inspect",
-		"message": "doctor --scope " + scope + " 只读取所选目标的快照，本机虚拟化探测不能代表该目标所在主机。目标在本机时运行 cage agent host.inspect；远程主机请在该主机上运行 cage agent doctor。"}
+		"message": "doctor --scope " + scope + " 只读取所选目标的快照，本机虚拟化探测不能代表该目标所在主机。目标在本机时运行 lee-sandbox agent host.inspect；远程主机请在该主机上运行 lee-sandbox agent doctor。"}
 }
 
 func localFileError(option string, err error) string {

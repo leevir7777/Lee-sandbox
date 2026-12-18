@@ -14,7 +14,7 @@ async function requestAPI(path, { body, signal, keepalive } = {}) {
       method: body === undefined ? "GET" : "POST",
       credentials: "same-origin",
       cache: "no-store",
-      headers: { ...(desktopConnection ? { "X-Cage-Connection": desktopConnection } : {}),
+      headers: { ...(desktopConnection ? { "X-Lee Sandbox-Connection": desktopConnection } : {}),
         ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
@@ -26,12 +26,12 @@ async function requestAPI(path, { body, signal, keepalive } = {}) {
   if (!response.ok) {
     let message;
     const isPlainText = (response.headers.get("Content-Type") || "").startsWith("text/plain");
-    if (response.status === 401) message = mobileText("连接授权已失效，请从 Cage 重新打开此页面。");
+    if (response.status === 401) message = mobileText("连接授权已失效，请从 Lee Sandbox 重新打开此页面。");
     else if (response.status === 423) {
       const detail = isPlainText ? (await response.text()).trim().slice(0, 1200) : "";
-      message = detail && detail !== "Cage 已锁定，请先登录" && detail !== "请先解锁 Cage"
+      message = detail && detail !== "Lee Sandbox 已锁定，请先登录" && detail !== "请先解锁 Lee Sandbox"
         ? detail
-        : mobileText("Cage 已锁定。请在电脑上解锁，再重新读取。");
+        : mobileText("Lee Sandbox 已锁定。请在电脑上解锁，再重新读取。");
     } else if (isPlainText) {
       message = (await response.text()).trim().slice(0, 1200);
       if (path.endsWith("/continue") && response.status === 409)
@@ -40,12 +40,12 @@ async function requestAPI(path, { body, signal, keepalive } = {}) {
     const error = new Error(mobileBackendText(message) ||
       httpErrorMessage(path, response.status, "", "", "GET", mobileText));
     error.status = response.status;
-    error.recovery = response.headers.get("X-Cage-Recovery") || "";
+    error.recovery = response.headers.get("X-Lee Sandbox-Recovery") || "";
     throw error;
   }
   if (response.status === 204) return null;
   try { return await response.json(); }
-  catch (error) { throw new Error(mobileText("读取会话或画面结果失败：Cage 返回的数据格式无效。请重新读取；持续出现时从电脑上的 Cage 导出诊断包。"), { cause: error }); }
+  catch (error) { throw new Error(mobileText("读取会话或画面结果失败：Lee Sandbox 返回的数据格式无效。请重新读取；持续出现时从电脑上的 Lee Sandbox 导出诊断包。"), { cause: error }); }
 }
 
 export const request = (path, options) => requestAPI("/api/mobile/cli" + path, options);

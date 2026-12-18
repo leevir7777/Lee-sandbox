@@ -3,7 +3,7 @@ package desktopclient
 import (
 	"net/http"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func (s *Endpoint) AppAbout(w http.ResponseWriter, r *http.Request) {

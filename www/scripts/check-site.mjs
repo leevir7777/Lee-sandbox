@@ -17,11 +17,11 @@ const measurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
 const htmlFiles = fs.readdirSync(dist, { recursive: true }).filter(file => file.endsWith('.html'));
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
-  assert.ok(!html.includes('https://lee-xeo.github.io/Claude-Cage/'), `${file}: old website URL remains`);
-  assert.ok(!/(?:src|href)="\/Claude-Cage(?:\/|")/.test(html), `${file}: old project base remains`);
+  assert.ok(!html.includes('https://leevir7777.github.io/Lee-sandbox/'), `${file}: old website URL remains`);
+  assert.ok(!/(?:src|href)="\/Lee-sandbox(?:\/|")/.test(html), `${file}: old project base remains`);
   if (file !== '404.html') {
     const route = file.replaceAll(path.sep, '/').replace(/index\.html$/, '');
-    assert.ok(html.includes(`rel="canonical" href="https://claude-cage.com/${route}"`), `${file}: incorrect canonical URL`);
+    assert.ok(html.includes(`rel="canonical" href="https://lee-sandbox.931200.xyz/${route}"`), `${file}: incorrect canonical URL`);
   }
   if (file !== path.join('privacy', 'index.html')) {
     assert.ok(html.includes('href="/privacy/"'), `${file}: analytics disclosure link is missing`);
@@ -136,8 +136,8 @@ assert.ok(!agentGuide.includes('title: 让 Agent'), 'Agent Markdown must omit fr
 for (const name of ['llms.txt', 'agent-bootstrap.mjs', 'cage-install.sh']) assert.ok(fs.existsSync(path.join(dist, name)), `Missing Agent entry ${name}`);
 for (const name of ['agent.md', 'llms.txt', 'agent-bootstrap.mjs', 'cage-install.sh']) {
   const text = fs.readFileSync(path.join(dist, name), 'utf8');
-  assert.ok(text.includes('https://claude-cage.com/'), `${name}: new website URL missing`);
-  assert.ok(!text.includes('https://lee-xeo.github.io/'), `${name}: old website URL remains`);
+  assert.ok(text.includes('https://lee-sandbox.931200.xyz/'), `${name}: new website URL missing`);
+  assert.ok(!text.includes('https://leevir7777.github.io/'), `${name}: old website URL remains`);
 }
 assert.ok(fs.readFileSync(path.join(dist, 'docs/agent/index.html'), 'utf8').includes('JSON 结果和异步任务'), 'Rendered Agent guide missing');
 console.log('Verified Agent Markdown, discovery, download helper and rendered guide.');

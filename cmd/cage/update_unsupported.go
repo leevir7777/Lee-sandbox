@@ -7,9 +7,9 @@ import (
 	"errors"
 	"os"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/appupdate"
+	"github.com/leevir7777/Lee-sandbox/internal/appupdate"
 )
 
 func installHostUpdate(context.Context, string, appupdate.State, *os.File, *os.File, *os.File, bool) error {
-	return errors.New("请通过此平台的原安装渠道更新 Cage。")
+	return errors.New("请通过此平台的原安装渠道更新 Lee Sandbox。")
 }

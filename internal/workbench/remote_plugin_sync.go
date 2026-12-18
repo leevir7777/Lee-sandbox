@@ -11,10 +11,10 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/containerenv"
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/hostbridge"
-	"github.com/Lee-xeo/Claude-Cage/internal/version"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/hostbridge"
+	"github.com/leevir7777/Lee-sandbox/internal/version"
 )
 
 func (s *Server) hostIsHeadless() bool {
@@ -31,7 +31,7 @@ func (s *Server) hostIsHeadless() bool {
 // capabilities so a connected desktop client can compute an incremental sync.
 func (s *Server) getHostPluginSync(w http.ResponseWriter, r *http.Request) {
 	if !s.hasPluginControlView(r) {
-		http.Error(w, "请通过受信任的 Cage 桌面窗口同步插件", http.StatusForbidden)
+		http.Error(w, "请通过受信任的 Lee Sandbox 桌面窗口同步插件", http.StatusForbidden)
 		return
 	}
 	s.mu.Lock()
@@ -72,7 +72,7 @@ func (s *Server) getHostPluginSync(w http.ResponseWriter, r *http.Request) {
 // modifying grants, settings or secrets.
 func (s *Server) syncHostPlugin(w http.ResponseWriter, r *http.Request) {
 	if !s.hasPluginControlView(r) {
-		http.Error(w, "请通过受信任的 Cage 桌面窗口同步插件", http.StatusForbidden)
+		http.Error(w, "请通过受信任的 Lee Sandbox 桌面窗口同步插件", http.StatusForbidden)
 		return
 	}
 	name := strings.TrimSpace(r.URL.Query().Get("name"))

@@ -12,7 +12,7 @@ const { browser, page, state, errors } = await createWorkbench({
 });
 try {
   const windows = platform === "windows";
-  let location = { directory: windows ? "C:\\Users\\demo\\.claude-cage\\state" : "/home/demo/.claude-cage/state", has_environment: false };
+  let location = { directory: windows ? "C:\\Users\\demo\\.lee-sandbox\\state" : "/home/demo/.lee-sandbox/state", has_environment: false };
   const writes = [];
   const destination = windows ? "D:\\开发工具\\Cage 环境" : "/Volumes/开发工具/Cage 环境";
   const occupied = windows ? "E:\\occupied" : "/mnt/occupied";

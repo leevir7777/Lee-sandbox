@@ -38,7 +38,7 @@ func windowsInspection(goarch string, build uint32, check func(io.Writer) bool) 
 	if r.HostCheckPassed {
 		r.Detail = "已检测到 Debian 工作台所需的 Windows Hypervisor Platform 与随附 QEMU。"
 	} else if r.Detail == "" {
-		r.Detail = "Windows 主机检查未通过，请运行 cage agent doctor 查看原因。"
+		r.Detail = "Windows 主机检查未通过，请运行 lee-sandbox agent doctor 查看原因。"
 	}
 	return r
 }

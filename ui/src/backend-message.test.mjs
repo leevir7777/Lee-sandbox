@@ -9,7 +9,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const languages = JSON.parse(read("../../internal/uilocale/languages.json")).slice(1);
 
 test("localizeBackendMessage preserves original Chinese in default locale", () => {
-  const errLocalNode = "本机代理端口不能用作节点。请导入原客户端的具体节点，在 Cage 中按中转到最终出口的顺序重新配置并应用";
+  const errLocalNode = "本机代理端口不能用作节点。请导入原客户端的具体节点，在 Lee Sandbox 中按中转到最终出口的顺序重新配置并应用";
   assert.equal(localizeBackendMessage(errLocalNode, formatMessage), errLocalNode);
   const routeErr = `节点 "local-1080" 需要迁移：${errLocalNode}`;
   assert.equal(localizeBackendMessage(routeErr, formatMessage), routeErr);
@@ -39,7 +39,7 @@ test("desktop app progress uses the selected locale and preserves app names", ()
 test("the workbench translates manual update notices returned by the native launcher", () => {
   const catalog = JSON.parse(read("./locales/ru.json"));
   const localize = (source, ...values) => formatMessage(catalog[source] ?? source, ...values);
-  const linux = localizeBackendMessage("Linux 版本使用系统安装包更新。请保存工作、停止环境并退出 Cage，再安装新版 .deb；用户数据会保留。", localize);
+  const linux = localizeBackendMessage("Linux 版本使用系统安装包更新。请保存工作、停止环境并退出 Lee Sandbox，再安装新版 .deb；用户数据会保留。", localize);
   const client = localizeBackendMessage("轻量客户端使用独立安装包更新。退出客户端后更换程序；连接配置会保留，云端任务继续运行。", localize);
   assert.match(linux, /установите новый пакет \.deb/u);
   assert.match(client, /Настройки подключения сохранятся/u);
@@ -88,7 +88,7 @@ test("device diagnostics translate check labels and preserve observed hardware f
 });
 
 test("localizeBackendMessage translates ErrLocalProxyNode and dynamic backend errors across all 14 languages", () => {
-  const errLocalNode = "本机代理端口不能用作节点。请导入原客户端的具体节点，在 Cage 中按中转到最终出口的顺序重新配置并应用";
+  const errLocalNode = "本机代理端口不能用作节点。请导入原客户端的具体节点，在 Lee Sandbox 中按中转到最终出口的顺序重新配置并应用";
   const samples = [
     "Windows 可用物理内存不足 3 GiB（本次瞬时采样：可用物理内存 2.5 GiB，系统提交余量（提交上限减已提交量）18.6 GiB）。自动模式为 Windows 和虚拟机进程预留 1 GiB。请先关闭占用内存的应用。也可在“计算资源”中手动重新输入内存上限 2 GiB 并保存，但电脑可能会卡顿。",
     "准备 Debian 13 镜像失败：Windows 可用物理内存不足 3 GiB。自动模式为 Windows 和虚拟机进程预留 1 GiB。请先关闭占用内存的应用。也可在“计算资源”中手动重新输入内存上限 2 GiB 并保存，但电脑可能会卡顿。",
@@ -101,10 +101,10 @@ test("localizeBackendMessage translates ErrLocalProxyNode and dynamic backend er
     errLocalNode,
     `节点 "local-socks" 需要迁移：${errLocalNode}`,
     `没有可导入的节点，已跳过 2 个；第 1 个节点 "socks1"：${errLocalNode}；第 2 个节点 "bad"：节点协议暂不支持`,
-    `没有可导入的节点，已跳过 1 个；第 1 个节点 "hk"：Clash Verge Ninja 专用的 ninja 协议，Cage 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入`,
-    `没有可导入的节点，已跳过 1 个；第 1 个节点 ""：MASQUE 分享链接暂不支持：随附 Mihomo 核心的 masque 节点需要 ECDSA 客户端私钥和服务器公钥，这类链接只提供用户认证和 HTTP/3 传输参数，无法转换。Cage 目前也不能导入 MASQUE 节点，请向服务商获取其他协议的节点`,
-    `没有可导入的节点，已跳过 1 个；第 1 个节点 "warp"：MASQUE 节点暂不支持：Cage 目前不能导入 masque 协议节点，请向服务商获取同一出口的其他协议节点后重新导入`,
-    `没有可导入的节点，已跳过 1 个；第 1 个节点 "neo"：Clash Neo 专用的 nexo 协议，Cage 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入`,
+    `没有可导入的节点，已跳过 1 个；第 1 个节点 "hk"：Clash Verge Ninja 专用的 ninja 协议，Lee Sandbox 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入`,
+    `没有可导入的节点，已跳过 1 个；第 1 个节点 ""：MASQUE 分享链接暂不支持：随附 Mihomo 核心的 masque 节点需要 ECDSA 客户端私钥和服务器公钥，这类链接只提供用户认证和 HTTP/3 传输参数，无法转换。Lee Sandbox 目前也不能导入 MASQUE 节点，请向服务商获取其他协议的节点`,
+    `没有可导入的节点，已跳过 1 个；第 1 个节点 "warp"：MASQUE 节点暂不支持：Lee Sandbox 目前不能导入 masque 协议节点，请向服务商获取同一出口的其他协议节点后重新导入`,
+    `没有可导入的节点，已跳过 1 个；第 1 个节点 "neo"：Clash Neo 专用的 nexo 协议，Lee Sandbox 随附的标准 Mihomo 核心无法解析，请向服务商获取同一出口的标准 Mihomo 节点后重新导入`,
     `订阅更新移除或跳过了当前出口或中转节点 "HK-01"：节点未包含在更新中；原配置已保留，请先应用其他节点再更新`,
     "已导入 18 个节点，跳过 34 个",
     "订阅服务器返回 HTTP 403",
@@ -129,10 +129,10 @@ test("localizeBackendMessage translates ErrLocalProxyNode and dynamic backend er
     "未找到官方 Claude Code CLI，请先在环境中安装后重试",
     // #1490: the recovery notice after an interrupted background self-update.
     "未找到官方 Claude Code CLI，可能是后台自动更新中断。请在“版本与组件”中点击“更新环境工具”重新安装；会话历史已保留",
-    "所选出口网卡（Ethernet）不存在，外网保持关闭。请在设置中重新选择或改回自动；Cage 不会改用其他网卡",
-    "所选出口网卡（Wi-Fi 2）未启用，外网保持关闭。请启用该网卡，或在设置中重新选择或改回自动；Cage 不会改用其他网卡",
-    "所选出口网卡（Ethernet）没有可用的 IPv4 地址，外网保持关闭。请为该网卡配置 IPv4，或在设置中重新选择或改回自动；Cage 不会改用其他网卡",
-    "设置已保存，但代理核心未能按所选出口网卡重新绑定，外网保持关闭：所选出口网卡（Ethernet）不存在，外网保持关闭。请在设置中重新选择或改回自动；Cage 不会改用其他网卡",
+    "所选出口网卡（Ethernet）不存在，外网保持关闭。请在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡",
+    "所选出口网卡（Wi-Fi 2）未启用，外网保持关闭。请启用该网卡，或在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡",
+    "所选出口网卡（Ethernet）没有可用的 IPv4 地址，外网保持关闭。请为该网卡配置 IPv4，或在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡",
+    "设置已保存，但代理核心未能按所选出口网卡重新绑定，外网保持关闭：所选出口网卡（Ethernet）不存在，外网保持关闭。请在设置中重新选择或改回自动；Lee Sandbox 不会改用其他网卡",
   ];
 
   for (const { id } of languages) {
@@ -169,7 +169,7 @@ test("Russian ErrLocalProxyNode and daily refresh interval match issue #749 expe
   const localize = (source, ...values) => formatMessage(Object.hasOwn(catalog, source) ? catalog[source] : source, ...values);
 
   assert.equal(localize("每天"), "Каждый день");
-  const errLocalNode = "本机代理端口不能用作节点。请导入原客户端的具体节点，在 Cage 中按中转到最终出口的顺序重新配置并应用";
+  const errLocalNode = "本机代理端口不能用作节点。请导入原客户端的具体节点，在 Lee Sandbox 中按中转到最终出口的顺序重新配置并应用";
   const ruErr = localizeBackendMessage(errLocalNode, localize);
   assert.match(ruErr, /\p{Script=Cyrillic}/u);
   assert.doesNotMatch(ruErr, /\p{Script=Han}/u);

@@ -4,7 +4,7 @@ Requires=cage-container-engine.service
 After=cage-container-engine.service
 
 [Service]
-Environment=CLAUDE_CAGE_CONFIG=%h/.claude-cage/config.json
+Environment=CLAUDE_CAGE_CONFIG=%h/.lee-sandbox/config.json
 Environment=PATH=%h/.local/lib/cage:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 WorkingDirectory=%h
 ExecStart=%h/.local/lib/cage/cage serve

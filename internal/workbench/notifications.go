@@ -14,7 +14,7 @@ import (
 
 	"al.essio.dev/pkg/shellescape"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
 )
 
 //go:embed cli_events_watch.py
@@ -189,7 +189,7 @@ func (s *Server) notificationEvents(w http.ResponseWriter, r *http.Request) {
 	// Terminal titles and project names go only to this computer's own desktop
 	// window, never to a browser, phone or remote client view.
 	if !s.hasTrustedView(r) {
-		http.Error(w, "通知仅发送到本机 Cage 窗口", http.StatusForbidden)
+		http.Error(w, "通知仅发送到本机 Lee Sandbox 窗口", http.StatusForbidden)
 		return
 	}
 	controller := http.NewResponseController(w)

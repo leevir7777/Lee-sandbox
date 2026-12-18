@@ -153,7 +153,7 @@ func TestBrowserDisplaysUseTheirOwnProfileSSH(t *testing.T) {
 	}))
 	t.Cleanup(control.Close)
 	// When the old shared port is free, give it a listener that records any
-	// attempted connection. It may already belong to a running local Cage.
+	// attempted connection. It may already belong to a running local Lee Sandbox.
 	var leaked atomic.Bool
 	if old, err := net.Listen("tcp4", "127.0.0.1:15900"); err == nil {
 		t.Cleanup(func() { _ = old.Close() })

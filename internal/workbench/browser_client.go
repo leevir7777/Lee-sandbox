@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/diagnostics"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/diagnostics"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
 )
 
 const browserResponseLimit = 1 << 20
@@ -174,7 +174,7 @@ func (c *browserClient) request(ctx context.Context, token, method, path string,
 			"Only HTTP(S) URLs and supported browser pages are accepted": "不支持这个网址类型。请使用 http 或 https 网址。",
 			"Unknown browser action":                                     "浏览器组件不支持这次操作。请更新环境组件后再试。",
 			"Split controller unavailable":                               "分屏组件没有就绪。请更新环境组件后重新打开分屏。",
-			"Editor authentication is unavailable":                       "编辑器的本地登录会话不可用。请从 Cage 重新打开编辑器。",
+			"Editor authentication is unavailable":                       "编辑器的本地登录会话不可用。请从 Lee Sandbox 重新打开编辑器。",
 			"Editor is not installed":                                    "请先在设置中更新环境工具，再打开编辑器。",
 			"文件接收网页已切换，请返回原网页重试":                                         "文件接收网页已切换，请返回原网页重试。",
 			"浏览器组件未能恢复，请重启环境":                                            "浏览器组件未能恢复，请保存工作后重启环境。",
@@ -229,7 +229,7 @@ func (c *browserClient) file(ctx context.Context, token, method, path string, bo
 // Guests built before the audit stage/code response sent a CDP timeout as this
 // exact 400 sentence. Newer guests send stage and code, and commandTimeoutStage
 // is not used. Delete this pattern and commandTimeoutStage once those older
-// guest images no longer need to be read — a Cage release that no longer
+// guest images no longer need to be read — a Lee Sandbox release that no longer
 // accepts a guest from before this classification.
 var commandTimeoutPattern = regexp.MustCompile(`^Browser command timed out: ([A-Za-z][A-Za-z0-9]*\.[A-Za-z][A-Za-z0-9]*)$`)
 

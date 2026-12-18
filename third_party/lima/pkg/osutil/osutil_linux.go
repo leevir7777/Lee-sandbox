@@ -7,7 +7,7 @@ import (
 	"io/fs"
 	"syscall"
 
-	"github.com/Lee-xeo/Claude-Cage/shared/socketpath"
+	"github.com/leevir7777/Lee-sandbox/shared/socketpath"
 )
 
 // UnixPathMax is the value of UNIX_PATH_MAX.

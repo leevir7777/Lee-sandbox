@@ -52,10 +52,10 @@ before attempting another installation.
 
 Uninstall using Windows Settings > Apps > Installed apps (Windows 11) or
 Apps & features (Windows 10). Uninstall removes application files and shortcuts.
-It preserves user data in %USERPROFILE%\.claude-cage and all shared projects.
+It preserves user data in %USERPROFILE%\.lee-sandbox and all shared projects.
 If personal files remain inside the installation folder, the folder remains
 available for a later installation.
 Microsoft WebView2 is a shared runtime and is not removed by Cage uninstall.
 
-Getting started: https://github.com/Lee-xeo/Claude-Cage/blob/main/docs/windows.md
-Issues: https://github.com/Lee-xeo/Claude-Cage/issues
+Getting started: https://github.com/leevir7777/Lee-sandbox/blob/main/docs/windows.md
+Issues: https://github.com/leevir7777/Lee-sandbox/issues

@@ -7,10 +7,10 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/cage"
-	"github.com/Lee-xeo/Claude-Cage/internal/host"
-	"github.com/Lee-xeo/Claude-Cage/internal/usererror"
-	"github.com/Lee-xeo/Claude-Cage/internal/vm"
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
+	"github.com/leevir7777/Lee-sandbox/internal/usererror"
+	"github.com/leevir7777/Lee-sandbox/internal/vm"
 )
 
 var limaNameTooLong = regexp.MustCompile("\\binstance name [`'\"]?[a-z0-9_.-]+[`'\"]? too long\\b")
@@ -52,7 +52,7 @@ func virtualizationFailure(output, lower string) (reason, next string) {
 	return reason, next + "请用发行版的软件包管理器安装 QEMU、qemu-img 和对应架构的 UEFI 固件，并检查 PATH。"
 }
 
-const windowsQEMUHelp = "请重新运行 Cage 安装程序以恢复随附的 QEMU；从 WSL 或脚本启动 Cage 时，确认环境变量 PATHEXT 包含 .EXE。"
+const windowsQEMUHelp = "请重新运行 Lee Sandbox 安装程序以恢复随附的 QEMU；从 WSL 或脚本启动 Lee Sandbox 时，确认环境变量 PATHEXT 包含 .EXE。"
 
 func startupFailure(action string, err error, output, lower string) error {
 	if strings.Contains(lower, "unix_path_max") ||
@@ -74,7 +74,7 @@ func startupFailure(action string, err error, output, lower string) error {
 		return usererror.New(action, "多次检查后仍无法确认环境内的目录访问状态", "请稍后重试。若仍失败，请打开操作详情查看连接错误。", err)
 	}
 	if strings.Contains(output, vm.ErrStartPending.Error()) {
-		return usererror.New(action, "虚拟机管理进程尚未就绪，启动状态待确认", "请稍候，再次启动时 Cage 会检查已有进程。若持续无响应，请查看操作详情。", err)
+		return usererror.New(action, "虚拟机管理进程尚未就绪，启动状态待确认", "请稍候，再次启动时 Lee Sandbox 会检查已有进程。若持续无响应，请查看操作详情。", err)
 	}
 	if reason, next := virtualizationFailure(output, lower); reason != "" {
 		return usererror.New(action, reason, next, err)

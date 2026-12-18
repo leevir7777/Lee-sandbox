@@ -98,7 +98,7 @@ test("per-app start/stop shows its own progress and speeds up polling even durin
 test("VM lifecycle jobs pause polling and block session controls", () => {
   const stopping = {
     vm_running: true,
-    job: { id: "stop-1", kind: "stop", running: true, message: "正在停止 Cage 环境…" },
+    job: { id: "stop-1", kind: "stop", running: true, message: "正在停止 Lee Sandbox 环境…" },
   };
   assert.equal(isVMLifecycleJobRunning(stopping.job), true);
   assert.equal(isDesktopAppSessionAllowedDuringJob(stopping.job, "antigravity", "antigravity"), false);

@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/desktopclient"
-	"github.com/Lee-xeo/Claude-Cage/internal/mobilelink"
+	"github.com/leevir7777/Lee-sandbox/internal/desktopclient"
+	"github.com/leevir7777/Lee-sandbox/internal/mobilelink"
 )
 
-// desktopRequestForTest sends a JSON request as the trusted local Cage window.
+// desktopRequestForTest sends a JSON request as the trusted local Lee Sandbox window.
 func desktopRequestForTest(s *Server, method, path string, body []byte) *httptest.ResponseRecorder {
 	r := httptest.NewRequest(method, s.origin+path, bytes.NewReader(body))
 	r.Header.Set("Origin", s.origin)

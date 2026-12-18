@@ -419,8 +419,8 @@ function ProfileCard({ accountBrowsers, profile, index, total, reorderable, drag
     {configOpen && (
       <div className="claude-profile-config">
         <dl className="claude-account-details">
-          {!!profile.number && <div><dt>{tr("Cage 编号")}</dt><dd><bdi>{accountNumber(profile.number)}</bdi></dd></div>}
-          {!hideNames && <div><dt>{tr("Cage ID")}</dt><dd><code dir="ltr">{profile.id}</code></dd></div>}
+          {!!profile.number && <div><dt>{tr("Lee Sandbox 编号")}</dt><dd><bdi>{accountNumber(profile.number)}</bdi></dd></div>}
+          {!hideNames && <div><dt>{tr("Lee Sandbox ID")}</dt><dd><code dir="ltr">{profile.id}</code></dd></div>}
           {!hideNames && <div><dt>{tr("Claude 邮箱")}</dt><dd>{profile.email ? <bdi>{profile.email}</bdi> : "—"}</dd></div>}
         </dl>
         {!hideNames && <AccountNameForm profile={profile} busy={busy} perform={perform} change={change} />}
@@ -713,7 +713,7 @@ export function ClaudeAccountsPanel({ loginInBrowser, openDefaultDesktop, restor
     {!enrollmentID && loginNotice && <p className="claude-profile-note" role="status">{redact(localizeBackendMessage(loginNotice, tr))}</p>}
     {detectionError && <p className="account-error" role="alert">{redact(localizeBackendMessage(detectionError, tr))}</p>}
     {usageUnavailable && !environment && <p className="claude-profile-note" role="status">{redact(usageUnavailable)}</p>}
-    {!running ? <p className="claude-profile-note">{tr("启动 Cage 环境后可检测普通终端的登录，也可登录新账号。")}</p> :
+    {!running ? <p className="claude-profile-note">{tr("启动 Lee Sandbox 环境后可检测普通终端的登录，也可登录新账号。")}</p> :
       detectionStatus === "offline" ? <p className="claude-profile-note">{tr("工作环境就绪后可检测和登录账号。")}</p> :
       detectionStatus === "signed_out" && !accounts?.length && <p className="claude-profile-note">{tr("普通终端尚未登录 Claude 订阅。可在其中运行") + " "}<code>claude auth login</code>{tr("，登录后会在这里出现。")}</p>}
     <div className="claude-profile-list" role="region" aria-label={tr("账号列表")} tabIndex={0}>

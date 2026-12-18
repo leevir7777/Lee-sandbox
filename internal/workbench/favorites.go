@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
 )
 
 type Favorite struct {

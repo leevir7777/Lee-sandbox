@@ -38,7 +38,7 @@ exec /usr/local/libexec/audio-input null_input
 --device=null.monitor
 const flags = ["--no-first-run", "--window-size=1440,900"];
 const directory = "/usr/local/lib/cage-split";
-{"name": "Cage browser panes"}
+{"name": "Lee Sandbox browser panes"}
 `)
 	for _, want := range []string{"sink_name=speakers", "device.description='My Audio'", "source_name=speakers_input", `source_properties="device.description='My Audio'"`, "set-default-source speakers_input", "audio-input speakers_input", "--device=speakers.monitor", "--disable-webgl", "--disable-reading-from-canvas", "browser-panes-" + p.ExtensionSuffix, `"name": "My Tabs"`} {
 		if !strings.Contains(s, want) {
@@ -65,7 +65,7 @@ func TestLiteralOptionsDoNotChangeShellGrammar(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	s := p.Linux("sudo -u cage-browser true\ncat <<'PULSE'\nload-module module-null-sink sink_name=cage_output sink_properties=device.description=Cage\nPULSE\n")
+	s := p.Linux("sudo -u cage-browser true\ncat <<'PULSE'\nload-module module-null-sink sink_name=cage_output sink_properties=device.description=Lee Sandbox\nPULSE\n")
 	cmd := exec.Command("bash", "-n")
 	cmd.Stdin = strings.NewReader(s)
 	if b, e := cmd.CombinedOutput(); e != nil {

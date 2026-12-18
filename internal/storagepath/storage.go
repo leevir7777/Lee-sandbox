@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/paths"
+	"github.com/leevir7777/Lee-sandbox/internal/paths"
 )
 
 type Record struct {
@@ -41,7 +41,7 @@ func ReadRecord(profile string) (Record, error) {
 		return r, err
 	}
 	if err = json.Unmarshal(b, &r); err != nil || !filepath.IsAbs(r.Directory) || !ValidID(r.ID) {
-		return Record{}, errors.New("Cage 环境存储配置损坏，请先恢复配置")
+		return Record{}, errors.New("Lee Sandbox 环境存储配置损坏，请先恢复配置")
 	}
 	return r, nil
 }

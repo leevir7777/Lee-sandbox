@@ -950,7 +950,7 @@ test("macos_go_download_failure only matches Go download errors (#1681)", { skip
   };
   for (const [line, expected] of Object.entries(cases)) {
     const log = path.join(root, "make.log");
-    await writeFile(log, `# github.com/Lee-xeo/Claude-Cage/cmd/cage\n${line}\n`);
+    await writeFile(log, `# github.com/leevir7777/Lee-sandbox/cmd/cage\n${line}\n`);
     const res = spawnSync(bashPath, ["-c", `set -euo pipefail\nsource ${JSON.stringify(envScript)}\nmacos_go_download_failure "$1"`, "_", log], {
       cwd: root,
       encoding: "utf8",

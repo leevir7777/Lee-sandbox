@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Lee-xeo/Claude-Cage/internal/controlapi"
+	"github.com/leevir7777/Lee-sandbox/internal/controlapi"
 )
 
 type SetupProgress = controlapi.SetupProgress
@@ -133,7 +133,7 @@ func cloudInitLine(line string) (string, bool) {
 
 // cloudInitAPTLabel names the APT step of the base system's first boot from
 // a cloud-init output line that Lima relays as `[cloud-init] …`, either bare
-// or as a logrus `msg="…"` field. Cage's later setup script prints the same
+// or as a logrus `msg="…"` field. Lee Sandbox's later setup script prints the same
 // APT lines without that prefix and keeps its own labels. APT reports only
 // per-file sizes, never a total, so the step has no byte progress.
 func cloudInitAPTLabel(line string) string {
