@@ -45,13 +45,13 @@ if dpkg -i "$package" > "$report_dir/running-upgrade.log" 2>&1; then
   echo 'FAIL: installer replaced a running LeeSandbox backend.' >&2
   exit 1
 fi
-grep -q 'LeeSandbox is running' "$report_dir/running-upgrade.log"
+grep -q 'Lee Sandbox is running' "$report_dir/running-upgrade.log"
 verify_personal_data
 if dpkg --remove lee-sandbox > "$report_dir/running-remove.log" 2>&1; then
   echo 'FAIL: uninstaller removed a running LeeSandbox backend.' >&2
   exit 1
 fi
-grep -q 'LeeSandbox is running' "$report_dir/running-remove.log"
+grep -q 'Lee Sandbox is running' "$report_dir/running-remove.log"
 verify_personal_data
 runuser -u "$test_user" -- env CLAUDE_CAGE_CONFIG="$profile" /usr/bin/lee-sandbox prepare-update --json > "$report_dir/guard-stop.json"
 wait_for_package_exit

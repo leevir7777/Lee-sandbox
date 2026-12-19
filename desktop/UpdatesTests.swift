@@ -49,7 +49,7 @@ enum UpdatesTests {
             let bundle = try fixtureBundle("NativeParent")
             let native = bundle.appendingPathComponent("Contents/MacOS/LeeSandbox")
             try FileManager.default.copyItem(at: ownExecutable, to: native)
-            let info = ["CFBundleExecutable":"Lee Sandbox","CFBundleIdentifier":"io.github.leevir7777.cli-update-qa","CFBundlePackageType":"APPL"]
+            let info = ["CFBundleExecutable":"LeeSandbox","CFBundleIdentifier":"io.github.leevir7777.cli-update-qa","CFBundlePackageType":"APPL"]
             try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0).write(to: bundle.appendingPathComponent("Contents/Info.plist"))
             _ = try CageUpdateFiles.run(native.path, ["--test-cli-parent", ownExecutable.path, bundle.path])
             for text in ["", "INSTALL", "INSTALL\r\n", "install\n", "YES\n", " INSTALL\n", "INSTALL\n"] {
@@ -352,7 +352,7 @@ enum UpdatesTests {
             try CageUpdateFiles.privateDirectory(validUnsignedResources)
             let validInfo: [String: Any] = [
                 "CFBundleIdentifier": cageUpdateBundleID,
-                "CFBundleExecutable": "Lee Sandbox",
+                "CFBundleExecutable": "LeeSandbox",
                 "CageVersion": "0.2.0",
             ]
             try PropertyListSerialization.data(fromPropertyList: validInfo, format: .xml, options: 0).write(to: validUnsigned.appendingPathComponent("Contents/Info.plist"))
@@ -365,7 +365,7 @@ enum UpdatesTests {
             }
             let wrongIDInfo: [String: Any] = [
                 "CFBundleIdentifier": "com.example.fork",
-                "CFBundleExecutable": "Lee Sandbox",
+                "CFBundleExecutable": "LeeSandbox",
                 "CageVersion": "0.2.0",
             ]
             try PropertyListSerialization.data(fromPropertyList: wrongIDInfo, format: .xml, options: 0).write(to: validUnsigned.appendingPathComponent("Contents/Info.plist"))
