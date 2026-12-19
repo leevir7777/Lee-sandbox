@@ -13,7 +13,7 @@ if [ "${1:-}" = upgrade ] || [ "${1:-}" = install ] || [ "${1:-}" = remove ]; th
     fi
     case "$executable" in
       /usr/bin/lee-sandbox|/usr/bin/cage-desktop|/usr/lib/lee-sandbox/cage|/usr/lib/lee-sandbox/cage-desktop|/usr/lib/lee-sandbox/mihomo|/usr/lib/lee-sandbox/*' (deleted)')
-        echo 'Cage is running. Save work, stop the environment, and quit Cage before changing the installation.' >&2
+        echo 'Lee Sandbox is running. Save work, stop the environment, and quit Lee Sandbox before changing the installation.' >&2
         exit 1
         ;;
     esac
