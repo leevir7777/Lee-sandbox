@@ -29,6 +29,17 @@ const MaxImport = 8 << 20
 const maxStoreSize = 32 << 20
 const legacyDefaultPort = 17896
 
+// telemetryBlockedDomains are the analytics/telemetry endpoints Code Sandbox
+// also blocks (reject) before any node route can carry them. Aligned 1:1 with
+// Code Sandbox's sing-box route rules so the sandbox never leaks telemetry
+// through a node egress.
+var telemetryBlockedDomains = []string{
+	"statsig.anthropic.com",
+	"sentry.io",
+	"growthbook.io",
+	"datadoghq.com",
+}
+
 type Node struct {
 	ID     string         `json:"id"`
 	Name   string         `json:"name"`
@@ -615,6 +626,13 @@ func (s Store) runtimeWithSocket(socketPath string) ([]byte, error) {
 			auth = append(auth, user+":"+s.nodePassword(n.ID))
 			rules = append(rules, "IN-USER,"+user+","+accountTarget(n.ID))
 		}
+	}
+	// Telemetry blocking: reject the analytics endpoints Code Sandbox also
+	// blocks (statsig, sentry, growthbook, datadog) before any node route can
+	// carry them. Aligned with Code Sandbox's sing-box reject rules so the
+	// sandbox never leaks telemetry through a node egress.
+	for _, domain := range telemetryBlockedDomains {
+		rules = append(rules, "DOMAIN-SUFFIX,"+domain+",REJECT")
 	}
 	config["proxy-groups"] = s.relayProxyGroups(hops, blocked, accountTarget)
 	config["proxies"] = proxies

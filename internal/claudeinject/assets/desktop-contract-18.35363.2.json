@@ -1,0 +1,210 @@
+{
+  "version": "18.35363.2",
+  "cowork_local_protocol": 1,
+  "force_local_feature_key": "1948383551",
+  "cli_version": "2.1.335",
+  "sdk": {
+    "version": "2.1.335",
+    "cdn_namespace": "claude-code-sdk",
+    "development_release_version": "0.5.4-beta.20",
+    "platforms": {
+      "linux-arm64": "5a180a546560a4707e0c8a3093a80aad811d0c921343a03b5e5ac33e36845a8f",
+      "linux-x64": "e72c0f72b1e357de364e312490db555d1b82818cdbe7304842b9ebdb8d92143c"
+    },
+    "expanded_sha256": {
+      "linux-arm64": "118fd760c9d782a5068216f28fb5c6f47cdfe14cec629c9236685a96670dc6c8",
+      "linux-x64": "bddfd8542422b9ffa26d9d21e5cad439fa825a211ec471cbe36b79ba51fbd848"
+    },
+    "expanded_bytes": {
+      "linux-arm64": 402974288,
+      "linux-x64": 420069944
+    }
+  },
+  "platforms": {
+    "darwin": {
+      "main_chunk": ".vite/build/index.chunk-BPW3kp6O.js",
+      "main_chunk_sha256": "f7a73072ab9c369beb4a77610ab875bb6e3dd465bdc373cd4582ab2fd67356cf",
+      "transcript_chunk": ".vite/build/index.chunk-BOjlhGTo.js",
+      "transcript_chunk_sha256": "51799cbb07883b387d94f1707bd8a7e1610f91a3da42c8136b8f8fdf92e5c884",
+      "code_session_chunk": ".vite/build/index.chunk-B-bq7Que.js",
+      "code_session_chunk_sha256": "18c1a6fa20ba2216e5910a5b7bcb7f1e79d0cbb7034b6fe579831ee3aeaea673",
+      "source_asar_sha256": "de382ac432cc90b946b581f9c6aeef1e8645e375ae8b8cf4d4550feac9266873",
+      "transcript_resolver_export": "n",
+      "account_api": {
+        "origin_export": "nTt",
+        "fetch_export": "du",
+        "mode_export": "Zan",
+        "expected_account_export": "KS"
+      },
+      "remote_controller": {
+        "chunk": ".vite/build/index.chunk-C7HG9bSD.js",
+        "sha256": "21151be3fde45a2868ce9af173c03767e0f470a99100637ade32c37e38793077",
+        "factory_exports": [
+          "r",
+          "i",
+          "a"
+        ]
+      },
+      "host_computer": {
+        "chunk": ".vite/build/index.chunk-DBSIWgux.js",
+        "sha256": "1a0f4f5394c209d6e71a5f3ab45ca8cccd1a3b54d49b3cba71753a47ff869ac8",
+        "preserve_native_gates": true,
+        "browser_gate_before": "e.sessionType===\"ccd\"&&(!e.isSSH||e.cliOnSshHost===!1&&t.H7())&&!e.cliUntrusted&&t.P$t(\"launchEnabled\")!==!1",
+        "browser_gate_after": "e.sessionType===\"ccd\"&&!e.cliUntrusted&&t.P$t(\"launchEnabled\")!==!1"
+      },
+      "bootstrap_refresh_before": "require(\"./index.js\")",
+      "bootstrap_entry": {
+        "launcher": ".vite/build/launcher.js",
+        "launcher_sha256": "cab68241f6b9983473c4896d1815b231f54e81d43428744856df79164101b826",
+        "preload": ".vite/build/index.pre.js",
+        "preload_sha256": "339414f286fc9f127d0205ea30ad4afb45cd902d93429195d30ea0bc44d24dc5"
+      },
+      "split_sdk_chunks": [
+        {
+          "role": "main",
+          "chunk": ".vite/build/index.chunk-BPW3kp6O.js",
+          "sha256": "f7a73072ab9c369beb4a77610ab875bb6e3dd465bdc373cd4582ab2fd67356cf"
+        },
+        {
+          "role": "code",
+          "chunk": ".vite/build/index.chunk-B-bq7Que.js",
+          "sha256": "18c1a6fa20ba2216e5910a5b7bcb7f1e79d0cbb7034b6fe579831ee3aeaea673"
+        },
+        {
+          "role": "cowork",
+          "chunk": ".vite/build/index.chunk-BOjlhGTo.js",
+          "sha256": "51799cbb07883b387d94f1707bd8a7e1610f91a3da42c8136b8f8fdf92e5c884"
+        },
+        {
+          "role": "cowork_spawn",
+          "chunk": ".vite/build/index.chunk-m4leuhl9.js",
+          "sha256": "266f6836321ef6d8da3d3ff8f43960d26f2601ff8bc52d61878b8bfcb01ce8d8"
+        }
+      ],
+      "cowork_prompt": {
+        "chunk": ".vite/build/index.chunk-DBSIWgux.js",
+        "sha256": "1a0f4f5394c209d6e71a5f3ab45ca8cccd1a3b54d49b3cba71753a47ff869ac8",
+        "patches": [
+          {
+            "before": "Y(\"host_loop_shell\",`\\n\\n## Shell access\\n\\nShell commands use \\`mcp__${t.vGt}__${t.hGt}\\` and run in an isolated Linux environment. Each call is independent \\u2014 no cwd or env carryover between calls. Use absolute paths.\\n\\nPaths in bash differ from what file tools (Read/Write/Edit) see:\\n${c}${p}${m}\\n\\nThe file tools' own process working directory is a private app folder you cannot read or write, so always pass them absolute paths under ${r} or a connected folder.\\n\\n${t.VGt(`${Z}/mnt`)}\\n\\nInside a connected folder, system/credential locations and Claude's own data folders are not accessible (to file tools or bash); everything else in it is${S.a()===void 0?\"\":\", to file tools only\"}.\\n\\n`+(Fe.length>0?`Folders annotated \"bash ... cannot see this path\" in the workspace section above are not mounted here; use ${(a??[]).every((e=>De(e.path)))?\"Read/Write/Edit/Grep/Glob\":\"the file tools named in each folder's annotation\"} for those.\\n\\n`:\"\")+`So a file you Read at ${u}/foo.txt is reached in bash at ${d}/foo.txt \\u2014 use the mapping above to translate.`+(U?\" Skill scripts can be run via bash using the VM path above.\":\"\")+`\\n\\nEach bash call starts in \\`${Z}\\`; that directory and \\`/tmp\\` exist only inside the Linux environment \\u2014 fine for scratch, but invisible to the user and to the file tools. Only the \\`${Z}/mnt/\\` paths above reach the user's computer, so write anything meant for the user under \\`${e}/\\``+(s.some(De)?\" or a connected folder.\":\".\")+`${f}\\n\\nThe Linux environment boots in the background. ${Wl()}`)",
+            "after": "Y(\"host_loop_shell\",`\\n\\n## Shell access\\n\\nBash and the file tools (Read/Write/Edit/Grep/Glob) run on the user\\'s computer. Use native absolute paths. Bash starts in this session\\'s outputs folder, \\`${fe}\\`. Save deliverables there or in a connected writable folder.\\n\\nRespect connected-folder access restrictions. System and credential locations and Claude\\'s own data folders remain restricted. A failed directory read must be reported as a failure.${G?`\\n\\nAttached files are in \\`${G}\\` (read-only).`:\"\"}${U?`\\n\\nSkills are in \\`${U}/skills\\` (read-only).`:\"\"}`)"
+          },
+          {
+            "before": "function Kl({vmProcessName:e,hostLoopMode:n,hostOutputsDir:r,userSelectedFolders:i,mountNames:a,hostOnlyFolders:o,spSectionPrompts:s}){",
+            "after": "function Kl({vmProcessName:e,hostLoopMode:n,hostOutputsDir:r,userSelectedFolders:i,mountNames:a,hostOnlyFolders:o,spSectionPrompts:s}){if(n)return`\\n\\n## Cowork environment\\n\\nBash and file tools run on the user\\'s computer. Use native absolute paths. Respect connected-folder access restrictions.`+(r?`\\n\\nThis session\\'s outputs folder is \\`${r}\\`.`:\"\")+(i?.length?`\\n\\nConnected folders\\n`+i.map(e=>`- \\`${e}\\`${t.wut(i).includes(e)?\" (read-only)\":\"\"}`).join(`\\n`):\"\");"
+          },
+          {
+            "before": "**Separate filesystems.** Computer-use actions (clicks, typing, clipboard writes) happen on the user's real computer \\u2014 a different system from your sandbox. Files you create in the sandbox (under \\`${e}\\` or \\`/tmp\\`) do NOT exist on the user's machine. If you put a command or file path in the user's clipboard, or type into one of their apps, the path must exist on THEIR computer \\u2014 not a sandbox path they can't reach.\\n\\n",
+            "after": "**Local tools.** Computer-use actions, Bash and file tools operate on the user\\'s computer. Use native paths accessible to the selected tool.\\n\\n"
+          },
+          {
+            "before": "**Separate filesystems.** Computer-use actions (clicks, typing, clipboard writes) happen on the user's real computer \\u2014 a different system from your sandbox. Files you create in the sandbox (under \\`${Z}\\` or \\`/tmp\\`) do NOT exist on the user's machine. If you put a command or file path in the user's clipboard, or type into one of their apps, the path must exist on THEIR computer \\u2014 not a sandbox path they can't reach.\\n\\n",
+            "after": "**Local tools.** Computer-use actions, Bash and file tools operate on the user\\'s computer. Use native paths accessible to the selected tool.\\n\\n"
+          },
+          {
+            "before": "\" For folders not in the bash mount table below, use this tool \\u2014 bash only reaches what's mounted.\"",
+            "after": "\" Request any folder that is not connected yet before using it from Bash or the file tools.\""
+          }
+        ]
+      }
+    },
+    "windows": {
+      "main_chunk": ".vite/build/index.chunk-DY4kCHeu.js",
+      "main_chunk_sha256": "803711a42835972fadf89c1189a3f679812d03a27aa64e3c26f607c62158440c",
+      "transcript_chunk": ".vite/build/index.chunk-CWZPJrkl.js",
+      "transcript_chunk_sha256": "b321073f04faa94da8302e8f76f9c92f030a185b8d61395ff53fda945b1d8e94",
+      "code_session_chunk": ".vite/build/index.chunk-B5AbhBXK.js",
+      "code_session_chunk_sha256": "991fa0775bd0055f4578ceec3ea4e14618771f4e2aac2daebff1bd7ba5e8d3d2",
+      "source_asar_sha256": "7a0c69b5f22e9cd689c980bc5dc2b236d73f89f403ee68530074b90b46803748",
+      "transcript_resolver_export": "n",
+      "account_api": {
+        "origin_export": "Ewt",
+        "fetch_export": "du",
+        "mode_export": "Han",
+        "expected_account_export": "GS"
+      },
+      "remote_controller": {
+        "chunk": ".vite/build/index.chunk-uM5coB06.js",
+        "sha256": "da32ead30277db08edb871cff8441c2a82c435e01e62218f11d658ec1bd23c21",
+        "factory_exports": [
+          "r",
+          "i",
+          "a"
+        ]
+      },
+      "host_computer": {
+        "chunk": ".vite/build/index.chunk-Cze3OEfN.js",
+        "sha256": "b480c595b1e24999c0e71c1e0feac57bedfc44535e267fa6843fe1e2c669bafc",
+        "preserve_native_gates": true,
+        "browser_gate_before": "e.sessionType===\"ccd\"&&(!e.isSSH||e.cliOnSshHost===!1&&t.D7())&&!e.cliUntrusted&&t.f$t(\"launchEnabled\")!==!1",
+        "browser_gate_after": "e.sessionType===\"ccd\"&&!e.cliUntrusted&&t.f$t(\"launchEnabled\")!==!1"
+      },
+      "bootstrap_refresh_before": "require(\"./index.js\")",
+      "bootstrap_entry": {
+        "launcher": ".vite/build/launcher.js",
+        "launcher_sha256": "cab68241f6b9983473c4896d1815b231f54e81d43428744856df79164101b826",
+        "preload": ".vite/build/index.pre.js",
+        "preload_sha256": "354102127816d66fb6664f0cda62ca769eddad28aa498828c4abe673be022693"
+      },
+      "split_sdk_chunks": [
+        {
+          "role": "main",
+          "chunk": ".vite/build/index.chunk-DY4kCHeu.js",
+          "sha256": "803711a42835972fadf89c1189a3f679812d03a27aa64e3c26f607c62158440c"
+        },
+        {
+          "role": "code",
+          "chunk": ".vite/build/index.chunk-B5AbhBXK.js",
+          "sha256": "991fa0775bd0055f4578ceec3ea4e14618771f4e2aac2daebff1bd7ba5e8d3d2"
+        },
+        {
+          "role": "cowork",
+          "chunk": ".vite/build/index.chunk-CWZPJrkl.js",
+          "sha256": "b321073f04faa94da8302e8f76f9c92f030a185b8d61395ff53fda945b1d8e94"
+        },
+        {
+          "role": "cowork_spawn",
+          "chunk": ".vite/build/index.chunk-Hzc6szwd.js",
+          "sha256": "e5d335d8e9b45d2fefaadd86bf2ffb3ee8e3ba2b0cd6487db30cfa0e53ff99c3"
+        }
+      ],
+      "cowork_prompt": {
+        "chunk": ".vite/build/index.chunk-Cze3OEfN.js",
+        "sha256": "b480c595b1e24999c0e71c1e0feac57bedfc44535e267fa6843fe1e2c669bafc",
+        "patches": [
+          {
+            "before": "Y(\"host_loop_shell\",`\\n\\n## Shell access\\n\\nShell commands use \\`mcp__${t.GWt}__${t.HWt}\\` and run in an isolated Linux environment. Each call is independent \\u2014 no cwd or env carryover between calls. Use absolute paths.\\n\\nPaths in bash differ from what file tools (Read/Write/Edit) see:\\n${c}${p}${m}\\n\\nThe file tools' own process working directory is a private app folder you cannot read or write, so always pass them absolute paths under ${r} or a connected folder.\\n\\n${t.mGt(`${Z}/mnt`)}\\n\\nInside a connected folder, system/credential locations and Claude's own data folders are not accessible (to file tools or bash); everything else in it is${S.a()===void 0?\"\":\", to file tools only\"}.\\n\\n`+(Fe.length>0?`Folders annotated \"bash ... cannot see this path\" in the workspace section above are not mounted here; use ${(a??[]).every((e=>De(e.path)))?\"Read/Write/Edit/Grep/Glob\":\"the file tools named in each folder's annotation\"} for those.\\n\\n`:\"\")+`So a file you Read at ${u}/foo.txt is reached in bash at ${d}/foo.txt \\u2014 use the mapping above to translate.`+(ie?\" Skill scripts can be run via bash using the VM path above.\":\"\")+`\\n\\nEach bash call starts in \\`${Z}\\`; that directory and \\`/tmp\\` exist only inside the Linux environment \\u2014 fine for scratch, but invisible to the user and to the file tools. Only the \\`${Z}/mnt/\\` paths above reach the user's computer, so write anything meant for the user under \\`${e}/\\``+(s.some(De)?\" or a connected folder.\":\".\")+`${f}\\n\\nThe Linux environment boots in the background. ${Xl()}`)",
+            "after": "Y(\"host_loop_shell\",`\\n\\n## Shell access\\n\\nBash and the file tools (Read/Write/Edit/Grep/Glob) run on the user\\'s computer. Use native absolute paths. Bash starts in this session\\'s outputs folder, \\`${pe}\\`. Save deliverables there or in a connected writable folder.\\n\\nRespect connected-folder access restrictions. System and credential locations and Claude\\'s own data folders remain restricted. A failed directory read must be reported as a failure.${W?`\\n\\nAttached files are in \\`${W}\\` (read-only).`:\"\"}${ie?`\\n\\nSkills are in \\`${ie}/skills\\` (read-only).`:\"\"}`)"
+          },
+          {
+            "before": "function Ql({vmProcessName:e,hostLoopMode:n,hostOutputsDir:r,userSelectedFolders:i,mountNames:a,hostOnlyFolders:o,spSectionPrompts:s}){",
+            "after": "function Ql({vmProcessName:e,hostLoopMode:n,hostOutputsDir:r,userSelectedFolders:i,mountNames:a,hostOnlyFolders:o,spSectionPrompts:s}){if(n)return`\\n\\n## Cowork environment\\n\\nBash and file tools run on the user\\'s computer. Use native absolute paths. Respect connected-folder access restrictions.`+(r?`\\n\\nThis session\\'s outputs folder is \\`${r}\\`.`:\"\")+(i?.length?`\\n\\nConnected folders\\n`+i.map(e=>`- \\`${e}\\`${t.eut(i).includes(e)?\" (read-only)\":\"\"}`).join(`\\n`):\"\");"
+          },
+          {
+            "before": "**Separate filesystems.** Computer-use actions (clicks, typing, clipboard writes) happen on the user's real computer \\u2014 a different system from your sandbox. Files you create in the sandbox (under \\`${e}\\` or \\`/tmp\\`) do NOT exist on the user's machine. If you put a command or file path in the user's clipboard, or type into one of their apps, the path must exist on THEIR computer \\u2014 not a sandbox path they can't reach.\\n\\n",
+            "after": "**Local tools.** Computer-use actions, Bash and file tools operate on the user\\'s computer. Use native paths accessible to the selected tool.\\n\\n"
+          },
+          {
+            "before": "**Separate filesystems.** Computer-use actions (clicks, typing, clipboard writes) happen on the user's real computer \\u2014 a different system from your sandbox. Files you create in the sandbox (under \\`${Z}\\` or \\`/tmp\\`) do NOT exist on the user's machine. If you put a command or file path in the user's clipboard, or type into one of their apps, the path must exist on THEIR computer \\u2014 not a sandbox path they can't reach.\\n\\n",
+            "after": "**Local tools.** Computer-use actions, Bash and file tools operate on the user\\'s computer. Use native paths accessible to the selected tool.\\n\\n"
+          },
+          {
+            "before": "\" For folders not in the bash mount table below, use this tool \\u2014 bash only reaches what's mounted.\"",
+            "after": "\" Request any folder that is not connected yet before using it from Bash or the file tools.\""
+          }
+        ]
+      },
+      "package_version": "18.35363.2.0",
+      "executables": [
+        "claude.exe",
+        "resources/chrome-native-host.exe",
+        "resources/claude-make-data-folder.exe",
+        "resources/claude-ssh-askpass.exe",
+        "resources/claude-ssh-broker.exe",
+        "resources/claude-ssh-proxy.exe",
+        "resources/cowork-svc.exe",
+        "resources/app.asar.unpacked/resources/github-mcp/github-mcp-server.exe"
+      ]
+    }
+  }
+}

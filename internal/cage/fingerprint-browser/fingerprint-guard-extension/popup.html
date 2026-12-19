@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Lee Sandbox 隔离环境</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 320px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #FAFAFB;
+    color: #23262E;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .popup { width: 320px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .header { display: flex; align-items: center; gap: 8px; }
+  .title-accent { width: 4px; height: 16px; border-radius: 2px; background: #4A4FD6; flex-shrink: 0; }
+  .title { font-size: 15px; font-weight: 600; line-height: 1.2; color: #23262E; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E4E6EB;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .status-card { display: flex; align-items: center; gap: 4px; }
+  /* 状态色点两态：默认弱化灰（empty/loading），ok 绿，bad 红（与徽标同色）。 */
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #6B7180; flex-shrink: 0; }
+  .dot.ok { background: #2E9E5B; }
+  .dot.bad { background: #C7332B; }
+  .status-text { font-size: 13px; font-weight: 400; line-height: 1.5; color: #23262E; }
+  .ip-card { display: flex; flex-direction: column; gap: 8px; }
+  .label { font-size: 12px; font-weight: 400; line-height: 1.4; color: #6B7180; }
+  .ip-value {
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #23262E;
+    word-break: break-all;
+  }
+  .timestamp { font-size: 12px; font-weight: 400; line-height: 1.4; color: #6B7180; }
+  /* 消息行：默认弱化色（empty 说明正文），.error 转红（unreachable 错误正文）；限高 3 行省略。 */
+  .error-text {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #6B7180;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .error-text.error { color: #C7332B; }
+  .recheck-btn {
+    width: 100%;
+    padding: 8px 16px;
+    background: #4A4FD6;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .recheck-btn:disabled { opacity: 0.6; cursor: default; }
+</style>
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <span class="title-accent" aria-hidden="true"></span>
+      <h1 class="title">Lee Sandbox 隔离环境</h1>
+    </header>
+    <section class="card status-card">
+      <span id="status-dot" class="dot"></span>
+      <span id="status-text" class="status-text">正在检测出口 IP…</span>
+    </section>
+    <section class="card ip-card">
+      <div class="label">出口 IP</div>
+      <div id="ip-value" class="ip-value" hidden></div>
+      <div id="timestamp" class="timestamp" hidden></div>
+      <div id="error-text" class="error-text">首次打开时自动检测，请稍候。</div>
+    </section>
+    <button id="recheck-btn" class="recheck-btn" type="button">重新检测</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

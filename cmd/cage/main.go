@@ -66,6 +66,7 @@ lee-sandbox update [--check] [--yes]   Update the installed Lee Sandbox applicat
 lee-sandbox update-tools  Update the tools installed inside the environment
 lee-sandbox install-cli   Install the terminal command for this user
 lee-sandbox desktop       Open the unified Lee Sandbox workbench (desktop launcher)
+lee-sandbox claude-desktop   Launch the isolated Claude Desktop on the host (Code Sandbox model)
 lee-sandbox agent         Discover and use the versioned, JSON-only external Agent interface
 lee-sandbox serve         Run the private localhost control service in the foreground
 lee-sandbox server-entry --json  Issue a private SSH remote connection entry
@@ -652,6 +653,18 @@ func run() int {
 			return fail(err)
 		}
 		return 0
+	}
+	if args[0] == "claude-desktop" {
+		if len(args) != 1 {
+			return fail(errors.New("usage: lee-sandbox claude-desktop"))
+		}
+		return claudeDesktopHostCommand(filepath.Dir(path))
+	}
+	if args[0] == "worker" {
+		// The split SDK spawns this as its execution peer. The grant material
+		// is delivered via CS_WORKER_GRANT and the bridge token on fd 3; the
+		// worker runs the split-sdk-candidate/2 protocol on stdin/stdout.
+		return workerCommand()
 	}
 	if args[0] == "run" {
 		// Resolve the guest workdir from the caller before selecting the VM.

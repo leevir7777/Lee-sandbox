@@ -1,0 +1,42 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "sandbox-browser.png",
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "sandbox-browser.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "🔐 Lee Sandbox 隔离环境 · 安全隔离已开启"
+  },
+  "background": {
+    "service_worker": "isolation-indicator.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "fingerprint-guard.js"
+      ],
+      "match_about_blank": true,
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "description": "Lee Sandbox 隔离状态标识与指纹防护",
+  "host_permissions": [
+    "\u003call_urls\u003e"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy817Qod8/6LhPvNAqQkZ0bQGXvakgNWytuJrEFvInaa4oUH6zxRDPfPmT/NLIPNFKrStjI9Ax/kfx3fq66tSC1HWm5fd2aNkYHmKtOmMjA089l39GHJXBqMVZpI7vTVxsobvgzJd94tz65jkr0DeMBoK8zq8Kjb+1OZ+Fm2A5LJhZH47Cwz8fnxRK1kUL/Nd2+bI0x8RvfjRNacnHVVq0bd0eckjpWsWhkxnWcPjsdgGVx4JvFmLGktaxZ1q5d+n7wJ/2xaFf1I9NA25kXQaHT6zcXFV4fj3HGt2ccQruiEArmF/PEtv1NIrDG8BDXFsSd9tf3IRk1y6Zc2jCy+N8QIDAQAB",
+  "manifest_version": 3,
+  "name": "🔐 Lee Sandbox 隔离环境",
+  "permissions": [
+    "alarms",
+    "storage"
+  ],
+  "version": "2.1.0"
+}

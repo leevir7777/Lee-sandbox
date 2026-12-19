@@ -25,14 +25,14 @@ const legacyManagement = new Set([
 ]);
 
 function showLauncherHelp() {
-  console.log(`Cage npm launcher
+  console.log(`Lee Sandbox npm launcher
   cage claude [args...]  Run Claude Code with the default CLI account.
   cage <name> [args...]  Use a named Claude account for this invocation.
   cage account list      List account numbers, IDs, names and Claude email addresses.
   cage account rename 03 sarah   Name account 03 so you can run cage sarah.
-  cage login             Sign in to Claude in the Cage browser.
+  cage login             Sign in to Claude in the Lee Sandbox browser.
   cage start | up | stop | restart | status   Manage the local environment.
-  cage version           Install or use the native Cage application and print its version.
+  cage version           Install or use the native Lee Sandbox application and print its version.
   cage update --check    Check for a release without installing.
   Installation guide: ${installationGuide}`);
 }
@@ -47,7 +47,7 @@ function fetchOfficial(url, options) {
 }
 
 async function installedVersion(executable) {
-  if (!isAbsolute(executable)) throw new Error('Cage returned an invalid installation path.');
+  if (!isAbsolute(executable)) throw new Error('Lee Sandbox returned an invalid installation path.');
   const { stdout } = await run(executable, ['version'], { timeout: 12000, maxBuffer: 4096, windowsHide: true });
   const version = stdout.trim();
   parseVersion(version);
@@ -77,20 +77,20 @@ async function nativeHelp(adapter) {
 }
 
 function workbenchUpdateRequired(installed) {
-  return new Error(`Cage ${installed} 尚未提供终端更新命令。请通过现有工作台的更新入口升级，再重试。`);
+  return new Error(`Lee Sandbox ${installed} 尚未提供终端更新命令。请通过现有工作台的更新入口升级，再重试。`);
 }
 
 function accountRoutingRequired(installed) {
-  return new Error(`Cage ${installed} 尚未支持按名称选择 Claude 账号。请在 Cage 工作台更新应用，再重试。`);
+  return new Error(`Lee Sandbox ${installed} 尚未支持按名称选择 Claude 账号。请在 Lee Sandbox 工作台更新应用，再重试。`);
 }
 
 async function verifyInstallation(executable, version, existing, update, accounts) {
   const installed = await installedVersion(executable);
   if (existing && compareVersions(installed, version) < 0) {
-    throw new Error(`Cage ${version} or later is required. Complete the native update, then retry.`);
+    throw new Error(`Lee Sandbox ${version} or later is required. Complete the native update, then retry.`);
   }
   if (!existing && installed !== version) {
-    throw new Error(`The installed Cage reports ${installed}; the npm package requested ${version}.`);
+    throw new Error(`The installed Lee Sandbox reports ${installed}; the npm package requested ${version}.`);
   }
   if (update || accounts) {
     const capabilities = await nativeCapabilities(executable, installed);
@@ -154,8 +154,8 @@ export async function nativeCommand(version, adapter, args = [], planFor = makeP
     }
   }
   if (checkOnly) {
-    console.log(installed ? `本机 Cage ${installed} 尚未提供终端更新检查。` : '本机尚未安装原生 Cage。');
-    console.log(`此 npm 包对应 Cage ${version}。安装说明见 ${installationGuide}`);
+    console.log(installed ? `本机 Lee Sandbox ${installed} 尚未提供终端更新检查。` : '本机尚未安装原生 Lee Sandbox。');
+    console.log(`此 npm 包对应 Lee Sandbox ${version}。安装说明见 ${installationGuide}`);
     const plan = await pinnedRelease(options, planFor);
     console.log(`已确认当前平台的官方发行包 ${plan.asset} 可用。`);
     return null;
@@ -167,7 +167,7 @@ export async function nativeCommand(version, adapter, args = [], planFor = makeP
     const executable = await adapter.upgradeExisting(existing, installed, version);
     return verifyInstallation(executable, version, existing, update, accounts);
   }
-  console.error(`Preparing the official Cage ${version} application for ${options.platform}…`);
+  console.error(`Preparing the official Lee Sandbox ${version} application for ${options.platform}…`);
   const plan = await pinnedRelease(options, planFor);
   let directory;
   try {
