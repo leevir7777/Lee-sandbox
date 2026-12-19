@@ -117,7 +117,7 @@ try {
     } finally {
         $env:TEMP = $savedVerifyTemp; $env:TMP = $savedVerifyTmp
     }
-    Invoke-BuildTool $dotnet @('publish', 'desktop/windows/LeeSandbox.Windows.csproj', '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true',
+    Invoke-BuildTool $dotnet @('publish', 'desktop/windows/Cage.Windows.csproj', '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true',
         '-p:EnableWindowsTargeting=true', '-p:PublishSingleFile=true', '-p:RestoreLockedMode=true', "-p:Version=$version", "-p:InformationalVersion=$version", '-o', $app)
     Get-ChildItem -LiteralPath $app -File | Where-Object { $_.Extension -in @('.pdb', '.xml') } | Remove-Item -Force
     Invoke-BuildTool $node @('scripts/bundle-cloud-kit.mjs', $resources)
