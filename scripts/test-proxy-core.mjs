@@ -9,13 +9,13 @@ import { isMainModule } from "./is-main-module.mjs";
 //
 //   node scripts/test-proxy-core.mjs <mihomo> [--lifecycle]
 //
-// Cage only loads the core from beside its own executable, so the tests that
+// LeeSandbox only loads the core from beside its own executable, so the tests that
 // start the real Mihomo skip under a plain `go test`. This builds the test
 // binaries into a temporary folder, puts the core beside them and runs them
 // there. Those tests talk to servers they start on loopback; none needs the
 // internet. A test that still skips for want of the core fails the run.
 //
-// --lifecycle (Linux) also starts and stops the core the way Cage does on a
+// --lifecycle (Linux) also starts and stops the core the way LeeSandbox does on a
 // user's machine, which needs a physical network interface: not a container.
 // It runs the proxy package alone, so it needs no built interface.
 const root = fileURLToPath(new URL("../", import.meta.url));

@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 export const manifestPath = "desktop/native-actions.json";
 export const shells = {
-  macos: { file: "desktop/Cage.swift", start: "switch action {" },
+  macos: { file: "desktop/LeeSandbox.swift", start: "switch action {" },
   windows: { file: "desktop/windows/MainWindow.cs", start: 'switch (request.Text("action"))' },
   linux: { file: "desktop/linux/cage-desktop.c", start: 'const char *name = text_member(request, "action");', end: 'reply_error(reply, "未知原生操作。")' },
 };

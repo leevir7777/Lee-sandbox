@@ -79,7 +79,7 @@ scale_args=(--force-device-scale-factor="$display_scale")
 if command -v xsettingsd >/dev/null; then
   dpi=$(awk -v scale="$display_scale" 'BEGIN {printf "%.0f", scale * 96 * 1024}')
   # Settings that stay as they are when a viewer changes the density.
-  # Cage owns the embedded app's window controls; keep its native buttons hidden.
+  # LeeSandbox owns the embedded app's window controls; keep its native buttons hidden.
   printf 'Gtk/DecorationLayout ":"\n' > "$XDG_RUNTIME_DIR/xsettings.fixed"
   if [ "$display_scale" = 1.5 ]; then
     # Favoring smoothness gives up the app's animations too: while one plays,
@@ -142,7 +142,7 @@ if [[ -s "$XDG_RUNTIME_DIR/account-scope" ]]; then
   if [[ $code =~ ^[a-f0-9]{24}$ ]]; then
     export CLAUDE_CONFIG_DIR="$HOME/.local/share/workbench/claude-accounts/$code/config"
     mkdir -p "$CLAUDE_CONFIG_DIR"
-    # Desktop's Code tab starts the CLI without Cage's launch flags. Link the
+    # Desktop's Code tab starts the CLI without LeeSandbox's launch flags. Link the
     # shared skills and instructions and add shared settings first; a conflict
     # keeps the original files, is logged by this unit and does not block Desktop.
     /usr/local/libexec/claude-account share "$code" >/dev/null || :

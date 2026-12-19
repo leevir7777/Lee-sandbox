@@ -48,7 +48,7 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
         let data = try Data(contentsOf: location)
         guard data.count <= 16384 else { throw CageUpdateError("安装任务过大") }
         plan = try JSONDecoder().decode(CageUpdatePlan.self, from: data)
-        guard CageUpdateProcess.isNativeParent(plan.parentPID, target: URL(fileURLWithPath: plan.target)) else { throw CageUpdateError("安装任务不属于当前 Cage 应用") }
+        guard CageUpdateProcess.isNativeParent(plan.parentPID, target: URL(fileURLWithPath: plan.target)) else { throw CageUpdateError("安装任务不属于当前 Lee Sandbox 应用") }
         let selfURL = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
         let expectedTeam: String
         if plan.unsignedSource {
@@ -59,7 +59,7 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
             guard ownTeam == plan.team else { throw CageUpdateError("安装任务路径或签名不匹配") }
             expectedTeam = ownTeam
         }
-        guard URL(fileURLWithPath: plan.candidate).resolvingSymlinksInPath().path == directory.appendingPathComponent("Cage.app").path,
+        guard URL(fileURLWithPath: plan.candidate).resolvingSymlinksInPath().path == directory.appendingPathComponent("LeeSandbox.app").path,
               plan.backup == directory.appendingPathComponent("previous.app").path,
               plan.resultPath == directory.deletingLastPathComponent().appendingPathComponent("last-result.json").path,
               selfURL.deletingLastPathComponent() == directory else { throw CageUpdateError("安装任务路径或签名不匹配") }
@@ -96,13 +96,13 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
                 if self.plan.requiresCommitReceipt { self.send(["status": "committed"]) }
                 // NSRunningApplication.isTerminated does not refresh reliably in
                 // an accessory helper without KVO; reparenting is kernel-atomic.
-                guard CageUpdateFiles.waitForParentExit(self.plan.parentPID, timeout: 90) else { throw CageUpdateError("Cage 尚未退出，更新未安装") }
+                guard CageUpdateFiles.waitForParentExit(self.plan.parentPID, timeout: 90) else { throw CageUpdateError("Lee Sandbox 尚未退出，更新未安装") }
                 let target = URL(fileURLWithPath: self.plan.target)
                 let windows: CageUpdateLock
                 do { windows = try CageUpdateLock(directory: target) }
                 catch { self.record(success: false, message: error.localizedDescription); self.exitHelper(); return }
                 if CageUpdateProcess.hasOtherWindow(target) {
-                    self.record(success: false, message: "另一个 Cage 工作台仍在运行，原应用已保留。请退出后重试更新。")
+                    self.record(success: false, message: "另一个 Lee Sandbox 工作台仍在运行，原应用已保留。请退出后重试更新。")
                     self.exitHelper(); return
                 }
                 try withExtendedLifetime(windows) { try self.replace() }
@@ -159,7 +159,7 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
         configuration.environment = environment
         NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: plan.target), configuration: configuration) { app, error in
             guard error == nil, let app else { self.recover("新版本未能启动，正在恢复原应用"); return }
-            guard CageUpdateProcess.executable(app.processIdentifier)?.path == URL(fileURLWithPath: self.plan.target).appendingPathComponent("Contents/MacOS/Cage").path else {
+            guard CageUpdateProcess.executable(app.processIdentifier)?.path == URL(fileURLWithPath: self.plan.target).appendingPathComponent("Contents/MacOS/LeeSandbox").path else {
                 self.recover("新版本未从本次安装目录启动，正在恢复原应用"); return
             }
             let monitor = CageUpdateProcessMonitor(pid: app.processIdentifier)
@@ -170,7 +170,7 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
                     if let data = try? Data(contentsOf: acknowledgement), data.count < 1024,
                        let value = try? JSONSerialization.jsonObject(with: data) as? [String: String], value["version"] == self.plan.version {
                         try? FileManager.default.removeItem(at: acknowledgement)
-                        self.record(success: true, message: "Cage 已更新至 \(self.plan.version)")
+                        self.record(success: true, message: "Lee Sandbox 已更新至 \(self.plan.version)")
                         self.cleanSuccessfulTask(); self.exitHelper(); return
                     }
                     Thread.sleep(forTimeInterval: 0.2)
@@ -178,7 +178,7 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
                 DispatchQueue.main.async { _ = app.terminate() }
                 if monitor.waitForExit(timeout: 10) { self.recover("新版本工作台未能就绪，正在恢复原应用") }
                 else {
-                    self.record(success: false, message: "新版本未确认就绪，请退出 Cage 后重试；原应用备份已保留")
+                    self.record(success: false, message: "新版本未确认就绪，请退出 Lee Sandbox 后重试；原应用备份已保留")
                     self.exitHelper()
                 }
             }
@@ -209,14 +209,14 @@ final class CageUpdateInstaller: NSObject, NSApplicationDelegate {
             self.record(success: false, message: message)
             DispatchQueue.main.async {
                 guard canOpen else {
-                    let alert = NSAlert(); alert.messageText = "Cage 更新与自动恢复未完成"; alert.informativeText = message; alert.runModal()
+                    let alert = NSAlert(); alert.messageText = "Lee Sandbox 更新与自动恢复未完成"; alert.informativeText = message; alert.runModal()
                     self.exitHelper(); return
                 }
                 self.installLocks.removeAll()
                 let configuration = NSWorkspace.OpenConfiguration(); configuration.activates = true; configuration.createsNewApplicationInstance = true; configuration.environment = CageProfile.relaunchEnvironment()
                 NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: self.plan.target), configuration: configuration) { app, _ in
                     if app == nil {
-                        let alert = NSAlert(); alert.messageText = "Cage 更新未完成"; alert.informativeText = message; alert.runModal()
+                        let alert = NSAlert(); alert.messageText = "Lee Sandbox 更新未完成"; alert.informativeText = message; alert.runModal()
                     }
                     self.exitHelper()
                 }

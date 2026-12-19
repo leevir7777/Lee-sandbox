@@ -543,7 +543,7 @@ def has_status_line(base):
             settings = json_file(path)
             if not isinstance(settings, dict) or settings.get("allowManagedHooksOnly"):
                 return True
-            # Cage's status line runs the shared command itself (user_status_line),
+            # LeeSandbox's status line runs the shared command itself (user_status_line),
             # so quota readings continue without hiding the user's own line.
             if "statusLine" in settings and not (path == common and user_status_line() is not None):
                 return True
@@ -553,7 +553,7 @@ def has_status_line(base):
 
 
 def user_status_line():
-    """The shared command status line, if any, that Cage's status line delegates to."""
+    """The shared command status line, if any, that LeeSandbox's status line delegates to."""
     try:
         line = json_file(Path.home() / ".claude/settings.json").get("statusLine")
     except (OSError, ValueError, AttributeError):
@@ -604,7 +604,7 @@ def file_digest(path):
 
 
 def read_record(base):
-    """Cage's private bookkeeping for one profile, outside its configuration."""
+    """LeeSandbox's private bookkeeping for one profile, outside its configuration."""
     try:
         record = json_file(base / "shared-settings.json")
     except (ValueError, OSError):
@@ -1590,7 +1590,7 @@ def sync_profile_settings(base, lock_dir, record, plugins_shared, private_market
     previous_pending = record.get("pending")
     # An interrupted earlier run may have written its additions without
     # completing the record. Its intent names the exact file it was about to
-    # publish; only that file proves the additions landed and are Cage's.
+    # publish; only that file proves the additions landed and are LeeSandbox's.
     pending = confirmed_intent(previous_pending, original) or legacy_settings_intent(previous_pending, current, common)
     if common_raw is None:
         # A missing shared file says nothing about which shared values were
@@ -1722,7 +1722,7 @@ def legacy_settings_intent(intent, current, common):
     """An interrupted write's intent from a version that recorded no digest.
 
     Its additions are claimed only where the account still holds exactly the
-    shared value: then Cage most likely wrote them before the upgrade, and
+    shared value: then LeeSandbox most likely wrote them before the upgrade, and
     claiming them lets them follow later shared changes again.
     """
     if not isinstance(intent, dict) or "digest" in intent or not isinstance(current, dict) or not isinstance(common, dict):
@@ -2475,7 +2475,7 @@ def memory_notice(notices, key, own, memory, error=None, merged=False):
 
 
 def shared_project_memory(base, directory, notices=None):
-    """Locate the shared memory of a project, folding in older Cage locations.
+    """Locate the shared memory of a project, folding in older LeeSandbox locations.
 
     Returns (key, memory) or (key, None) when the account's own memory for the
     project could not be merged and stays in use this time.

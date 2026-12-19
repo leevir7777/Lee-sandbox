@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 )
 
-// ImportLegacy consumes only the old Cage-owned logs. Limit reads so an old
+// ImportLegacy consumes only the old LeeSandbox-owned logs. Limit reads so an old
 // unbounded file cannot exhaust memory; omit a partial first line at the tail.
 func (s *Store) ImportLegacy(profile string) error {
 	paths := []string{"control.log", filepath.Join("proxy", "runtime.log"), filepath.Join("proxy", "validation.log"), filepath.Join("state", "setup.log")}

@@ -37,7 +37,7 @@ trap {
     throw $failure
 }
 if ($Operation -eq 'lock-key') {
-    # Must match UpdateInstaller.FolderInstallationMutex, which Cage checks at launch.
+    # Must match UpdateInstaller.FolderInstallationMutex, which LeeSandbox checks at launch.
     $folder = [IO.Path]::GetFullPath($Target)
     if ($folder -ne [IO.Path]::GetPathRoot($folder)) { $folder = $folder.TrimEnd('\') }
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -45,8 +45,8 @@ if ($Operation -eq 'lock-key') {
     [Console]::Out.Write([BitConverter]::ToString($hash).Replace('-', ''))
     exit 0
 }
-$manifestName = 'Cage.install-files.json'
-$identityName = 'Cage.install-id'
+$manifestName = 'LeeSandbox.install-files.json'
+$identityName = 'LeeSandbox.install-id'
 
 function Read-FileManifest([string]$Path) {
     $files = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
@@ -250,7 +250,7 @@ function Move-TopLevel([string]$From, [string]$To, [string[]]$Keep, [switch]$Rem
             try {
                 $names = Program-Names $From
                 $script:blockedEntry = if ($names.Contains($entry.Name)) { 'program' }
-                    elseif ($entry.Name -eq 'Cage-preserved-files') { 'preserved' }
+                    elseif ($entry.Name -eq 'LeeSandbox-preserved-files') { 'preserved' }
                     elseif ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { 'link' }
                     else { 'personal' }
             } catch { $script:blockedEntry = 'unknown' }
@@ -350,7 +350,7 @@ function Confirm-RolledBackInstallation($record, [string]$parent) {
         if ($actual -ne $entry.sha256) { throw ('原安装文件的 SHA-256 不匹配：' + $entry.path) }
         $checked[$entry.path] = $actual
     }
-    foreach ($required in @($identityName, $manifestName, 'Cage.exe', 'Uninstall.exe')) {
+    foreach ($required in @($identityName, $manifestName, 'LeeSandbox.exe', 'Uninstall.exe')) {
         if (!$checked.ContainsKey($required)) { throw ('回执缺少原程序文件：' + $required) }
     }
     $original = Read-FileManifest (Join-Path $Target $manifestName)
@@ -402,7 +402,7 @@ if ($Operation -eq 'prepare') {
     $transfers = [Collections.Generic.List[object]]::new()
     $moves = [Collections.Generic.List[object]]::new()
     $directories = @()
-    $recovery = 'Cage-preserved-files/' + [guid]::NewGuid().ToString('N')
+    $recovery = 'LeeSandbox-preserved-files/' + [guid]::NewGuid().ToString('N')
     $programDirectories = Directory-Paths @($current.Keys)
     if ($Source -and (Test-Path -LiteralPath $Source -PathType Container)) {
         $diagnosticStep = 'scanning_previous_installation'
@@ -424,7 +424,7 @@ if ($Operation -eq 'prepare') {
             # The failed candidate's manifest identifies its program paths, so
             # current personal content can return to its original location.
             if ($legacySnapshot -and $previous.Count -and !$programContent -and !$hasOwnedChildren -and
-                $relative -notin @($manifestName, 'Cage-preserved-files')) {
+                $relative -notin @($manifestName, 'LeeSandbox-preserved-files')) {
                 $oldCopy = Get-Item -LiteralPath (Join-Path $Target $relative) -Force -ErrorAction SilentlyContinue
                 if ($oldCopy) {
                     $oldDestination = Join-Path $Target ($recovery + '/previous/' + $relative)
@@ -509,8 +509,8 @@ if ($Operation -eq 'prepare') {
             throw
         }
     }
-    if ($Operation -eq 'move' -and @($moves | Where-Object { $_.destination.StartsWith('Cage-preserved-files/') }).Count) {
-        Write-Output ('同名修改或旧程序文件已保留在 ' + (Join-Path $Target 'Cage-preserved-files'))
+    if ($Operation -eq 'move' -and @($moves | Where-Object { $_.destination.StartsWith('LeeSandbox-preserved-files/') }).Count) {
+        Write-Output ('同名修改或旧程序文件已保留在 ' + (Join-Path $Target 'LeeSandbox-preserved-files'))
     }
 } elseif ($Operation -eq 'cleanup') {
     $diagnosticStep = 'verifying_previous_file_ownership'
@@ -530,7 +530,7 @@ if ($Operation -eq 'prepare') {
     Remove-EmptyDirectories $Source $transfer.directories
     $retainedBackup = $null
     if (@(Get-ChildItem -LiteralPath $Source -Force).Count) {
-        $recovery = Join-Path $Target ('Cage-preserved-files/late-' + [guid]::NewGuid().ToString('N'))
+        $recovery = Join-Path $Target ('LeeSandbox-preserved-files/late-' + [guid]::NewGuid().ToString('N'))
         $preserved = Split-Path $recovery -Parent
         $createdPreserved = !(Test-Path -LiteralPath $preserved)
         [IO.Directory]::CreateDirectory($preserved) | Out-Null

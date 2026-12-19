@@ -348,7 +348,7 @@ GO
     compiler="$(macos_go_cc "$goarch")"
     [[ -z "${CC:-}" ]] || source='the CC environment variable'
     cat "$probe/build.log" >&2
-    printf 'Go cannot build a minimal cgo program for darwin/%s that imports Foundation, so the Cage backend would fail to compile. cgo uses CC=%s from %s, not xcrun clang, together with CGO_CFLAGS/CGO_LDFLAGS. If CC, CXX or compiler flags come from another toolchain (for example an activated Conda environment), unset them or deactivate it, or set CC to a compiler for this SDK such as CC="$(xcrun --find clang)", then rerun.\n' \
+    printf 'Go cannot build a minimal cgo program for darwin/%s that imports Foundation, so the LeeSandbox backend would fail to compile. cgo uses CC=%s from %s, not xcrun clang, together with CGO_CFLAGS/CGO_LDFLAGS. If CC, CXX or compiler flags come from another toolchain (for example an activated Conda environment), unset them or deactivate it, or set CC to a compiler for this SDK such as CC="$(xcrun --find clang)", then rerun.\n' \
       "$goarch" "$compiler" "$source" >&2
     rm -rf "$probe"
     exit 1

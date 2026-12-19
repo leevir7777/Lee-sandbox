@@ -39,12 +39,12 @@ export async function findInstallation() {
   const directory = await lstat('/usr/lib/lee-sandbox');
   if (!info.isFile() || info.uid !== 0 || (info.mode & 0o022) || !(info.mode & 0o111) ||
       !directory.isDirectory() || directory.uid !== 0 || (directory.mode & 0o022) || await realpath(cli) !== cli) {
-    throw new Error('Check the ownership and permissions of the system Cage installation.');
+    throw new Error('Check the ownership and permissions of the system LeeSandbox installation.');
   }
   const owner = await system('/usr/bin/dpkg-query', ['--search', cli], { capture: true });
   const state = await system('/usr/bin/dpkg-query', ['--show', '--showformat=${db:Status-Status} ${Architecture}', 'lee-sandbox'], { capture: true });
   if (owner !== 'lee-sandbox: ' + cli || state !== 'installed amd64') {
-    throw new Error('The Cage executable does not belong to an installed lee-sandbox amd64 system package.');
+    throw new Error('The LeeSandbox executable does not belong to an installed lee-sandbox amd64 system package.');
   }
   return cli;
 }
@@ -52,7 +52,7 @@ export async function findInstallation() {
 export async function installRelease(plan) {
   const version = plan.release.slice(1);
   parseVersion(version);
-  const name = `Cage-${version}-linux-amd64.deb`;
+  const name = `LeeSandbox-${version}-linux-amd64.deb`;
   const url = `https://github.com/leevir7777/Lee-sandbox/releases/download/v${version}/${name}`;
   if (plan.release !== 'v' + version || plan.asset !== name || plan.url !== url || plan.platform !== 'linux-amd64' ||
       !/^[a-f0-9]{64}$/.test(plan.sha256) || !Number.isSafeInteger(plan.size) || plan.size <= 0 || plan.size > 2 ** 31) {
@@ -81,6 +81,6 @@ export async function installRelease(plan) {
     return await findInstallation();
   } finally {
     // Remove only the unique root-owned directory just returned by mktemp.
-    await system('/usr/bin/rm', ['-rf', '--', stage], asRoot).catch(() => console.error('Cage: could not remove ' + stage));
+    await system('/usr/bin/rm', ['-rf', '--', stage], asRoot).catch(() => console.error('LeeSandbox: could not remove ' + stage));
   }
 }

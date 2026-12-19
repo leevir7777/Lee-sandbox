@@ -75,8 +75,8 @@ func TestNativeUpdateProcess(t *testing.T) {
 
 func TestNativeUpdateTargetsSameInstallation(t *testing.T) {
 	for _, tc := range []struct{ platform, cli, launcher string }{
-		{"darwin", "/test/Cage A.app/Contents/Resources/cage", "/test/Cage A.app/Contents/MacOS/Cage"},
-		{"windows", "/test/Cage A/Resources/Cage.exe", "/test/Cage A/Cage.exe"},
+		{"darwin", "/test/LeeSandbox A.app/Contents/Resources/cage", "/test/LeeSandbox A.app/Contents/MacOS/LeeSandbox"},
+		{"windows", "/test/LeeSandbox A/Resources/Cage.exe", "/test/LeeSandbox A/LeeSandbox.exe"},
 		{"darwin", "/test/bin/cage", ""},
 		{"windows", "/test/bin/cage.exe", ""},
 	} {

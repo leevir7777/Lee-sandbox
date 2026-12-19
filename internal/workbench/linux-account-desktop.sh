@@ -153,7 +153,7 @@ else
   config="$data/claude-accounts/$code/config"
 fi
 mkdir -p "$config"
-# Desktop's Code tab starts the CLI without Cage's launch flags. Link the
+# Desktop's Code tab starts the CLI without LeeSandbox's launch flags. Link the
 # shared skills and instructions and add shared settings first; a conflict
 # keeps the original files, is logged by this unit and does not block Desktop.
 if [[ $code != default ]]; then

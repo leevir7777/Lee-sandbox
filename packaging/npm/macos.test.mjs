@@ -7,18 +7,18 @@ import test from 'node:test';
 import { findInstallation, installRelease, upgradeExisting } from './macos.mjs';
 
 test('a pre-CLI installation is protected before its executable runs', async () => {
-  await assert.rejects(upgradeExisting('/missing/old-installation/cage', '0.2.1', '0.2.2'), /About Cage/);
+  await assert.rejects(upgradeExisting('/missing/old-installation/cage', '0.2.1', '0.2.2'), /About LeeSandbox/);
 });
 
 test('an unverified local app cannot trigger a parallel installation', { skip: process.platform !== 'darwin' }, async t => {
-  if (await lstat('/Applications/Cage.app').catch(() => null)) return t.skip('system-wide Cage can take precedence');
+  if (await lstat('/Applications/LeeSandbox.app').catch(() => null)) return t.skip('system-wide LeeSandbox can take precedence');
   const home = await mkdtemp(join(tmpdir(), 'cage-npm-existing-'));
   const before = { home: process.env.HOME, path: process.env.PATH };
   try {
     process.env.HOME = home;
     process.env.PATH = '/usr/bin:/bin';
-    await mkdir(join(home, 'Applications/Cage.app'), { recursive: true });
-    await assert.rejects(findInstallation(), /existing Cage application could not be verified/);
+    await mkdir(join(home, 'Applications/LeeSandbox.app'), { recursive: true });
+    await assert.rejects(findInstallation(), /existing LeeSandbox application could not be verified/);
   } finally {
     process.env.HOME = before.home;
     process.env.PATH = before.path;
@@ -30,7 +30,7 @@ test('rejects altered disk image before launching a system installer', { skip: p
   const dir = await mkdtemp(join(tmpdir(), 'cage-npm-mac-test-'));
   try {
     const arch = process.arch === 'arm64' ? 'arm64' : 'amd64';
-    const asset = `Cage-0.2.2-macos-${arch}.dmg`;
+    const asset = `LeeSandbox-0.2.2-macos-${arch}.dmg`;
     const plan = { release: 'v0.2.2', asset, platform: 'darwin-' + arch, size: 3, path: join(dir, asset),
       url: 'https://github.com/leevir7777/Lee-sandbox/releases/download/v0.2.2/' + asset,
       sha256: createHash('sha256').update('old').digest('hex') };

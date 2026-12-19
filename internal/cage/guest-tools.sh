@@ -269,7 +269,7 @@ cage_install_tool() (
 cage_install_tool_package() {
   local tool="$1" arch current='' wanted url checksum artifact mirror=''
   arch="$(dpkg --print-architecture)"
-  case "$arch" in arm64|amd64) ;; *) echo 'Cage tool packages support arm64 and amd64.' >&2; exit 1 ;; esac
+  case "$arch" in arm64|amd64) ;; *) echo 'LeeSandbox tool packages support arm64 and amd64.' >&2; exit 1 ;; esac
   case "$tool" in
     gh)
       wanted="$CAGE_GH_VERSION"
@@ -304,10 +304,10 @@ cage_install_tool_package() {
       wanted="$(npm view --registry=https://registry.npmjs.org @anthropic-ai/claude-code@latest version --json </dev/null | jq -er 'select(type == "string") | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))')"
       if command -v claude >/dev/null; then current="$(DISABLE_AUTOUPDATER=1 claude --version | cage_tool_version)" || current=''; fi
       ;;
-    *) echo 'Unknown Cage tool.' >&2; exit 2 ;;
+    *) echo 'Unknown LeeSandbox tool.' >&2; exit 2 ;;
   esac
   if [ -n "$current" ] && dpkg --compare-versions "${current#v}" ge "$wanted"; then
-    # Repair existing Cage npm installs even when no package upgrade is needed.
+    # Repair existing LeeSandbox npm installs even when no package upgrade is needed.
     local claude_package="$HOME/.local/lib/node_modules/@anthropic-ai/claude-code"
     if [ "$tool" = claude ] && [ -d "$claude_package" ] &&
       [[ "$(readlink -f -- "$(command -v claude)")" == "$(cd "$claude_package" && pwd -P)/"* ]]; then

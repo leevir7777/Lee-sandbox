@@ -222,9 +222,9 @@ class CacheMaintenanceTests(unittest.TestCase):
                     care.production({"profile": "../../other-user"})
             with patch.object(care.sys, "platform", "linux"), patch.object(care.os, "geteuid", return_value=0, create=True):
                 linux = care.production({})
-        self.assertEqual(mac[2], self.home / "Library/Application Support/Cage/Browser/Default")
-        self.assertEqual(windows[2], self.home / "AppData/Local/Cage/Browser/Profile/Default")
-        self.assertEqual(windows[4], self.home / "Cage/CLI/0123456789abcdef/accounts")
+        self.assertEqual(mac[2], self.home / "Library/Application Support/LeeSandbox/Browser/Default")
+        self.assertEqual(windows[2], self.home / "AppData/Local/LeeSandbox/Browser/Profile/Default")
+        self.assertEqual(windows[4], self.home / "LeeSandbox/CLI/0123456789abcdef/accounts")
         self.assertEqual(linux[0], Path("/home/cage"))
         self.assertEqual(linux[2], Path("/home/cage-browser/profile/Default"))
         self.assertFalse(self.service.recovery.exists())

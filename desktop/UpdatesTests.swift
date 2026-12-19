@@ -47,9 +47,9 @@ enum UpdatesTests {
         }
         do {
             let bundle = try fixtureBundle("NativeParent")
-            let native = bundle.appendingPathComponent("Contents/MacOS/Cage")
+            let native = bundle.appendingPathComponent("Contents/MacOS/LeeSandbox")
             try FileManager.default.copyItem(at: ownExecutable, to: native)
-            let info = ["CFBundleExecutable":"Cage","CFBundleIdentifier":"io.github.leevir7777.cli-update-qa","CFBundlePackageType":"APPL"]
+            let info = ["CFBundleExecutable":"Lee Sandbox","CFBundleIdentifier":"io.github.leevir7777.cli-update-qa","CFBundlePackageType":"APPL"]
             try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0).write(to: bundle.appendingPathComponent("Contents/Info.plist"))
             _ = try CageUpdateFiles.run(native.path, ["--test-cli-parent", ownExecutable.path, bundle.path])
             for text in ["", "INSTALL", "INSTALL\r\n", "install\n", "YES\n", " INSTALL\n", "INSTALL\n"] {
@@ -167,7 +167,7 @@ enum UpdatesTests {
         try FileManager.default.createSymbolicLink(at: escaped.appendingPathComponent("outside"), withDestinationURL: hashFile)
         try rejects("app symlink escape") { try CageUpdateFiles.validateTree(escaped) }
 
-        let old = root.appendingPathComponent("Cage.app"), next = root.appendingPathComponent("next.app"), backup = root.appendingPathComponent("backup.app")
+        let old = root.appendingPathComponent("LeeSandbox.app"), next = root.appendingPathComponent("next.app"), backup = root.appendingPathComponent("backup.app")
         for location in [old, next, backup] { try CageUpdateFiles.privateDirectory(location) }
         try Data("old".utf8).write(to: old.appendingPathComponent("marker"))
         try Data("old".utf8).write(to: backup.appendingPathComponent("marker"))
@@ -330,20 +330,20 @@ enum UpdatesTests {
         // can upgrade in-place to the pinned official signed release; all other unsigned
         // builds stay on manual update without downloading. Signed bundles keep strict same-team updates.
         do {
-            let homeApps = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications/Cage.app")
-            try expect(CageUpdateFiles.isInstalledApplicationsPath(URL(fileURLWithPath: "/Applications/Cage.app")), "/Applications/Cage.app must be recognized")
-            try expect(CageUpdateFiles.isInstalledApplicationsPath(homeApps), "~/Applications/Cage.app must be recognized")
-            try expect(!CageUpdateFiles.isInstalledApplicationsPath(root.appendingPathComponent("_output/Cage.app")), "local _output build must not be treated as installed")
-            try expect(!CageUpdateFiles.isInstalledApplicationsPath(URL(fileURLWithPath: "/Volumes/Cage/Cage.app")), "DMG volume path must not be treated as installed")
-            try expect(!CageUpdateFiles.isInstalledApplicationsPath(URL(fileURLWithPath: "/Applications/Nested/Cage.app")), "nested directory under /Applications must not be treated as installed")
+            let homeApps = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications/LeeSandbox.app")
+            try expect(CageUpdateFiles.isInstalledApplicationsPath(URL(fileURLWithPath: "/Applications/LeeSandbox.app")), "/Applications/LeeSandbox.app must be recognized")
+            try expect(CageUpdateFiles.isInstalledApplicationsPath(homeApps), "~/Applications/LeeSandbox.app must be recognized")
+            try expect(!CageUpdateFiles.isInstalledApplicationsPath(root.appendingPathComponent("_output/LeeSandbox.app")), "local _output build must not be treated as installed")
+            try expect(!CageUpdateFiles.isInstalledApplicationsPath(URL(fileURLWithPath: "/Volumes/Lee Sandbox/LeeSandbox.app")), "DMG volume path must not be treated as installed")
+            try expect(!CageUpdateFiles.isInstalledApplicationsPath(URL(fileURLWithPath: "/Applications/Nested/LeeSandbox.app")), "nested directory under /Applications must not be treated as installed")
 
             let legacyPlanJSON = Data("""
-            {"version":"0.2.1","team":"WBR2J2NFHN","target":"/Applications/Cage.app","candidate":"/tmp/Cage.app","backup":"/tmp/previous.app","parentPID":1,"resultPath":"/tmp/last-result.json"}
+            {"version":"0.2.1","team":"WBR2J2NFHN","target":"/Applications/LeeSandbox.app","candidate":"/tmp/LeeSandbox.app","backup":"/tmp/previous.app","parentPID":1,"resultPath":"/tmp/last-result.json"}
             """.utf8)
             let legacyPlan = try JSONDecoder().decode(CageUpdatePlan.self, from: legacyPlanJSON)
             try expect(!legacyPlan.unsignedSource, "legacy update plan without unsignedSource must default to false")
             try expect(!legacyPlan.requiresCommitReceipt, "legacy desktop callers do not expect a second helper reply")
-            let upgradePlan = CageUpdatePlan(version: "0.2.1", team: cageOfficialAppleTeamID, target: "/Applications/Cage.app", candidate: "/tmp/Cage.app", backup: "/tmp/previous.app", parentPID: 1, resultPath: "/tmp/last-result.json", unsignedSource: true)
+            let upgradePlan = CageUpdatePlan(version: "0.2.1", team: cageOfficialAppleTeamID, target: "/Applications/LeeSandbox.app", candidate: "/tmp/LeeSandbox.app", backup: "/tmp/previous.app", parentPID: 1, resultPath: "/tmp/last-result.json", unsignedSource: true)
             let roundTripped = try JSONDecoder().decode(CageUpdatePlan.self, from: try JSONEncoder().encode(upgradePlan))
             try expect(roundTripped.unsignedSource, "unsignedSource flag must round-trip through CageUpdatePlan")
 
@@ -352,7 +352,7 @@ enum UpdatesTests {
             try CageUpdateFiles.privateDirectory(validUnsignedResources)
             let validInfo: [String: Any] = [
                 "CFBundleIdentifier": cageUpdateBundleID,
-                "CFBundleExecutable": "Cage",
+                "CFBundleExecutable": "Lee Sandbox",
                 "CageVersion": "0.2.0",
             ]
             try PropertyListSerialization.data(fromPropertyList: validInfo, format: .xml, options: 0).write(to: validUnsigned.appendingPathComponent("Contents/Info.plist"))
@@ -365,7 +365,7 @@ enum UpdatesTests {
             }
             let wrongIDInfo: [String: Any] = [
                 "CFBundleIdentifier": "com.example.fork",
-                "CFBundleExecutable": "Cage",
+                "CFBundleExecutable": "Lee Sandbox",
                 "CageVersion": "0.2.0",
             ]
             try PropertyListSerialization.data(fromPropertyList: wrongIDInfo, format: .xml, options: 0).write(to: validUnsigned.appendingPathComponent("Contents/Info.plist"))

@@ -202,7 +202,7 @@ if ! setup_done base; then
     if ! timeout 15 getent ahostsv4 mirrors.nju.edu.cn >/dev/null &&
        ! timeout 15 getent ahostsv4 mirrors.ustc.edu.cn >/dev/null &&
        ! timeout 15 getent ahostsv4 "$package_host" >/dev/null; then
-      echo 'Guest DNS could not resolve the system download sources. Check Cage Network & Proxy / DNS settings, apply and retry.' >&2
+      echo 'Guest DNS could not resolve the system download sources. Check LeeSandbox Network & Proxy / DNS settings, apply and retry.' >&2
       exit 1
     fi
   fi
@@ -215,7 +215,7 @@ if ! setup_done base; then
     ca-certificates sshfs \
     libssl-dev libreadline-dev zlib1g-dev libyaml-dev libffi-dev
 
-  # Cage's download inactivity monitor needs Python even when an optional
+  # LeeSandbox's download inactivity monitor needs Python even when an optional
   # language preinstall is disabled. Keep standalone agent-vm choices intact.
   if [[ "${CLAUDE_CAGE:-}" == 1 ]]; then
     apt_get install -y --no-install-recommends python3

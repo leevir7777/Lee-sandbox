@@ -23,8 +23,8 @@ cp -a "$build_dir/app/." "$stage/usr/lib/lee-sandbox/"
 # Keep the backend adjacent to Mihomo, with a distinct public command.
 ln -s ../lib/lee-sandbox/cage "$stage/usr/bin/lee-sandbox"
 ln -s ../lib/lee-sandbox/cage-desktop "$stage/usr/bin/cage-desktop"
-install -m 644 packaging/linux/io.github.lee_xeo.Cage.desktop "$stage/usr/share/applications/"
-install -m 644 logo.png "$stage/usr/share/icons/hicolor/512x512/apps/io.github.lee_xeo.Cage.png"
+install -m 644 packaging/linux/io.github.lee_xeo.LeeSandbox.desktop "$stage/usr/share/applications/"
+install -m 644 logo.png "$stage/usr/share/icons/hicolor/512x512/apps/io.github.lee_xeo.LeeSandbox.png"
 install -m 644 docs/linux.md "$stage/usr/share/doc/lee-sandbox/README.md"
 install -m 755 packaging/linux/install-update "$stage/usr/lib/lee-sandbox/install-update"
 install -m 755 packaging/linux/preinst "$stage/DEBIAN/preinst"
@@ -32,7 +32,7 @@ install -m 755 packaging/linux/preinst "$stage/DEBIAN/prerm"
 # dpkg-shlibdeps derives glibc/GTK dependencies from the build distribution.
 # Use Ubuntu 22.04 for releases; a newer build must not claim an older ABI.
 mkdir -p "$stage/debian"
-printf 'Source: lee-sandbox\nSection: devel\nPriority: optional\nMaintainer: Cage contributors <noreply@github.com>\n\nPackage: lee-sandbox\nArchitecture: %s\nDescription: Cage desktop\n' "$arch" > "$stage/debian/control"
+printf 'Source: lee-sandbox\nSection: devel\nPriority: optional\nMaintainer: LeeSandbox contributors <noreply@github.com>\n\nPackage: lee-sandbox\nArchitecture: %s\nDescription: LeeSandbox desktop\n' "$arch" > "$stage/debian/control"
 dependencies=$(cd "$stage" && dpkg-shlibdeps -O usr/lib/lee-sandbox/cage-desktop | sed -n 's/^shlibs:Depends=//p')
 [[ -n "$dependencies" ]] || { echo 'Cannot determine native dependencies.' >&2; exit 1; }
 rm -rf "$stage/debian"
@@ -56,18 +56,18 @@ Installed-Size: $installed_size
 Section: devel
 Priority: optional
 Architecture: $arch
-Maintainer: Cage contributors <noreply@github.com>
+Maintainer: LeeSandbox contributors <noreply@github.com>
 Depends: $dependencies, libwebkit2gtk-4.1-0 (>= 2.40), libglib2.0-bin, ca-certificates, systemd
 Suggests: $vm_packages, openssh-client, iproute2, git
 Recommends: dbus-user-session, fonts-noto-core, fonts-noto-cjk, libnotify-bin, zenity | kdialog
 Homepage: https://github.com/leevir7777/Lee-sandbox
 Description: Isolated coding workspace with a persistent Linux VM
- Cage combines projects, terminals, a browser and an editor in a native
- desktop window. Select a local virtual machine or connect to a Cage server over SSH.
+ LeeSandbox combines projects, terminals, a browser and an editor in a native
+ desktop window. Select a local virtual machine or connect to a LeeSandbox server over SSH.
 EOF
 # Files copied from the Go module cache can be read-only or owner-only.
 chmod -R u+rwX,go+rX,go-w "$stage"
-deb="$output/Cage-$version-linux-$arch.deb"
+deb="$output/LeeSandbox-$version-linux-$arch.deb"
 dpkg-deb --root-owner-group --build "$stage" "$deb"
 core_source="mihomo-$(node scripts/proxy-core.mjs get version)-source.tar.gz"
 cp "$deps_dir/$core_source" "$output/"

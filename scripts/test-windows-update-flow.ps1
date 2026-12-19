@@ -13,7 +13,7 @@ finally { $identity.Dispose() }
 if (!$administrator) { throw 'Use an elevated disposable Windows runner for temporary test certificate trust.' }
 $repository = Split-Path $PSScriptRoot -Parent
 $registration = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox'
-if (Test-Path $registration) { throw 'Use a test account without an installed Cage application.' }
+if (Test-Path $registration) { throw 'Use a test account without an installed LeeSandbox application.' }
 $root = Join-Path ([IO.Path]::GetTempPath()) ('cage-update-flow-' + [guid]::NewGuid().ToString('N'))
 $reportBase = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
 $reportPath = Join-Path $reportBase ('cage-smoke-update-' + [guid]::NewGuid().ToString('N') + '.json')
@@ -119,13 +119,13 @@ function Assert-PreservedData([hashtable]$Personal, [string]$Profile, [string]$T
     }
 }
 function Wait-InstallationIdle {
-    # NSIS may still hold Global\Cage.Installation after the launching process
+    # NSIS may still hold Global\LeeSandbox.Installation after the launching process
     # has exited, while its copied uninstaller finishes.
     $deadline = [DateTime]::UtcNow.AddSeconds(60)
     do {
         $mutex = $null
         try {
-            $mutex = [Threading.Mutex]::OpenExisting('Global\Cage.Installation')
+            $mutex = [Threading.Mutex]::OpenExisting('Global\LeeSandbox.Installation')
         } catch [Threading.WaitHandleCannotBeOpenedException] {
             return
         } finally {
@@ -177,20 +177,20 @@ function Build-Package([string]$Version) {
     Run-Tool 'dotnet' @('publish', (Join-Path $repository 'desktop/windows.update-tests/UpdateFlow.csproj'), '-c', 'Release', '-r', 'win-x64',
         '--self-contained', 'true', '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true',
         "-p:Version=$Version", "-p:InformationalVersion=$Version", '-o', $app)
-    Sign (Join-Path $app 'Cage.exe')
+    Sign (Join-Path $app 'LeeSandbox.exe')
     [IO.Directory]::CreateDirectory((Join-Path $app 'resources')) | Out-Null
-    Copy-Item -LiteralPath (Join-Path $app 'Cage.exe') -Destination (Join-Path $app 'resources/cage.exe')
-    Write-Text (Join-Path $app 'Cage.install-id') 'io.github.leevir7777.lee-sandbox'
+    Copy-Item -LiteralPath (Join-Path $app 'LeeSandbox.exe') -Destination (Join-Path $app 'resources/cage.exe')
+    Write-Text (Join-Path $app 'LeeSandbox.install-id') 'io.github.leevir7777.lee-sandbox'
     Write-Text (Join-Path $app 'version.txt') $Version
-    Write-Text (Join-Path $app 'LICENSE.txt') 'Isolated updater transaction fixture; not a Cage distribution.'
+    Write-Text (Join-Path $app 'LICENSE.txt') 'Isolated updater transaction fixture; not a LeeSandbox distribution.'
     $files = @(Get-ChildItem -LiteralPath $app -File -Recurse | ForEach-Object {
         @{path = [IO.Path]::GetRelativePath($app, $_.FullName).Replace('\','/'); sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
     })
-    @{version = 1; files = $files} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $app 'Cage.install-files.json')
+    @{version = 1; files = $files} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $app 'LeeSandbox.install-files.json')
     $setup = Join-Path $directory 'setup.exe'
     $compiler = (Get-Command makensis.exe -ErrorAction Stop).Source
     Run-Tool $compiler @('/V2', '/INPUTCHARSET', 'UTF8', "/DAPP_DIR=$app", "/DVERSION=$Version", "/DVERSION_NUMERIC=$Version.0",
-        "/DFILE_MANIFEST=$app\Cage.install-files.json", "/DOUTPUT_FILE=$setup", (Join-Path $repository 'packaging/windows/Cage.nsi'))
+        "/DFILE_MANIFEST=$app\LeeSandbox.install-files.json", "/DOUTPUT_FILE=$setup", (Join-Path $repository 'packaging/windows/Cage.nsi'))
     Sign $setup
     return @{setup = $setup; app = $app}
 }
@@ -234,7 +234,7 @@ try {
             Write-Text (Join-Path $profile 'fixture.json') (@{mode = $mode; installer = $installer} | ConvertTo-Json)
             Run-Installer $old.setup $target $initialDiagnostic
             Check ((Read-InstallerDiagnostic $initialDiagnostic).status -eq 'success') 'The initial installer did not record success.'
-            $originalHash = (Get-FileHash -LiteralPath (Join-Path $target 'Cage.exe')).Hash
+            $originalHash = (Get-FileHash -LiteralPath (Join-Path $target 'LeeSandbox.exe')).Hash
             $personal = @{
                 'account.json' = 'existing-account'; 'favorites.json' = 'existing-favorites';
                 'credentials/private.txt' = 'existing-login'; 'config.json' = 'existing-config'
@@ -296,12 +296,12 @@ try {
                 $rejected = $false
             } else {
             if ($mode -eq 'installer-failure') {
-                $holder = Start-Fixture (Join-Path $old.app 'Cage.exe') $profile @('--hold-directory', $target)
+                $holder = Start-Fixture (Join-Path $old.app 'LeeSandbox.exe') $profile @('--hold-directory', $target)
                 $null = Wait-File (Join-Path $profile 'held.json')
             }
             $parent = if ($mode -in @('cli-success','cli-active')) {
                 Start-Fixture (Join-Path $target 'resources/cage.exe') $profile @('--drive-cli')
-            } else { Start-Fixture (Join-Path $target 'Cage.exe') $profile @('--start-update') }
+            } else { Start-Fixture (Join-Path $target 'LeeSandbox.exe') $profile @('--start-update') }
             $rejected = $mode -in @('signature-failure','digest-failure','cli-active')
             if ($mode -eq 'cli-active') {
                 $failure = Wait-File (Join-Path $profile 'parent-failed.json')
@@ -348,13 +348,13 @@ try {
                     $handoff = Wait-File (Join-Path $profile 'cli-handoff.json')
                     Check ($handoff.confirmed -and $handoff.waited) 'The installer ran before the confirmed terminal caller released its installed executable.'
                 }
-                Check ([Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $target 'Cage.exe')).ProductVersion -eq '0.1.8') 'The update did not install the requested version.'
+                Check ([Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $target 'LeeSandbox.exe')).ProductVersion -eq '0.1.8') 'The update did not install the requested version.'
             } elseif (!$rejected) {
                 $reopened = Wait-File (Join-Path $profile 'reopened.json')
                 Check ($reopened.version -eq '0.1.7' -and $reopened.profile -eq $profile) 'The original application did not reopen with its original profile.'
             }
             if (!$success) {
-                Check ((Get-FileHash -LiteralPath (Join-Path $target 'Cage.exe')).Hash -eq $originalHash) 'The failed update did not retain the original program bytes.'
+                Check ((Get-FileHash -LiteralPath (Join-Path $target 'LeeSandbox.exe')).Hash -eq $originalHash) 'The failed update did not retain the original program bytes.'
             }
             $project = if ($mode -eq 'startup-failure') { 'saved by new version' } else { 'original project' }
             Check ((Get-Content -LiteralPath (Join-Path $target 'my-project/work.txt') -Raw) -eq $project) 'Update or rollback lost the latest project contents.'
@@ -384,8 +384,8 @@ try {
                 Assert-PreservedData $personal $profile $target
                 Run-Uninstaller (Join-Path $target 'Uninstall.exe')
                 $deadline = [DateTime]::UtcNow.AddSeconds(120)
-                while ((Test-Path -LiteralPath (Join-Path $target 'Cage.exe')) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 200 }
-                Check (!(Test-Path -LiteralPath (Join-Path $target 'Cage.exe'))) 'Uninstall left the updated program in place.'
+                while ((Test-Path -LiteralPath (Join-Path $target 'LeeSandbox.exe')) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 200 }
+                Check (!(Test-Path -LiteralPath (Join-Path $target 'LeeSandbox.exe'))) 'Uninstall left the updated program in place.'
                 Assert-PreservedData $personal $profile $target
             }
             Check (!(Test-Path -LiteralPath ($target + '.cage-installation.json'))) 'A completed failure left a blocking recovery receipt.'
@@ -429,7 +429,7 @@ try {
                 $owned = Get-Process -Id $pidValue -ErrorAction SilentlyContinue
                 if ($owned) {
                     try {
-                        if ($owned.MainModule.FileName -eq (Join-Path $target 'Cage.exe') -and !$owned.WaitForExit(10000)) { $owned.Kill(); $owned.WaitForExit() }
+                        if ($owned.MainModule.FileName -eq (Join-Path $target 'LeeSandbox.exe') -and !$owned.WaitForExit(10000)) { $owned.Kill(); $owned.WaitForExit() }
                     } finally { $owned.Dispose() }
                 }
             }

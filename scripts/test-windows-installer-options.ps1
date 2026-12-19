@@ -27,7 +27,7 @@ Function .onInit
   StrCpy $StartMenuShortcuts "1"
   Call ParseCageInstallOptions
   StrCpy $INSTDIR "fallback"
-  !insertmacro PreferWritableInstallParent "${PREFERRED}\" "${PREFERRED}\Cage"
+  !insertmacro PreferWritableInstallParent "${PREFERRED}\" "${PREFERRED}\LeeSandbox"
   FileOpen $0 "${REPORT}.directory" w
   FileWrite $0 "$INSTDIR|$CageStageError"
   FileClose $0
@@ -53,15 +53,15 @@ SectionEnd
             }
         } finally { $process.Dispose() }
     }
-    Check-InstallerOptions '/S /UPDATE /DESKTOPSHORTCUT=0 /STARTMENUSHORTCUT=1 /DIAGNOSTICS="D:\Test Folder\report.json" /D=D:\Cage Builds\Cage' 0 '^D:\\Cage Builds\\Cage\|0\|1\|1\|D:\\Test Folder\\report\.json\|$'
+    Check-InstallerOptions '/S /UPDATE /DESKTOPSHORTCUT=0 /STARTMENUSHORTCUT=1 /DIAGNOSTICS="D:\Test Folder\report.json" /D=D:\LeeSandbox Builds\LeeSandbox' 0 '^D:\\LeeSandbox Builds\\LeeSandbox\|0\|1\|1\|D:\\Test Folder\\report\.json\|$'
     Check-InstallerOptions '/S /STARTMENUSHORTCUT=0 /DESKTOPSHORTCUT=1' 0 '^\|1\|0\|0\|\|$'
-    Check-InstallerOptions '/S /UPDATE /D=D:\Cage /DESKTOPSHORTCUT=0 /STARTMENUSHORTCUT=0' 2 '/D= must be the last option'
-    Check-InstallerOptions '/S /D=D:\Cage /D=D:\Other' 2 '/D= must be the last option'
-    Check-InstallerOptions '/S /D="D:\Cage Builds\Cage"' 2 '/D= must be the last option'
-    Check-InstallerOptions '/S "/D=D:\Cage Builds\Cage"' 2 '/D= must be the last option'
-    Check-InstallerOptions '/S /D=Cage' 2 '/D= must be the last option'
-    Check-InstallerOptions '/S /DESKTOPSHORTCUT=00 /D=D:\Cage' 2 'DESKTOPSHORTCUT must be 0 or 1'
-    if ((Get-Content -LiteralPath "$report.directory" -Raw) -ne ((Join-Path $preferred 'Cage') + '|')) { throw 'Writable preferred drive was skipped.' }
+    Check-InstallerOptions '/S /UPDATE /D=D:\LeeSandbox /DESKTOPSHORTCUT=0 /STARTMENUSHORTCUT=0' 2 '/D= must be the last option'
+    Check-InstallerOptions '/S /D=D:\LeeSandbox /D=D:\Other' 2 '/D= must be the last option'
+    Check-InstallerOptions '/S /D="D:\LeeSandbox Builds\LeeSandbox"' 2 '/D= must be the last option'
+    Check-InstallerOptions '/S "/D=D:\LeeSandbox Builds\LeeSandbox"' 2 '/D= must be the last option'
+    Check-InstallerOptions '/S /D=LeeSandbox' 2 '/D= must be the last option'
+    Check-InstallerOptions '/S /DESKTOPSHORTCUT=00 /D=D:\LeeSandbox' 2 'DESKTOPSHORTCUT must be 0 or 1'
+    if ((Get-Content -LiteralPath "$report.directory" -Raw) -ne ((Join-Path $preferred 'LeeSandbox') + '|')) { throw 'Writable preferred drive was skipped.' }
     if (Get-ChildItem -LiteralPath $preferred -Force) { throw 'Default-directory probe left a file or directory behind.' }
 
     # Isolate each denied operation in this fixture. The installer must report

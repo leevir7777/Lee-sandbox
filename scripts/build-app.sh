@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ "$(uname -s)" != Darwin ]]; then echo 'Cage.app must be built on macOS.' >&2; exit 1; fi
+if [[ "$(uname -s)" != Darwin ]]; then echo 'LeeSandbox.app must be built on macOS.' >&2; exit 1; fi
 case "${1:-}" in ''|--install|--intel-macos-test) ;; *) echo 'Usage: scripts/build-app.sh [--install|--intel-macos-test]' >&2; exit 2 ;; esac
 # The Swift launcher targets uname -m; build the Go backend (and so the guest
 # architecture it selects) for the same machine, not a stale go env GOARCH (#1492).
@@ -11,11 +11,11 @@ case "$(uname -m)" in
   *) printf 'Unsupported Mac architecture: %s\n' "$(uname -m)" >&2; exit 1 ;;
 esac
 bundle_id=io.github.leevir7777.lee-sandbox
-app_name=Cage
+app_name=LeeSandbox
 if [[ "${1:-}" == --intel-macos-test ]]; then
   [[ $(uname -m) == x86_64 ]] || { echo 'Intel test packages require an Intel Mac.' >&2; exit 2; }
   bundle_id+=.intel-macos-test
-  app_name='Cage Intel'
+  app_name='LeeSandbox Intel'
 fi
 build_output="${CAGE_BUILD_OUTPUT:-$PWD/_output/$app_name.app}"
 if [[ "$build_output" != /*.app ]]; then echo 'CAGE_BUILD_OUTPUT must be an absolute .app path.' >&2; exit 2; fi
@@ -23,16 +23,16 @@ check_destination() {
   local target="$1"
   [[ ! -e "$target" ]] && return 0
   if [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$target/Contents/Info.plist" 2>/dev/null)" != "$bundle_id" ]]; then
-    echo 'Build destination is not a Cage application.' >&2; exit 1
+    echo 'Build destination is not a LeeSandbox application.' >&2; exit 1
   fi
   if ! codesign --verify --deep --strict "$target"; then
-    echo '现有 Cage 应用包含修改内容或无法验证完整性，已保留。请将个人文件移出应用包，或选择新的构建目录后重试。' >&2
+    echo '现有 LeeSandbox 应用包含修改内容或无法验证完整性，已保留。请将个人文件移出应用包，或选择新的构建目录后重试。' >&2
     exit 1
   fi
   local running_pids
-  running_pids="$(/usr/sbin/lsof -n -P -a -d txt -t -- "$target/Contents/MacOS/Cage" "$target/Contents/Resources/cage" 2>/dev/null || true)"
+  running_pids="$(/usr/sbin/lsof -n -P -a -d txt -t -- "$target/Contents/MacOS/LeeSandbox" "$target/Contents/Resources/cage" 2>/dev/null || true)"
   if [[ -n "$running_pids" ]]; then
-    echo 'Cage is running from this destination. Quit it before replacing the App.' >&2; exit 1
+    echo 'LeeSandbox is running from this destination. Quit it before replacing the App.' >&2; exit 1
   fi
 }
 app_destination="$build_output"
@@ -41,7 +41,7 @@ if [[ "${1:-}" == --install ]]; then
   # dependencies when it could not open on this Mac.
   host_version="$(sw_vers -productVersion 2>/dev/null || true)"
   if [[ ! "$host_version" =~ ^([0-9]+)(\.[0-9]+)*$ ]] || (( BASH_REMATCH[1] < 14 )); then
-    printf 'Cage requires macOS 14.0 or later; this Mac runs %s. Run scripts/build-app.sh without --install to only build the App.\n' "${host_version:-an unknown version}" >&2
+    printf 'LeeSandbox requires macOS 14.0 or later; this Mac runs %s. Run scripts/build-app.sh without --install to only build the App.\n' "${host_version:-an unknown version}" >&2
     exit 1
   fi
   app_destination="$HOME/Applications/$app_name.app"
@@ -123,17 +123,17 @@ cleanup_stages() {
   fi
 }
 trap cleanup_stages EXIT
-bundle="$build_stage/Cage.app"
+bundle="$build_stage/LeeSandbox.app"
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
-xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} -import-objc-header desktop/ProcessBridge.h -O -target "$(uname -m)-apple-macosx14.0" -parse-as-library -framework Cocoa -framework WebKit -framework Security -framework LocalAuthentication -framework UserNotifications desktop/Cage.swift desktop/InterfaceLanguage.swift desktop/MacKeyboard.swift desktop/NativeInput.swift desktop/SharedClipboard.swift desktop/Updates.swift desktop/AccountDevice.swift -o "$bundle/Contents/MacOS/Cage"
-xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} -import-objc-header desktop/ProcessBridge.h -O -target "$(uname -m)-apple-macosx14.0" -parse-as-library -framework Cocoa -framework Security desktop/Updates.swift desktop/UpdateInstaller.swift -o "$bundle/Contents/Resources/CageUpdateInstaller"
+xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} -import-objc-header desktop/ProcessBridge.h -O -target "$(uname -m)-apple-macosx14.0" -parse-as-library -framework Cocoa -framework WebKit -framework Security -framework LocalAuthentication -framework UserNotifications desktop/LeeSandbox.swift desktop/InterfaceLanguage.swift desktop/MacKeyboard.swift desktop/NativeInput.swift desktop/SharedClipboard.swift desktop/Updates.swift desktop/AccountDevice.swift -o "$bundle/Contents/MacOS/LeeSandbox"
+xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} -import-objc-header desktop/ProcessBridge.h -O -target "$(uname -m)-apple-macosx14.0" -parse-as-library -framework Cocoa -framework Security desktop/Updates.swift desktop/UpdateInstaller.swift -o "$bundle/Contents/Resources/LeeSandboxUpdateInstaller"
 cp _output/bin/cage "$bundle/Contents/Resources/cage"
 if [[ "$(uname -m)" == x86_64 ]]; then
   bash scripts/build-intel-macos-runtime.sh "$bundle/Contents/Resources/intel-macos"
 fi
 node scripts/bundle-cloud-kit.mjs "$bundle/Contents/Resources"
 cp _output/proxy-core/mihomo "$bundle/Contents/Resources/mihomo"
-for executable in "$bundle/Contents/MacOS/Cage" "$bundle/Contents/Resources/CageUpdateInstaller" "$bundle/Contents/Resources/cage" "$bundle/Contents/Resources/mihomo"; do
+for executable in "$bundle/Contents/MacOS/LeeSandbox" "$bundle/Contents/Resources/LeeSandboxUpdateInstaller" "$bundle/Contents/Resources/cage" "$bundle/Contents/Resources/mihomo"; do
   minimum="$(otool -l "$executable" | awk '$1 == "minos" {print $2}')"
   if [[ -z "$minimum" ]] || ! awk -v version="$minimum" 'BEGIN {split(version,v,"."); exit !(v[1] < 14 || (v[1] == 14 && v[2] == 0 && v[3]+0 == 0))}'; then
     printf 'Unsupported deployment target %s in %s (expected macOS 14.0 or earlier).\n' "$minimum" "$executable" >&2
@@ -146,7 +146,7 @@ node scripts/collect-app-licenses.mjs "$bundle/Contents/Resources/licenses"
 # 先编译再运行图标生成器：仅装 Command Line Tools 时，Swift 解释器的 JIT 可能解析不到 AppKit 符号（#687）
 xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} desktop/Icon.swift -o "$build_stage/cage-icon"
 "$build_stage/cage-icon" logo.png _output/Cage.iconset
-iconutil -c icns _output/Cage.iconset -o "$bundle/Contents/Resources/Cage.icns"
+iconutil -c icns _output/Cage.iconset -o "$bundle/Contents/Resources/LeeSandbox.icns"
 cat > "$bundle/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -157,13 +157,13 @@ cat > "$bundle/Contents/Info.plist" <<PLIST
 <key>CFBundleVersion</key><string>$build_version</string>
 <key>CFBundleShortVersionString</key><string>$short_version</string>
 <key>CageVersion</key><string>$version</string>
-<key>CFBundleExecutable</key><string>Cage</string>
-<key>CFBundleIconFile</key><string>Cage</string>
+<key>CFBundleExecutable</key><string>LeeSandbox</string>
+<key>CFBundleIconFile</key><string>LeeSandbox</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSLocalNetworkUsageDescription</key><string>$app_name uses the local network to connect to proxy servers you configure on your network.</string>
-<key>NSMicrophoneUsageDescription</key><string>Cage only uses your microphone when an application inside the environment requests audio input.</string>
+<key>NSMicrophoneUsageDescription</key><string>LeeSandbox only uses your microphone when an application inside the environment requests audio input.</string>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict></plist>
 PLIST
@@ -182,15 +182,15 @@ else
   account_signing+=(--entitlements packaging/macos/cage-app.entitlements)
 fi
 "${sign[@]}" "$bundle/Contents/Resources/mihomo"
-"${sign[@]}" "$bundle/Contents/Resources/CageUpdateInstaller"
-"${account_signing[@]}" "$bundle/Contents/MacOS/Cage"
+"${sign[@]}" "$bundle/Contents/Resources/LeeSandboxUpdateInstaller"
+"${account_signing[@]}" "$bundle/Contents/MacOS/LeeSandbox"
 "${account_signing[@]}" "$bundle"
 codesign --verify --deep --strict --verbose=2 "$bundle"
 # Verify a candidate on the destination volume before moving the current App.
 mkdir -p "$(dirname "$app_destination")"
-publish_stage="$(mktemp -d "$(dirname "$app_destination")/.Cage-publish.XXXXXX")"
-ditto "$bundle" "$publish_stage/Cage.app"
-if ! codesign --verify --deep --strict --verbose=2 "$publish_stage/Cage.app"; then
+publish_stage="$(mktemp -d "$(dirname "$app_destination")/.LeeSandbox-publish.XXXXXX")"
+ditto "$bundle" "$publish_stage/LeeSandbox.app"
+if ! codesign --verify --deep --strict --verbose=2 "$publish_stage/LeeSandbox.app"; then
   echo 'Could not verify the copied application. If the output is in a synced folder, set CAGE_BUILD_OUTPUT to a local .app path or use --install.' >&2
   exit 1
 fi
@@ -199,9 +199,9 @@ check_destination "$app_destination"
 # if another build published to the same destination in the meantime.
 rename_app() { node -e 'require("node:fs").renameSync(process.argv[1], process.argv[2])' "$1" "$2"; }
 if [[ -e "$app_destination" ]]; then rename_app "$app_destination" "$publish_stage/previous.app"; fi
-if rename_app "$publish_stage/Cage.app" "$app_destination"; then
+if rename_app "$publish_stage/LeeSandbox.app" "$app_destination"; then
   if ! codesign --verify --deep --strict --verbose=2 "$app_destination"; then
-    rename_app "$app_destination" "$publish_stage/Cage.app"
+    rename_app "$app_destination" "$publish_stage/LeeSandbox.app"
     if [[ -d "$publish_stage/previous.app" ]]; then rename_app "$publish_stage/previous.app" "$app_destination"; fi
     exit 1
   fi

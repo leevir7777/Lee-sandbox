@@ -70,7 +70,7 @@ func TestInstallTerminalCommandReplacesLinkToRemovedApp(t *testing.T) {
 		t.Fatal(err)
 	}
 	link := filepath.Join(bin, "cage")
-	if err := os.Symlink(filepath.Join(home, "removed", "Cage.app", "Contents", "Resources", "cage"), link); err != nil {
+	if err := os.Symlink(filepath.Join(home, "removed", "LeeSandbox.app", "Contents", "Resources", "cage"), link); err != nil {
 		t.Fatal(err)
 	}
 	if code := installTerminalCommand(); code != 0 {

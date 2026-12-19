@@ -72,7 +72,7 @@ internal static class AppUpdaterTests
                     () => throw new Exception("unexpected restart"), publisher, null, canUpgradeUnsigned);
                 if (invalidPackage)
                 {
-                    var archive = Path.Combine(AppUpdater.Root, "download-test", "Cage-setup.exe");
+                    var archive = Path.Combine(AppUpdater.Root, "download-test", "LeeSandbox-setup.exe");
                     Directory.CreateDirectory(Path.GetDirectoryName(archive)!);
                     File.WriteAllText(archive, "damaged");
                     var plan = new InstallPlan(archive, "unused", "99.0.0", "fixture-publisher", root, 1, 2, Guid.NewGuid().ToString());
@@ -102,7 +102,7 @@ internal static class AppUpdaterTests
             }
 
             // On Windows exercise the real WinVerifyTrust path with this unsigned executable.
-            // Without Cage.install-id in AppContext.BaseDirectory, default unsigned upgrade is disabled.
+            // Without LeeSandbox.install-id in AppContext.BaseDirectory, default unsigned upgrade is disabled.
             Func<string>? unsigned = OperatingSystem.IsWindows() ? null : () => throw new IOException("unsigned fixture");
             foreach (var operation in new[] { "check", "install" })
             {

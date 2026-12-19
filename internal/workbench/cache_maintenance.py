@@ -446,16 +446,16 @@ def production(request):
     else:
         home = Path.home()
         if system == "macos":
-            browser = home / "Library/Application Support/Cage/Browser/Default"
+            browser = home / "Library/Application Support/LeeSandbox/Browser/Default"
             desktop = home / "Library/Application Support/Claude"
             accounts = data_root(home) / "claude-accounts"
         else:
             profile = request.get("profile", "")
             if not re.fullmatch(r"[0-9a-f]{16}", profile):
                 raise Refused("invalid_profile")
-            browser = Path(os.environ.get("LOCALAPPDATA", str(home / "AppData/Local"))) / "Cage/Browser/Profile/Default"
+            browser = Path(os.environ.get("LOCALAPPDATA", str(home / "AppData/Local"))) / "LeeSandbox/Browser/Profile/Default"
             desktop = Path(os.environ.get("APPDATA", str(home / "AppData/Roaming"))) / "Claude"
-            accounts = home / "Cage/CLI" / profile / "accounts"
+            accounts = home / "LeeSandbox/CLI" / profile / "accounts"
     return Maintenance(home, system, browser, desktop, accounts)
 
 

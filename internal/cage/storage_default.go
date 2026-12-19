@@ -42,11 +42,11 @@ func windowsApplicationDataDirectory(app, platform string) string {
 	if platform != "windows" {
 		return ""
 	}
-	marker, err := os.ReadFile(filepath.Join(app, "Cage.install-id"))
+	marker, err := os.ReadFile(filepath.Join(app, "LeeSandbox.install-id"))
 	if err != nil || string(marker) != "io.github.leevir7777.lee-sandbox" {
 		return ""
 	}
-	if info, err := os.Stat(filepath.Join(app, "Cage.exe")); err != nil || !info.Mode().IsRegular() {
+	if info, err := os.Stat(filepath.Join(app, "LeeSandbox.exe")); err != nil || !info.Mode().IsRegular() {
 		return ""
 	}
 	return filepath.Join(app, "CageData")

@@ -30,7 +30,7 @@ cleanup() {
     fi
   fi
   if [[ -f "$keychain" ]]; then security delete-keychain "$keychain" || failed=1; fi
-  rm -f "$state/certificate.p12" "$state/notary.p8" "$state/Cage.provisionprofile"
+  rm -f "$state/certificate.p12" "$state/notary.p8" "$state/LeeSandbox.provisionprofile"
   # Retain only cleanup state if Security.framework needs the workflow's
   # always() step to retry restoring the search list or deleting the keychain.
   if [[ "$failed" == 0 ]]; then rm -rf "$state"; fi
@@ -101,13 +101,13 @@ done < <(security find-identity -v -p codesigning "$keychain")
 [[ -n "$identity" ]] || { echo 'The requested Developer ID Application identity is not present in the temporary keychain.' >&2; exit 1; }
 
 export CAGE_SIGNING_IDENTITY="$identity"
-export CAGE_NOTARY_PROFILE=Cage-CI
+export CAGE_NOTARY_PROFILE=LeeSandbox-CI
 export CAGE_NOTARY_KEYCHAIN="$keychain"
 xcrun notarytool store-credentials "$CAGE_NOTARY_PROFILE" --keychain "$keychain" \
   --key "$notary_key" --key-id "$CAGE_MACOS_NOTARY_KEY_ID" --issuer "$CAGE_MACOS_NOTARY_ISSUER_ID"
 unset CAGE_PROVISIONING_PROFILE CAGE_BUILD_OUTPUT
 if [[ -n "${CAGE_MACOS_PROVISIONING_PROFILE_BASE64:-}" ]]; then
-  export CAGE_PROVISIONING_PROFILE="$CAGE_MACOS_SIGNING_STATE/Cage.provisionprofile"
+  export CAGE_PROVISIONING_PROFILE="$CAGE_MACOS_SIGNING_STATE/LeeSandbox.provisionprofile"
   printf '%s' "$CAGE_MACOS_PROVISIONING_PROFILE_BASE64" | base64 --decode > "$CAGE_PROVISIONING_PROFILE"
 fi
 rm -f "$certificate" "$notary_key"

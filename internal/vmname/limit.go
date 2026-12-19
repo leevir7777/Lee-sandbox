@@ -7,7 +7,7 @@ import (
 )
 
 // HomeLimit fits the longest Lima socket in this profile's UNIX socket path.
-// A Cage-managed storage link keeps the original logical home after migration.
+// A LeeSandbox-managed storage link keeps the original logical home after migration.
 func HomeLimit(home string, logical bool) Limit {
 	real, rest := home, ""
 	for !logical {

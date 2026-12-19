@@ -138,7 +138,7 @@ func TestProfileLimaHomeStorageLinks(t *testing.T) {
 		t.Fatalf("Lima without a matching logical home: %q, %v; want %q", got, err, physical)
 	}
 
-	// A Cage-managed link keeps the resolved profile prefix, even through an
+	// A LeeSandbox-managed link keeps the resolved profile prefix, even through an
 	// alias and even though the physical destination would exceed the limit.
 	id := strings.Repeat("a", 32)
 	if err := os.WriteFile(filepath.Join(target, storageMarker), []byte(id), 0600); err != nil {

@@ -16,7 +16,7 @@ internal static class UpdateRecovery
         {
             if (File.Exists(target + ".cage-installation.json") || !Directory.Exists(target) || !Directory.Exists(backup)) return false;
             UpdatePolicy.PlainPath(target); UpdatePolicy.PlainPath(backup);
-            if (!File.Exists(Path.Combine(backup, "Cage.exe")) || !File.Exists(Path.Combine(backup, "Cage.install-id"))) return false;
+            if (!File.Exists(Path.Combine(backup, "LeeSandbox.exe")) || !File.Exists(Path.Combine(backup, "LeeSandbox.install-id"))) return false;
             foreach (var source in Directory.EnumerateFiles(backup, "*", SearchOption.AllDirectories))
             {
                 var installed = Path.Combine(target, Path.GetRelativePath(backup, source));
@@ -47,7 +47,7 @@ internal static class UpdateRecovery
     // matched; other Cage installations keep running.
     public static async Task<bool> StopInstalledApps(string target)
     {
-        var launcher = Path.Combine(target, "Cage.exe");
+        var launcher = Path.Combine(target, "LeeSandbox.exe");
         var stopped = false;
         foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(launcher)))
             using (process)

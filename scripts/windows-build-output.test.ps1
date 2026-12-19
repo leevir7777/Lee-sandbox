@@ -7,7 +7,7 @@ $output = Join-Path $root 'out'
 [IO.Directory]::CreateDirectory("$app/resources") | Out-Null
 try {
     [IO.Directory]::CreateDirectory($output) | Out-Null
-    [IO.File]::WriteAllText("$output/Cage.install-id", 'io.github.leevir7777.lee-sandbox')
+    [IO.File]::WriteAllText("$output/LeeSandbox.install-id", 'io.github.leevir7777.lee-sandbox')
     [IO.File]::WriteAllText("$output/original", 'old')
     [IO.File]::WriteAllText("$app/resources/keep", 'new')
     [IO.File]::WriteAllText("$app/first", 'new')
@@ -31,7 +31,7 @@ try {
         # Open without FileShare.Delete, just like the exiting workbench.
         $lock = [IO.File]::Open("$app/locked", 'Open', 'Read', 'Read')
         try {
-            [IO.File]::WriteAllText("$app/Cage.exe", 'fixture')
+            [IO.File]::WriteAllText("$app/LeeSandbox.exe", 'fixture')
             [IO.File]::WriteAllText("$app/resources/cage.exe", 'fixture')
             Wait-WindowsWorkbenchFiles $app
             Assert-Rollback $app

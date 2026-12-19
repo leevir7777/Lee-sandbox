@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 case "${CAGE_CORE_ARCH:-$(uname -m)}" in
   arm64) platform=darwin-arm64 ;;
   x86_64|amd64) platform=darwin-amd64 ;;
-  *) echo 'Unsupported Cage proxy-core architecture' >&2; exit 1 ;;
+  *) echo 'Unsupported LeeSandbox proxy-core architecture' >&2; exit 1 ;;
 esac
 version=$(node scripts/proxy-core.mjs get version)
 pinned_asset=$(node scripts/proxy-core.mjs get asset "$platform")
@@ -42,7 +42,7 @@ EOF
   mv "$directory/LICENSE.part" "$directory/LICENSE"
 fi
 cat > "$directory/NOTICE" <<EOF
-Mihomo $version, distributed as a separate executable by Cage.
+Mihomo $version, distributed as a separate executable by LeeSandbox.
 Upstream: https://github.com/MetaCubeX/mihomo
 Source for this unmodified binary: $source_url
 License: GPL-3.0. See LICENSE.

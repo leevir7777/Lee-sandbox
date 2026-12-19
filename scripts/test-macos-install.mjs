@@ -10,7 +10,7 @@ import { seed, verify } from "./personal-data-fixture.mjs";
 
 const source = process.argv[2];
 if (process.platform !== "darwin" || !source || !path.isAbsolute(source) || !source.endsWith(".app")) {
-  throw new Error("Usage on macOS: node scripts/test-macos-install.mjs /absolute/path/to/Cage.app");
+  throw new Error("Usage on macOS: node scripts/test-macos-install.mjs /absolute/path/to/LeeSandbox.app");
 }
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.CAGE_PLAYWRIGHT_MODULE || "playwright");
@@ -20,7 +20,7 @@ const manifest = path.join(root, "personal-data.json");
 // The 12 preservation fixtures contain marker bytes. Use a separate valid profile for login.
 const profile = path.join(root, "runtime-profile");
 const env = { ...process.env, HOME: qaHome, CLAUDE_CAGE_CONFIG: path.join(profile, "config.json") };
-const installed = path.join(qaHome, "Applications", "Cage.app");
+const installed = path.join(qaHome, "Applications", "LeeSandbox.app");
 const mount = path.join(root, "mount");
 const image = path.join(root, "manual-install.dmg");
 const stage = path.join(root, "volume");
@@ -37,20 +37,20 @@ try {
   await fs.mkdir(path.dirname(installed), { recursive: true });
   await fs.mkdir(stage);
   await fs.mkdir(mount);
-  run("ditto", [source, path.join(stage, "Cage.app")]);
-  run("bash", [path.join(import.meta.dirname, "create-macos-dmg.sh"), stage, "-volname", "Cage-Isolated-QA", image]);
+  run("ditto", [source, path.join(stage, "LeeSandbox.app")]);
+  run("bash", [path.join(import.meta.dirname, "create-macos-dmg.sh"), stage, "-volname", "LeeSandbox-Isolated-QA", image]);
   run("hdiutil", ["attach", "-nobrowse", "-readonly", "-mountpoint", mount, image]);
   mounted = true;
   const cloudKit = "Contents/Resources/cloud-linux-amd64.tar";
   assert.equal(
-    await hash(path.join(mount, "Cage.app", cloudKit)),
+    await hash(path.join(mount, "LeeSandbox.app", cloudKit)),
     (await fs.readFile(path.join(source, cloudKit + ".sha256"), "utf8")).trim(),
     "the mounted DMG must contain the complete cloud deployment kit",
   );
   const result = {
     dmg_sha256: await hash(image),
     backend_sha256: await hash(path.join(source, "Contents/Resources/cage")),
-    launcher_sha256: await hash(path.join(source, "Contents/MacOS/Cage")),
+    launcher_sha256: await hash(path.join(source, "Contents/MacOS/LeeSandbox")),
   };
 
   if (evidence) await fs.mkdir(evidence, { recursive: true });
@@ -58,7 +58,7 @@ try {
   let savedAccountHash;
   for (const phase of ["install", "reinstall"]) {
     if (phase === "reinstall") await fs.rm(installed, { recursive: true });
-    run("ditto", [path.join(mount, "Cage.app"), installed]);
+    run("ditto", [path.join(mount, "LeeSandbox.app"), installed]);
     if (savedAccountHash) assert.equal(await hash(path.join(profile, "account.json")), savedAccountHash, "reinstall changed the account file");
     run("codesign", ["--verify", "--deep", "--strict", installed]);
     assert.equal(await hash(path.join(installed, "Contents/Resources/cage")), result.backend_sha256);
@@ -72,7 +72,7 @@ try {
     try {
       await page.goto(entry.url);
       if (phase === "install") {
-        await page.getByRole("heading", { name: "注册 Cage 账户", exact: true }).waitFor();
+        await page.getByRole("heading", { name: "注册 LeeSandbox 账户", exact: true }).waitFor();
         await page.getByRole("checkbox", { name: /^记住我/ }).uncheck();
         await page.getByLabel("用户名", { exact: true }).fill(username);
         await page.getByLabel("设置密码", { exact: true }).fill(password);
@@ -83,12 +83,12 @@ try {
         assert.ok(recoveryKey.trim(), "new accounts must receive a recovery key");
         await fs.writeFile(path.join(root, "recovery-key.txt"), recoveryKey, { mode: 0o600 });
         await page.getByRole("checkbox", { name: "我已安全保存完整恢复密钥", exact: true }).check();
-        await page.getByRole("button", { name: "继续使用 Cage", exact: true }).click();
+        await page.getByRole("button", { name: "继续使用 LeeSandbox", exact: true }).click();
       } else {
         await page.getByLabel("账户密码", { exact: true }).fill(password);
-        await page.getByRole("button", { name: "解锁 Cage", exact: true }).click();
+        await page.getByRole("button", { name: "解锁 LeeSandbox", exact: true }).click();
       }
-      await page.getByRole("heading", { name: "为 Cage 准备独立环境", exact: true }).waitFor();
+      await page.getByRole("heading", { name: "为 LeeSandbox 准备独立环境", exact: true }).waitFor();
       assert.equal(await page.getByRole("navigation", { name: "主导航" }).count(), 0, "workbench must remain hidden before initialization");
       if (evidence) await page.screenshot({ animations: "disabled", path: path.join(evidence, `${phase}-initialization.png`) });
       await page.getByRole("button", { name: "下一步：配置代理", exact: true }).click();
@@ -96,7 +96,7 @@ try {
       assert.ok(await page.getByRole("button", { name: "开始安装", exact: true }).isDisabled(), "a fresh profile must require a proxy before installing");
       // Do not start a VM or configure real network credentials in package-preservation QA.
       await page.getByRole("button", { name: "上一步", exact: true }).click();
-      await page.getByRole("heading", { name: "为 Cage 准备独立环境", exact: true }).waitFor();
+      await page.getByRole("heading", { name: "为 LeeSandbox 准备独立环境", exact: true }).waitFor();
       const account = await page.evaluate(async () => {
         const context = await (await fetch("/api/client/context")).json();
         return (await fetch("/api/account", { headers: { "X-Cage-Connection": context.connection_id } })).json();

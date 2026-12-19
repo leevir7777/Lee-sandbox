@@ -23,7 +23,7 @@ async function openSettingsTarget(cdp, url, timeout = settingsReadTimeout) {
 }
 
 // Read settings in a background blank page in the user profile, excluded from
-// Cage's tab strip. Keep the network probe in its own user context.
+// LeeSandbox's tab strip. Keep the network probe in its own user context.
 async function readBrowserSettings(cdp, exclusions, expectedTimezone, device) {
   const url = `about:blank#settings-${randomUUID()}`;
   // Target events can arrive before the createTarget reply.

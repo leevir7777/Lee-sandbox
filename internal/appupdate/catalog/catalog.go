@@ -39,16 +39,16 @@ type Candidate struct {
 func archiveName(version, goos, goarch string) (string, error) {
 	switch {
 	case goos == "darwin" && goarch == "arm64":
-		return "Cage-" + version + "-macos-arm64.dmg", nil
+		return "LeeSandbox-" + version + "-macos-arm64.dmg", nil
 	case goos == "darwin" && goarch == "amd64":
-		return "Cage-" + version + "-macos-amd64.dmg", nil
+		return "LeeSandbox-" + version + "-macos-amd64.dmg", nil
 	case goos == "windows" && goarch == "amd64":
-		return "Cage-" + version + "-windows-amd64-setup.exe", nil
+		return "LeeSandbox-" + version + "-windows-amd64-setup.exe", nil
 	// Linux uses the Debian package manager to install this asset.
 	case goos == "linux" && goarch == "amd64":
-		return "Cage-" + version + "-linux-amd64.deb", nil
+		return "LeeSandbox-" + version + "-linux-amd64.deb", nil
 	case goos == "android" && goarch == "arm64":
-		return "Cage-" + version + "-android-arm64.apk", nil
+		return "LeeSandbox-" + version + "-android-arm64.apk", nil
 	default:
 		return "", errors.New("此平台尚无 Lee Sandbox 应用内更新发行包")
 	}

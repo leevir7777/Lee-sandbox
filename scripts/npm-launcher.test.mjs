@@ -22,7 +22,7 @@ test('compatible native install is reused offline and legacy commands remain unt
   await native('0.3.0');
   assert.equal(await nativeCommand('0.2.2', adapter, ['version'], noNetwork), cli);
   await native('0.2.1');
-  await assert.rejects(nativeCommand('0.2.1', adapter, ['version'], noNetwork), /requires Cage 0\.2\.2/);
+  await assert.rejects(nativeCommand('0.2.1', adapter, ['version'], noNetwork), /requires LeeSandbox 0\.2\.2/);
   adapter.upgradeExisting = async (_cli, old, required) => {
     assert.equal(old, '0.2.1'); assert.equal(required, '0.2.2');
     return cli;
@@ -76,7 +76,7 @@ test('npm handles read-only commands and forwards private arguments only to nati
   for (const command of ['claude', 'sarah', 'status']) {
     await writeFile(join(dir, command), trace(command) + 'console.log(JSON.stringify(process.argv.slice(2)))');
   }
-  const asset = 'Cage-0.3.0-' + ({ darwin: 'macos-' + (process.arch === 'arm64' ? 'arm64' : 'amd64') + '.dmg', linux: 'linux-amd64.deb', win32: 'windows-amd64-setup.exe' })[process.platform];
+  const asset = 'LeeSandbox-0.3.0-' + ({ darwin: 'macos-' + (process.arch === 'arm64' ? 'arm64' : 'amd64') + '.dmg', linux: 'linux-amd64.deb', win32: 'windows-amd64-setup.exe' })[process.platform];
   const distribution = 'https://github.com/leevir7777/Lee-sandbox/releases/download/v0.3.0/';
   const preload = join(dir, 'release.mjs');
   await writeFile(preload, `
@@ -187,8 +187,8 @@ test('npm handles read-only commands and forwards private arguments only to nati
 
 test('Debian installation rejects a different URL or asset before authorization', async () => {
   const plan = {
-    release: 'v0.2.2', platform: 'linux-amd64', asset: 'Cage-0.2.2-linux-amd64.deb',
-    url: 'https://github.com/leevir7777/Lee-sandbox/releases/download/v0.2.2/Cage-0.2.2-linux-amd64.deb',
+    release: 'v0.2.2', platform: 'linux-amd64', asset: 'LeeSandbox-0.2.2-linux-amd64.deb',
+    url: 'https://github.com/leevir7777/Lee-sandbox/releases/download/v0.2.2/LeeSandbox-0.2.2-linux-amd64.deb',
     size: 100, sha256: 'a'.repeat(64),
   };
   for (const change of [{ url: 'file:///tmp/example.deb' }, { asset: 'other.deb' }, { size: 2 ** 31 + 1 }, { sha256: 'bad' }]) {

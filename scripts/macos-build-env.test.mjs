@@ -972,6 +972,6 @@ test("build-app.sh --install stops before building when ~/Applications is not wr
   });
   assert.equal(res.status, 1, res.stderr);
   assert.match(res.stderr, /Cannot write to .*\/Applications/);
-  assert.match(res.stderr, /CAGE_BUILD_OUTPUT="\/Applications\/Cage\.app" bash scripts\/build-app\.sh/);
+  assert.match(res.stderr, /CAGE_BUILD_OUTPUT="\/Applications\/LeeSandbox\.app" bash scripts\/build-app\.sh/);
   assert.equal(calls, "");
 });

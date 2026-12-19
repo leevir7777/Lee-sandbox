@@ -18,7 +18,7 @@ document.head.append(style);
 // alone is not a cross-browser clipboard target.
 const pasteTarget = document.createElement('textarea');
 pasteTarget.id = 'cage-native-paste';
-pasteTarget.setAttribute('aria-label', 'Cage 原生粘贴接收区');
+pasteTarget.setAttribute('aria-label', 'LeeSandbox 原生粘贴接收区');
 pasteTarget.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px';
 document.body.append(pasteTarget);
 const status = document.getElementById('cage-clipboard-status');
@@ -83,7 +83,7 @@ function copy(key = 'c') {
 }
 function paste(text) {
     if (!connected()) return;
-    console.debug("Cage paste accepted", ++pasteSequence);
+    console.debug("LeeSandbox paste accepted", ++pasteSequence);
     pendingPastes++;
     const done = UI.rfb.cagePasteText(text);
     UI.rfb.focus();

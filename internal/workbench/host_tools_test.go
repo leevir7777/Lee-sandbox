@@ -448,7 +448,7 @@ func TestMarketFloatingViewFloorRejectsUpdateBeforeDownload(t *testing.T) {
 		Version:     "0.2.0",
 		Kind:        hostbridge.KindGuest,
 		Permissions: []string{},
-		Engines:     &hostbridge.Engines{Cage: ">=0.2.0"},
+		Engines:     &hostbridge.Engines{LeeSandbox: ">=0.2.0"},
 		Contributes: &hostbridge.Contributes{
 			Views: []hostbridge.View{{
 				ID:           "status",

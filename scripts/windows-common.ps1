@@ -14,21 +14,21 @@ function Assert-NoCageDataInBuildOutput {
 
     $dataPath = Join-Path $Directory 'CageData'
     if (Test-Path -LiteralPath $dataPath) {
-        throw "Build output contains CageData user data at '$dataPath'. Choose a separate -OutputDirectory or move the storage using Cage Settings."
+        throw "Build output contains CageData user data at '$dataPath'. Choose a separate -OutputDirectory or move the storage using LeeSandbox Settings."
     }
 }
 
 function Publish-WindowsBuild {
     param([Parameter(Mandatory)][string]$Candidate, [Parameter(Mandatory)][string]$OutputDirectory)
 
-    # Cage may have initialized storage in the old build while this build was running.
+    # LeeSandbox may have initialized storage in the old build while this build was running.
     Assert-NoCageDataInBuildOutput $OutputDirectory
     [IO.Directory]::CreateDirectory((Split-Path $OutputDirectory -Parent)) | Out-Null
     $previousOutput = $null
     if (Test-Path -LiteralPath $OutputDirectory) {
-        $marker = Join-Path $OutputDirectory 'Cage.install-id'
+        $marker = Join-Path $OutputDirectory 'LeeSandbox.install-id'
         if (-not (Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw) -ne 'io.github.leevir7777.lee-sandbox') {
-            throw 'Output directory exists and is not a Cage build.'
+            throw 'Output directory exists and is not a LeeSandbox build.'
         }
         $previousOutput = $OutputDirectory + '.previous-' + [guid]::NewGuid().ToString('N')
         [IO.Directory]::Move($OutputDirectory, $previousOutput)
@@ -57,7 +57,7 @@ function Get-WindowsWorkbenchTestBase {
     param([switch]$WorkbenchProfile)
     if ($env:RUNNER_TEMP) { return [IO.Path]::GetFullPath($env:RUNNER_TEMP) }
     if ($WorkbenchProfile) {
-        # The smoke profile includes project storage, which Cage rejects inside AppData.
+        # The smoke profile includes project storage, which LeeSandbox rejects inside AppData.
         return Join-Path (Split-Path $PSScriptRoot -Parent) '_output/workbench-smoke'
     }
     return [IO.Path]::GetTempPath()
@@ -101,12 +101,12 @@ function Assert-WindowsWorkbenchTestBase {
             throw 'The workbench smoke test directory resolves inside AppData or another private configuration directory. Set RUNNER_TEMP to a writable local directory outside it, such as D:\CageBuildTemp.'
         }
     }
-    # Cage rejects private records that are not owned by the current user, and
+    # LeeSandbox rejects private records that are not owned by the current user, and
     # FAT-family volumes store no owner or ACL, so the workbench never starts
     # and acceptance only ends at its timeout.
     $fileSystem = Get-WindowsBuildFileSystem $path
     if ($fileSystem -in @('exFAT', 'FAT', 'FAT32')) {
-        throw "The workbench smoke test directory is on a $fileSystem volume, which cannot keep the owner and permissions Cage requires for its private files. Set RUNNER_TEMP to a writable local directory on an NTFS volume outside AppData, such as C:\CageBuildTemp."
+        throw "The workbench smoke test directory is on a $fileSystem volume, which cannot keep the owner and permissions LeeSandbox requires for its private files. Set RUNNER_TEMP to a writable local directory on an NTFS volume outside AppData, such as C:\CageBuildTemp."
     }
 }
 
@@ -209,10 +209,10 @@ function Get-WindowsWorkbenchStorageError {
     param([string]$Profile)
     if (-not $Profile) { return }
     # Only include the fixed sharing errors in public build diagnostics.
-    $storageErrors = @('请选择具体项目，不要共享主目录、Cage 配置或包含配置的上级目录',
+    $storageErrors = @('请选择具体项目，不要共享主目录、LeeSandbox 配置或包含配置的上级目录',
         '请选择项目根目录，不要共享 Git 等版本控制元数据目录',
-        'Cage 配置、环境存储及备份不能共享',
-        'Cage 配置、环境存储、迁移备份及其上级目录不能共享给虚拟机')
+        'LeeSandbox 配置、环境存储及备份不能共享',
+        'LeeSandbox 配置、环境存储、迁移备份及其上级目录不能共享给虚拟机')
     foreach ($relative in @('logs/events.jsonl', 'desktop-entry/logs/events.jsonl')) {
         $log = Join-Path $Profile $relative
         foreach ($line in (Get-Content -LiteralPath $log -Tail 64 -ErrorAction SilentlyContinue)) {
@@ -237,15 +237,15 @@ function Assert-WindowsWorkbenchReport {
     param([int]$ExitCode, [string]$Report, [string]$ControllerProfile)
     $reportFile = Get-Item -LiteralPath $Report -ErrorAction SilentlyContinue
     if ($reportFile -isnot [IO.FileInfo]) {
-        Stop-WindowsWorkbenchAcceptance "Cage workbench acceptance failed ($ExitCode). No smoke report: $Report" $ControllerProfile
+        Stop-WindowsWorkbenchAcceptance "LeeSandbox workbench acceptance failed ($ExitCode). No smoke report: $Report" $ControllerProfile
     }
     if ($reportFile.Length -gt 65536) {
-        Stop-WindowsWorkbenchAcceptance "Cage smoke report exceeds the bounded diagnostic size: $Report" $ControllerProfile
+        Stop-WindowsWorkbenchAcceptance "LeeSandbox smoke report exceeds the bounded diagnostic size: $Report" $ControllerProfile
     }
     try { $result = Get-Content -LiteralPath $Report -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate }
     catch { $result = $null }
     if ($result -isnot [System.Collections.IDictionary]) {
-        Stop-WindowsWorkbenchAcceptance "Cage workbench acceptance failed ($ExitCode). Invalid smoke report: $Report" $ControllerProfile
+        Stop-WindowsWorkbenchAcceptance "LeeSandbox workbench acceptance failed ($ExitCode). Invalid smoke report: $Report" $ControllerProfile
     }
     $failed = $ExitCode -ne 0 -or $result['success'] -ne $true -or $result['nativeBridgeReady'] -ne $true
     $safe = @{ phase = ConvertTo-SmokeSafeText $result['phase']; nativeStatus = ConvertTo-SmokeSafeText $result['nativeStatus']; jsErrors = @() }
@@ -271,14 +271,14 @@ function Assert-WindowsWorkbenchReport {
     }
     # Log only these already-bounded fields, even when the process failed. Do
     # not print launch entries, page URLs, account data or the raw report.
-    Write-Host ('Cage smoke diagnostic: ' + ($safe | ConvertTo-Json -Depth 6 -Compress))
+    Write-Host ('LeeSandbox smoke diagnostic: ' + ($safe | ConvertTo-Json -Depth 6 -Compress))
     if ($failed) {
         $reason = $safe['controllerError'] ?? $safe.nativeStatus
         $hint = ''
         if ($safe.nativeStatus -match '(?i)0x80070578') {
             $hint = ' 0x80070578 表示无法创建工作台窗口，常见于会话 0（SSH / 服务）等非交互会话；工作台自检需要已登录用户的交互式桌面。参见 docs/windows.md#windows-源码构建。'
         }
-        throw "Cage workbench/bridge acceptance failed ($ExitCode), phase $($safe.phase): $reason. Diagnostics: $Report$hint"
+        throw "LeeSandbox workbench/bridge acceptance failed ($ExitCode), phase $($safe.phase): $reason. Diagnostics: $Report$hint"
     }
 }
 
@@ -287,7 +287,7 @@ function Wait-WindowsWorkbenchFiles {
     # The log relay can outlive the controller's profile lock. Wait for the
     # isolated build's executable images to be released before moving them.
     $deadline = [DateTime]::UtcNow.AddSeconds(20)
-    foreach ($relative in @('Cage.exe', 'resources/cage.exe')) {
+    foreach ($relative in @('LeeSandbox.exe', 'resources/cage.exe')) {
         $file = Join-Path $AppDirectory $relative
         while ($true) {
             try {
@@ -311,7 +311,7 @@ function Assert-WindowsWorkbench {
     New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
     $report = Join-Path $testRoot 'smoke.json'
     $profile = Join-Path $testRoot 'profile'
-    $start = [Diagnostics.ProcessStartInfo]::new((Join-Path $AppDirectory 'Cage.exe'))
+    $start = [Diagnostics.ProcessStartInfo]::new((Join-Path $AppDirectory 'LeeSandbox.exe'))
     $start.UseShellExecute = $false
     $start.WorkingDirectory = $AppDirectory
     $start.Environment['CLAUDE_CAGE_CONFIG'] = Join-Path $profile 'config.json'
@@ -321,7 +321,7 @@ function Assert-WindowsWorkbench {
     $passed = $false
     try {
         if (-not $window.WaitForExit(180000)) {
-            Stop-WindowsWorkbenchAcceptance "Cage workbench acceptance timed out. Diagnostics retained at $testRoot" $profile
+            Stop-WindowsWorkbenchAcceptance "LeeSandbox workbench acceptance timed out. Diagnostics retained at $testRoot" $profile
         }
         Assert-WindowsWorkbenchReport -ExitCode $window.ExitCode -Report $report -ControllerProfile $profile
         Wait-WindowsWorkbenchFiles -AppDirectory $AppDirectory
@@ -780,7 +780,7 @@ function Publish-WindowsQemuRuntime {
         $marker = Get-Item -LiteralPath (Join-Path $Directory 'cage-build.json') -ErrorAction SilentlyContinue
         if (-not $ManagedCache -and -not $empty -and
             ($marker -isnot [IO.FileInfo] -or ($marker.Attributes -band [IO.FileAttributes]::ReparsePoint))) {
-            throw "Choose an empty directory or an existing Cage QEMU build output: $Directory"
+            throw "Choose an empty directory or an existing LeeSandbox QEMU build output: $Directory"
         }
         $removePrevious = $empty -or (Test-WindowsQemuBuildManifest $Directory)
         $previous = "$Directory.previous-$([guid]::NewGuid().ToString('N'))"
@@ -901,7 +901,7 @@ function Sign-CageFile {
         } finally { if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force } }
     } else {
         Invoke-BuildTool $SignTool @('sign', '/sha1', $env:CAGE_WINDOWS_CERT_SHA1, '/fd', 'SHA256',
-            '/tr', 'http://timestamp.digicert.com', '/td', 'SHA256', '/d', 'Cage', $Path)
+            '/tr', 'http://timestamp.digicert.com', '/td', 'SHA256', '/d', 'LeeSandbox', $Path)
         Invoke-BuildTool $SignTool @('verify', '/pa', '/all', $Path)
     }
 }

@@ -515,7 +515,7 @@ def view(config, session_id, path=None):
     if state.get("blocked"):
         notice = "这台主机的 Claude Code 管理策略关闭了 Channels，请由主机管理员处理。"
     elif state.get("policy_unavailable"):
-        notice = "Cage 默认环境的通道配置未能更新，请在电脑更新环境组件。"
+        notice = "LeeSandbox 默认环境的通道配置未能更新，请在电脑更新环境组件。"
     return {"cli_id": session_id, "config": str(config), "connection": "" if external else connection, "external_running": external, "native_ccs_unverified": bool(state.get("native_ccs_unverified")),
             "workspace": workspace or state.get("workspace", ""), "title": title or queued_title or "Claude Code",
             "updated_at": modified, "turns": turns, "running": running, "paused": status == "paused", "active": bool(managed and (state.get("busy") or state.get("approvals"))), "channel_ready": bool(channel), "can_send": bool(channel and not state.get("resume_task")), "has_history": has_history, "history_truncated": shortened,
@@ -786,7 +786,7 @@ def migrate_cage_policy():
             return
     except (OSError, ValueError):
         return False
-    # Upgrade only the exact policy shipped by Cage. An administrator's
+    # Upgrade only the exact policy shipped by LeeSandbox. An administrator's
     # explicit settings, including channelsEnabled=false, take precedence.
     migration = '''import json, pathlib, tempfile, os
 p = pathlib.Path('/etc/claude-code/managed-settings.json')
@@ -940,7 +940,7 @@ def prepare_account_switch(request):
     sid = identifier(request["cli_id"])
     switch_id = identifier(request["switch_id"])
     config = Path(request["config"]).resolve()
-    # A session found in an account's history but never opened through Cage has
+    # A session found in an account's history but never opened through LeeSandbox has
     # no channel. It may still be continued by another account once no process
     # owns it; the source account need not be signed in to read its history.
     connection = identifier(request["connection"]) if request["connection"] else ""

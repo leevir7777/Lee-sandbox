@@ -113,10 +113,10 @@ internal static class UpdateInstaller
             // Also release an inherited install-directory lock when this helper
             // is invoked by a launcher that did not choose a safe directory.
             Directory.SetCurrentDirectory(AppUpdater.Root);
-            if (File.ReadAllText(Path.Combine(plan.Target, "Cage.install-id")).Trim() != "io.github.leevir7777.lee-sandbox")
+            if (File.ReadAllText(Path.Combine(plan.Target, "LeeSandbox.install-id")).Trim() != "io.github.leevir7777.lee-sandbox")
                 throw new IOException("请先使用 Cage 安装程序安装应用，再自动更新");
             UpdateRecovery.EnsureNoPendingTransaction(plan.Target);
-            var original = Path.Combine(plan.Target, "Cage.exe");
+            var original = Path.Combine(plan.Target, "LeeSandbox.exe");
             string targetPublisher;
             if (plan.UnsignedSource)
             {
@@ -194,7 +194,7 @@ internal static class UpdateInstaller
                 registrationIncomplete = InstallerExit.PublishedWithIncompleteRegistration(installer.ExitCode);
                 if (installer.ExitCode != 0 && !registrationIncomplete)
                     throw new IOException($"Windows 安装程序未完成安装（退出码 {installer.ExitCode}）" +
-                        InstallerFailureDetail(installerDiagnostics ?? Path.Combine(Path.GetTempPath(), "Cage-setup-diagnostics.json"), installerLaunched));
+                        InstallerFailureDetail(installerDiagnostics ?? Path.Combine(Path.GetTempPath(), "LeeSandbox-setup-diagnostics.json"), installerLaunched));
             }
             EnsureInstallationComplete(plan.Target);
             Authenticode.SamePublisher(original, targetPublisher);
@@ -259,12 +259,12 @@ internal static class UpdateInstaller
                     EnsureInstallationComplete(plan.Target);
                     if (UpdateRecovery.OriginalIntact(plan.Target, backup))
                     {
-                        if (!plan.UnsignedSource) Authenticode.SamePublisher(Path.Combine(plan.Target, "Cage.exe"), plan.Publisher);
+                        if (!plan.UnsignedSource) Authenticode.SamePublisher(Path.Combine(plan.Target, "LeeSandbox.exe"), plan.Publisher);
                         Result(false, "更新未完成，原应用已保留：" + detail);
                         UpdateRecovery.CleanupDirectory(backup); backup = null;
                         // The restored App refuses to start while the transaction lock exists.
                         installationLock.Dispose(); transaction?.Dispose(); transaction = null;
-                        Process.Start(new ProcessStartInfo(Path.Combine(plan.Target, "Cage.exe")) { UseShellExecute = false, WorkingDirectory = plan.Target });
+                        Process.Start(new ProcessStartInfo(Path.Combine(plan.Target, "LeeSandbox.exe")) { UseShellExecute = false, WorkingDirectory = plan.Target });
                         return 1;
                     }
                     if (!installerStarted) throw new IOException("原应用在安装前发生变化，备份已保留，请核对安装目录后重试。");
@@ -304,7 +304,7 @@ internal static class UpdateInstaller
                     UpdateRecovery.CleanupDirectory(backup); backup = null;
                     Result(false, "更新未完成，已恢复原应用：" + detail);
                     installationLock.Dispose(); transaction?.Dispose(); transaction = null;
-                    Process.Start(new ProcessStartInfo(Path.Combine(plan.Target, "Cage.exe")) { UseShellExecute = false, WorkingDirectory = plan.Target });
+                    Process.Start(new ProcessStartInfo(Path.Combine(plan.Target, "LeeSandbox.exe")) { UseShellExecute = false, WorkingDirectory = plan.Target });
                     return 1;
                 }
                 catch (Exception recovery)
@@ -339,7 +339,7 @@ internal static class UpdateInstaller
     // The images Cage.nsi's ProbeApplicationStopped/CheckStopped probe before
     // replacing an installation, relative to the installation folder.
     internal static readonly string[] ProbedApplicationFiles =
-        ["Cage.exe", @"resources\cage.exe", @"resources\mihomo.exe", @"resources\runtime\qemu\qemu-system-x86_64.exe"];
+        ["LeeSandbox.exe", @"resources\cage.exe", @"resources\mihomo.exe", @"resources\runtime\qemu\qemu-system-x86_64.exe"];
 
     // NSIS stops with application_file_in_use when an exclusive open of one of
     // those images fails, at checking_destination or rechecking_running_application.
@@ -441,7 +441,7 @@ internal static class UpdateInstaller
             throw new InvalidDataException("更新备份目录位于程序目录内，无法安全备份。请使用完整安装包手动更新。");
         UpdatePolicy.PlainPath(source); UpdatePolicy.PlainPath(target); Directory.CreateDirectory(target);
         HashSet<string>? owned = null;
-        var manifest = Path.Combine(source, "Cage.install-files.json");
+        var manifest = Path.Combine(source, "LeeSandbox.install-files.json");
         if (File.Exists(manifest) && (File.GetAttributes(manifest) & FileAttributes.ReparsePoint) == 0)
         {
             try
@@ -459,7 +459,7 @@ internal static class UpdateInstaller
                             throw new JsonException("Invalid installation file record");
                         paths.Add(path);
                     }
-                    if (paths.Count > 0) { paths.Add("Cage.install-files.json"); owned = paths; }
+                    if (paths.Count > 0) { paths.Add("LeeSandbox.install-files.json"); owned = paths; }
                 }
             }
             catch (Exception error) when (error is IOException or JsonException or InvalidOperationException or KeyNotFoundException or FormatException) { }

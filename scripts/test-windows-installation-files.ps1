@@ -35,14 +35,14 @@ function Remove-TestTree([string]$Path) {
     }
 }
 function App([string]$Path, [string]$Version) {
-    Write-File (Join-Path $Path 'Cage.install-id') 'io.github.leevir7777.lee-sandbox'
+    Write-File (Join-Path $Path 'LeeSandbox.install-id') 'io.github.leevir7777.lee-sandbox'
     Write-File (Join-Path $Path 'program.txt') $Version
     Write-File (Join-Path $Path 'resources/customizable.txt') ('default-' + $Version)
     Write-File (Join-Path $Path 'Uninstall.exe') ('uninstaller-' + $Version)
     $files = @(Get-ChildItem -LiteralPath $Path -File -Recurse | ForEach-Object {
         @{path = $_.FullName.Substring($Path.TrimEnd('\','/').Length + 1).Replace('\', '/'); sha256 = (Get-FileHash $_.FullName).Hash.ToLowerInvariant()}
     })
-    @{version = 1; files = $files} | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $Path 'Cage.install-files.json')
+    @{version = 1; files = $files} | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $Path 'LeeSandbox.install-files.json')
 }
 function Invoke-Helper([string[]]$Arguments, [int]$Expected = 0, [switch]$WithoutFileHash) {
     $entry = $helper
@@ -76,9 +76,9 @@ function Commit([string]$Old, [string]$Stage, [string]$Receipt) {
 function Test-InstallerTransaction {
     if (!$windows -or $PSVersionTable.PSVersion.Major -lt 7) { throw 'The optional NSIS fixture requires PowerShell 7 on a disposable Windows user.' }
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox'
-    $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Cage.lnk'
-    $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Cage'
-    if ((Test-Path $key) -or (Test-Path -LiteralPath $desktop) -or (Test-Path -LiteralPath $menu)) { throw 'The NSIS fixture refuses an existing Cage registration or shortcuts.' }
+    $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'LeeSandbox.lnk'
+    $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'LeeSandbox'
+    if ((Test-Path $key) -or (Test-Path -LiteralPath $desktop) -or (Test-Path -LiteralPath $menu)) { throw 'The NSIS fixture refuses an existing LeeSandbox registration or shortcuts.' }
     $runtime = $false
     foreach ($hive in @([Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryHive]::CurrentUser)) {
         $base = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive, [Microsoft.Win32.RegistryView]::Registry32)
@@ -91,11 +91,11 @@ function Test-InstallerTransaction {
     $setup = Join-Path $scenario 'fixture-setup.exe'
     $reportBase = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
     $report = Join-Path $reportBase ('cage-smoke-installation-fixture-' + [guid]::NewGuid().ToString('N') + '.json')
-    Write-File (Join-Path $app 'LICENSE.txt') 'Compile-only text payload; no Cage application or VM.'
-    Write-File (Join-Path $app 'Cage.exe') 'fixture launcher'
+    Write-File (Join-Path $app 'LICENSE.txt') 'Compile-only text payload; no LeeSandbox application or VM.'
+    Write-File (Join-Path $app 'LeeSandbox.exe') 'fixture launcher'
     App $app 'fixture'
     $version = (Get-Content (Join-Path $PSScriptRoot '../VERSION') -Raw).Trim()
-    & (Get-Command makensis.exe -ErrorAction Stop).Source /V2 /INPUTCHARSET UTF8 "/DAPP_DIR=$app" "/DVERSION=$version" "/DVERSION_NUMERIC=$(($version -split '-')[0]).0" "/DFILE_MANIFEST=$app\Cage.install-files.json" "/DOUTPUT_FILE=$setup" (Join-Path $PSScriptRoot '../packaging/windows/Cage.nsi')
+    & (Get-Command makensis.exe -ErrorAction Stop).Source /V2 /INPUTCHARSET UTF8 "/DAPP_DIR=$app" "/DVERSION=$version" "/DVERSION_NUMERIC=$(($version -split '-')[0]).0" "/DFILE_MANIFEST=$app\LeeSandbox.install-files.json" "/DOUTPUT_FILE=$setup" (Join-Path $PSScriptRoot '../packaging/windows/Cage.nsi')
     if ($LASTEXITCODE -ne 0) { throw 'The production NSIS fixture did not compile.' }
     function Run-Fixture([string]$Executable, [string[]]$Arguments) {
         $process = Start-Process -FilePath $Executable -ArgumentList $Arguments -WorkingDirectory $scenario -PassThru
@@ -144,7 +144,7 @@ function Test-InstallerTransaction {
         Check ((Get-Content (Join-Path $target 'program.txt') -Raw) -eq 'fixture') 'NSIS did not publish its text payload.'
         Check (!(Test-Path -LiteralPath ($target + '.cage-installation.json'))) 'NSIS left the first-install receipt unfinished.'
         Check ((Get-ItemProperty $key).InstallLocation -eq $target) 'NSIS registered a different fixture target.'
-        # #1539: with Cage and its VMs stopped, a separate handle still holds a
+        # #1539: with LeeSandbox and its VMs stopped, a separate handle still holds a
         # bundled image. NSIS stops at checking_destination as before, and its
         # record names only that relative image, never the folder or a process.
         $busyImage = 'resources\runtime\qemu\qemu-system-x86_64.exe'
@@ -283,7 +283,7 @@ try {
     $scenario = Join-Path $root 'first-install'
     $old = Join-Path $scenario 'empty-destination'; $receipt = Join-Path $scenario 'receipt.json'
     $diagnostic = Join-Path $scenario 'diagnostic.json'
-    Write-File (Join-Path $old 'Cage.install-files.json') 'invalid-private-manifest'
+    Write-File (Join-Path $old 'LeeSandbox.install-files.json') 'invalid-private-manifest'
     Invoke-Helper @('-Operation','prepare','-Target',$old,'-Receipt',$receipt,'-Diagnostics',$diagnostic) 1
     $text = Get-Content -LiteralPath $diagnostic -Raw
     $failure = $text | ConvertFrom-Json
@@ -294,7 +294,7 @@ try {
         $scenario = Join-Path $root $manifestState
         $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'staged'; $receipt = Join-Path $scenario 'receipt.json'
         App $old 'old'; App $stage 'new'
-        $manifest = Join-Path $old 'Cage.install-files.json'
+        $manifest = Join-Path $old 'LeeSandbox.install-files.json'
         if ($manifestState -eq 'missing') { Remove-Item $manifest }
         if ($manifestState -eq 'invalid') { Write-File $manifest '{broken' }
         Write-File (Join-Path $old 'my-project/work.txt') 'project data'
@@ -311,21 +311,21 @@ try {
         Check ((Get-Content (Join-Path $old 'my-project/work.txt') -Raw) -eq 'project data') 'Project data was lost.'
         Check ((Get-Content (Join-Path $scenario 'outside/config.txt') -Raw) -eq 'outside data') 'External profile was modified.'
         Check (Test-Path (Join-Path $old 'empty-project') -PathType Container) 'Empty project directory was lost.'
-        $copies = @(Get-ChildItem (Join-Path $old 'Cage-preserved-files') -File -Recurse | Where-Object { (Get-Content $_.FullName -Raw) -eq 'user customization' })
+        $copies = @(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -File -Recurse | Where-Object { (Get-Content $_.FullName -Raw) -eq 'user customization' })
         Check ($copies.Count -eq 1) 'Modified same-name program content was not retained exactly once.'
         Check (!(Test-Path $backup)) 'Completed transfer left a full old application copy.'
         foreach ($file in @('state/guest-media/system.img','state/lima/instance/disk','cache/lima/image')) {
             Check ((Get-Content (Join-Path $old ('CageData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Update changed CageData.'
         }
         $embedded = Join-Path $scenario 'embedded.json'
-        Copy-Item (Join-Path $old 'Cage.install-files.json') $embedded
+        Copy-Item (Join-Path $old 'LeeSandbox.install-files.json') $embedded
         Write-File (Join-Path $old 'resources/customizable.txt') 'new customization'
         Invoke-Helper @('-Operation','uninstall','-Target',$old,'-Manifest',$embedded)
         Check (!(Test-Path (Join-Path $old 'program.txt'))) 'Uninstaller retained an unchanged program file.'
         Check ((Get-Content (Join-Path $old 'my-project/work.txt') -Raw) -eq 'project data') 'Uninstall deleted a project.'
         Check ((Get-Content (Join-Path $old 'resources/customizable.txt') -Raw) -eq 'new customization') 'Uninstall deleted a modified program file.'
         Check (Test-Path (Join-Path $old 'empty-project') -PathType Container) 'Uninstall deleted an unknown empty project.'
-        Check (Test-Path (Join-Path $old 'Cage.install-id')) 'Retained data directory cannot be recognized on reinstall.'
+        Check (Test-Path (Join-Path $old 'LeeSandbox.install-id')) 'Retained data directory cannot be recognized on reinstall.'
         foreach ($file in @('state/guest-media/system.img','state/lima/instance/disk','cache/lima/image')) {
             Check ((Get-Content (Join-Path $old ('CageData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Uninstall changed CageData.'
         }
@@ -346,10 +346,10 @@ try {
     Write-File (Join-Path $old 'new-project.txt') 'created during install'
     [IO.Directory]::CreateDirectory((Join-Path $old 'late-empty-project')) | Out-Null
     $null = Commit $old $stage $receipt
-    $late = @(Get-ChildItem (Join-Path $old 'Cage-preserved-files') -File -Recurse)
+    $late = @(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -File -Recurse)
     Check ((Get-Content (Join-Path $old 'project.txt') -Raw) -eq 'late edit') 'Concurrent edit was deleted.'
     Check (@($late | Where-Object { (Get-Content $_.FullName -Raw) -eq 'created during install' }).Count -eq 1) 'Concurrent new file was deleted.'
-    Check (@(Get-ChildItem (Join-Path $old 'Cage-preserved-files') -Directory -Recurse | Where-Object Name -eq 'late-empty-project').Count -eq 1) 'Concurrent empty project was deleted.'
+    Check (@(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -Directory -Recurse | Where-Object Name -eq 'late-empty-project').Count -eq 1) 'Concurrent empty project was deleted.'
     $scenario = Join-Path $root 'rollback'
     $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'staged'; $receipt = Join-Path $scenario 'receipt.json'
     App $old 'old'; App $stage 'new'
@@ -371,7 +371,7 @@ try {
     finally { $locked.Dispose() }
     Check ((Get-Content (Join-Path $old 'project.txt') -Raw) -eq 'rollback project') 'Failed preparation changed a locked project.'
     $fresh = Join-Path $root 'fresh'; App $fresh 'fresh'
-    $embedded = Join-Path $root 'fresh-embedded.json'; Copy-Item (Join-Path $fresh 'Cage.install-files.json') $embedded
+    $embedded = Join-Path $root 'fresh-embedded.json'; Copy-Item (Join-Path $fresh 'LeeSandbox.install-files.json') $embedded
     Invoke-Helper @('-Operation','uninstall','-Target',$fresh,'-Manifest',$embedded)
     Check (!(Test-Path $fresh)) 'An unmodified installation was not fully removed.'
     $scenario = Join-Path $root 'links'
@@ -392,13 +392,13 @@ try {
     Check ((Get-Content (Join-Path $old 'my-project/relative.txt') -Raw) -eq 'external link target') 'Relative symlink no longer reaches its target.'
     Check ((Read-Link (Join-Path $old 'my-project/missing.txt')) -eq 'missing-target') 'Dangling symlink was lost.'
     Check ((Get-Content (Join-Path $junction 'target.txt') -Raw) -eq 'external link target') 'Directory link was not retained.'
-    $embedded = Join-Path $scenario 'embedded.json'; Copy-Item (Join-Path $old 'Cage.install-files.json') $embedded
+    $embedded = Join-Path $scenario 'embedded.json'; Copy-Item (Join-Path $old 'LeeSandbox.install-files.json') $embedded
     Invoke-Helper @('-Operation','uninstall','-Target',$old,'-Manifest',$embedded)
     Check ((Get-Content (Join-Path $scenario 'outside/target.txt') -Raw) -eq 'external link target') 'Uninstall changed an external link target.'
     Check ((Read-Link (Join-Path $old 'my-project/relative.txt')) -eq '../../outside/target.txt') 'Uninstall removed a project link.'
     $scenario = Join-Path $root 'linked-program-directory'
     $old = Join-Path $scenario 'installed'; App $old 'old'
-    $embedded = Join-Path $scenario 'embedded.json'; Copy-Item (Join-Path $old 'Cage.install-files.json') $embedded
+    $embedded = Join-Path $scenario 'embedded.json'; Copy-Item (Join-Path $old 'LeeSandbox.install-files.json') $embedded
     Write-File (Join-Path $scenario 'outside/customizable.txt') 'default-old'
     Remove-Item (Join-Path $old 'resources') -Recurse
     if ($windows) {
@@ -438,7 +438,7 @@ try {
     $scenario = Join-Path $root 'type-conflicts'
     $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'staged'; $receipt = Join-Path $scenario 'receipt.json'
     App $old 'old'; App $stage 'new'
-    Remove-Item (Join-Path $old 'Cage.install-files.json')
+    Remove-Item (Join-Path $old 'LeeSandbox.install-files.json')
     Write-File (Join-Path $old 'obsolete.dll') 'obsolete library'
     Write-File (Join-Path $old 'resources/new-tool/data.txt') 'user directory'
     Write-File (Join-Path $stage 'resources/new-tool') 'new program file'
@@ -446,7 +446,7 @@ try {
     $null = Commit $old $stage $receipt
     Check (!(Test-Path (Join-Path $old 'obsolete.dll'))) 'Legacy unknown DLL remained in the new application loader path.'
     Check ((Get-Content (Join-Path $old 'resources/new-tool') -Raw) -eq 'new program file') 'A user directory replaced a new program file.'
-    $retained = @(Get-ChildItem (Join-Path $old 'Cage-preserved-files') -File -Recurse)
+    $retained = @(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -File -Recurse)
     Check (@($retained | Where-Object { (Get-Content $_.FullName -Raw) -eq 'obsolete library' }).Count -eq 1) 'Legacy DLL bytes were lost.'
     Check (@($retained | Where-Object { (Get-Content $_.FullName -Raw) -eq 'user directory' }).Count -eq 1) 'Conflicting user directory was lost.'
     # Packaged Windows installations keep their default storage in CageData.
@@ -500,14 +500,14 @@ try {
         # on success. A changed old file or remaining recovery data blocks
         # manual archival. Use the actual receipt written by prepare.
         $scenario = Join-Path $root 'stranded-receipt'
-        $old = Join-Path $scenario 'Cage'; $stage = Join-Path $scenario 'stage'
+        $old = Join-Path $scenario 'LeeSandbox'; $stage = Join-Path $scenario 'stage'
         $receipt = "$old.cage-installation.json"; $backup = "$old-backup"
         App $old 'old'; App $stage 'new'
         foreach ($appRoot in @($old, $stage)) {
-            Copy-Item -LiteralPath (Join-Path $appRoot 'program.txt') -Destination (Join-Path $appRoot 'Cage.exe')
-            $manifestPath = Join-Path $appRoot 'Cage.install-files.json'
+            Copy-Item -LiteralPath (Join-Path $appRoot 'program.txt') -Destination (Join-Path $appRoot 'LeeSandbox.exe')
+            $manifestPath = Join-Path $appRoot 'LeeSandbox.install-files.json'
             $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-            $manifest.files += @{path='Cage.exe'; sha256=(Get-FileHash -LiteralPath (Join-Path $appRoot 'Cage.exe')).Hash}
+            $manifest.files += @{path='LeeSandbox.exe'; sha256=(Get-FileHash -LiteralPath (Join-Path $appRoot 'LeeSandbox.exe')).Hash}
             $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
         }
         $disk = Join-Path $scenario 'CageData/disk.img'
@@ -531,7 +531,7 @@ try {
         Invoke-Helper $recover 1 # changed program
         Write-File (Join-Path $old 'program.txt') 'old'
         Invoke-Helper $recover
-        $archived = @(Get-ChildItem -LiteralPath $scenario -Filter 'Cage.cage-installation.json.*.bak')
+        $archived = @(Get-ChildItem -LiteralPath $scenario -Filter 'LeeSandbox.cage-installation.json.*.bak')
         Check ($archived.Count -eq 1 -and (Get-FileHash -LiteralPath $archived[0].FullName).Hash -eq $receiptHash) 'Recovery did not archive the exact original receipt.'
         Check (!(Test-Path -LiteralPath $receipt) -and [IO.File]::ReadAllText($disk) -eq 'original disk') 'Recovery left the update blocked or changed user data.'
 
@@ -554,15 +554,15 @@ try {
             Check ((Get-Content (Join-Path $old 'program.txt') -Raw) -eq 'new') 'Cleanup of a held program file changed the new program.'
             if ($withUserFile) {
                 Check (Test-Path -LiteralPath $receipt) 'Cleanup completed while a user file stayed in the old folder.'
-                Check (!(Test-Path -LiteralPath (Join-Path $old 'Cage-preserved-files'))) 'Failed cleanup left an empty preserved-files folder.'
+                Check (!(Test-Path -LiteralPath (Join-Path $old 'LeeSandbox-preserved-files'))) 'Failed cleanup left an empty preserved-files folder.'
                 Check ((Get-Content (Join-Path $backup 'late-note.txt') -Raw) -eq 'written while installing') 'Failed cleanup lost a user file.'
                 Invoke-Helper @('-Operation','cleanup','-Source',$backup,'-Target',$old,'-Receipt',$receipt)
-                $late = @(Get-ChildItem (Join-Path $old 'Cage-preserved-files') -File -Recurse | Where-Object { (Get-Content $_.FullName -Raw) -eq 'written while installing' })
+                $late = @(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -File -Recurse | Where-Object { (Get-Content $_.FullName -Raw) -eq 'written while installing' })
                 Check ($late.Count -eq 1) 'Retried cleanup did not preserve the user file.'
                 Check (!(Test-Path -LiteralPath $backup)) 'Retried cleanup left the old folder.'
             } else {
                 Check ((@(Get-ChildItem -LiteralPath $backup -Recurse -File).Name -join ',') -eq 'program.txt') 'Cleanup kept more than the held program file.'
-                Check (!(Test-Path -LiteralPath (Join-Path $old 'Cage-preserved-files'))) 'Cleanup left an empty preserved-files folder.'
+                Check (!(Test-Path -LiteralPath (Join-Path $old 'LeeSandbox-preserved-files'))) 'Cleanup left an empty preserved-files folder.'
             }
             Check (!(Test-Path -LiteralPath $receipt)) 'Cleanup kept its receipt after the old folder was resolved.'
         }
@@ -583,14 +583,14 @@ try {
         try { Invoke-Helper @('-Operation','cleanup','-Source',$backup,'-Target',$old,'-Receipt',$receipt) }
         finally { $held.Dispose(); $pending.Dispose() }
         Check (!(Test-Path -LiteralPath $receipt)) 'A file pending deletion kept the cleanup receipt.'
-        Check (!(Test-Path -LiteralPath (Join-Path $old 'Cage-preserved-files'))) 'Cleanup with a pending deletion left a preserved-files folder.'
+        Check (!(Test-Path -LiteralPath (Join-Path $old 'LeeSandbox-preserved-files'))) 'Cleanup with a pending deletion left a preserved-files folder.'
         Check ((Get-Content (Join-Path $old 'resources/customizable.txt') -Raw) -eq 'default-new') 'Cleanup with a pending deletion changed the new program.'
         Check ((@(Get-ChildItem -LiteralPath $backup -Recurse -File).Name -join ',') -eq 'program.txt') 'The pending deletion did not complete once its handle closed.'
     }
     $scenario = Join-Path $root 'legacy-automatic-rollback'
     $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'restored'; $receipt = Join-Path $scenario 'receipt.json'
     App $stage 'old-program'
-    Remove-Item (Join-Path $stage 'Cage.install-files.json')
+    Remove-Item (Join-Path $stage 'LeeSandbox.install-files.json')
     Write-File (Join-Path $stage 'my-project/work.txt') 'before attempted update'
     Write-File (Join-Path $stage 'personal.txt') 'old personal file'
     App $old 'failed-new-program'
@@ -603,7 +603,7 @@ try {
     Check ((Get-Content (Join-Path $old 'my-project/work.txt') -Raw) -eq 'saved while the new version was running') 'Legacy recovery put an old project at the active path.'
     Check ((Get-Content (Join-Path $old 'personal.txt') -Raw) -eq 'latest personal file') 'Legacy recovery put an old personal file at the active path.'
     Check ((Read-Link (Join-Path $old 'my-project/latest-link.txt')) -eq 'work.txt') 'Legacy recovery lost the current relative link.'
-    $previousCopies = @(Get-ChildItem (Join-Path $old 'Cage-preserved-files') -File -Recurse)
+    $previousCopies = @(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -File -Recurse)
     Check (@($previousCopies | Where-Object { (Get-Content $_.FullName -Raw) -eq 'before attempted update' }).Count -eq 1) 'Legacy recovery deleted the previous project version.'
     Check (@($previousCopies | Where-Object { (Get-Content $_.FullName -Raw) -eq 'old personal file' }).Count -eq 1) 'Legacy recovery deleted the previous personal-file version.'
     if ($windows -and (& $HelperShell -NoProfile -Command '$PSVersionTable.PSEdition') -eq 'Desktop') {

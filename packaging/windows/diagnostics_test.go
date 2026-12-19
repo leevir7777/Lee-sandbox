@@ -22,12 +22,12 @@ func TestSilentInstallerDistinguishesUnpackFromUninstaller(t *testing.T) {
 	text := string(source)
 	diagnostic := functionBody(t, text, "WriteInstallDiagnostic")
 	uninstall := functionBody(t, text, "un.WriteInstallDiagnostic")
-	if strings.Contains(uninstall, "Cage-setup-diagnostics.json") {
+	if strings.Contains(uninstall, "LeeSandbox-setup-diagnostics.json") {
 		t.Fatal("uninstall diagnostics are outside this installer change")
 	}
 	chosen := strings.Index(diagnostic, "$DiagnosticFile")
 	silent := strings.Index(diagnostic, "${Silent}")
-	fallback := strings.Index(diagnostic, `$TEMP\Cage-setup-diagnostics.json`)
+	fallback := strings.Index(diagnostic, `$TEMP\LeeSandbox-setup-diagnostics.json`)
 	if chosen < 0 || silent < 0 || fallback < 0 || chosen > silent || silent > fallback {
 		t.Fatal("silent setup without /DIAGNOSTICS= does not keep the same JSON record under TEMP")
 	}

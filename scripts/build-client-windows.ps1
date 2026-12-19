@@ -36,11 +36,11 @@ try {
     New-Item -ItemType Directory -Path $resources -Force | Out-Null
     Invoke-BuildTool $go @('build', '-trimpath', '-ldflags', "-s -w -X github.com/leevir7777/Lee-sandbox/internal/version.Version=$version", '-o', (Join-Path $resources 'cage.exe'), './cmd/cage-client')
     Invoke-BuildTool $go @('run', './cmd/check-client', (Join-Path $resources 'cage.exe'))
-    Invoke-BuildTool $dotnet @('publish', 'desktop/windows/Cage.Windows.csproj', '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true',
+    Invoke-BuildTool $dotnet @('publish', 'desktop/windows/LeeSandbox.Windows.csproj', '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true',
         '-p:EnableWindowsTargeting=true', '-p:PublishSingleFile=true', '-p:RestoreLockedMode=true', "-p:Version=$version", "-p:InformationalVersion=$version", '-o', $app)
     Get-ChildItem -LiteralPath $app -File | Where-Object { $_.Extension -in @('.pdb', '.xml') } | Remove-Item -Force
     [IO.File]::WriteAllText((Join-Path $resources 'client-only'), '')
-    [IO.File]::WriteAllText((Join-Path $app 'Cage.client-id'), 'io.github.leevir7777.lee-sandbox-client')
+    [IO.File]::WriteAllText((Join-Path $app 'LeeSandbox.client-id'), 'io.github.leevir7777.lee-sandbox-client')
     [IO.File]::WriteAllText((Join-Path $app 'version.txt'), $version)
     Get-WindowsCloudKitDependencies $node -ClientStage $stage
     Invoke-BuildTool $node @('scripts/bundle-cloud-kit.mjs', '--container-only', $resources)
@@ -66,20 +66,20 @@ try {
     }
     Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $app 'LICENSE.txt')
     [IO.File]::WriteAllText((Join-Path $app 'README.txt'), @'
-Cage 轻量远程客户端（未签名开发构建）
+LeeSandbox 轻量远程客户端（未签名开发构建）
 
-运行 Cage.exe。需要 Windows 10/11 x64 与 Microsoft Edge WebView2 Runtime。
+运行 LeeSandbox.exe。需要 Windows 10/11 x64 与 Microsoft Edge WebView2 Runtime。
 .NET 运行时已随应用提供。没有 WebView2 时，可使用 -IncludeWebViewRuntime 构建包含已校验安装程序的包；构建不会安装该程序。
 从 SSH 主机列表连接服务器。空白主机可在确认后部署容器服务。终端、浏览器与网络出口位于服务器。
 默认连接配置目录为用户目录下的 .lee-sandbox/client；显式 CLAUDE_CAGE_CONFIG 配置保持有效。
-此目录为独立构建产物，不会安装、替换完整 Cage 或自动下载完整 Cage 更新。
+此目录为独立构建产物，不会安装、替换完整 LeeSandbox 或自动下载完整 LeeSandbox 更新。
 本构建未签名或发布。Windows 原生运行验收范围以项目测试报告为准。
 '@)
     if ($IsWindows) {
         Invoke-BuildTool (Join-Path $resources 'cage.exe') @('verify-web-assets')
         Assert-WindowsWorkbench $app
     }
-    Compress-Archive -Path $app -DestinationPath (Join-Path $result 'Cage-Client-windows-amd64.zip') -CompressionLevel Optimal
+    Compress-Archive -Path $app -DestinationPath (Join-Path $result 'LeeSandbox-Client-windows-amd64.zip') -CompressionLevel Optimal
     if (Test-Path -LiteralPath $destination) { throw 'Client output already exists; no files were replaced.' }
     Move-Item -LiteralPath $result -Destination $destination
     Write-Host "Built standalone client: $destination"

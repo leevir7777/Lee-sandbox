@@ -393,7 +393,7 @@ printf '%s\\n' "$@"
         self.assertEqual((config / "settings.json").read_text(), original)
 
     def replaced_memory_alias(self):
-        project = self.home / "Cage/Projects/example"
+        project = self.home / "LeeSandbox/Projects/example"
         project.mkdir(parents=True)
         args = self.run_helper("run", FIRST, cwd=project).stdout.splitlines()
         alias = Path(json.loads(Path(args[1]).read_text())["autoMemoryDirectory"])

@@ -24,6 +24,6 @@ tar -xOf "$directory/$source_file" "mihomo-${version#v}/LICENSE" > "$directory/L
 cat > "$directory/NOTICE" <<EOF
 Mihomo $version, unmodified executable distributed under GPL-3.0.
 Source: https://github.com/MetaCubeX/mihomo/tree/$version
-Corresponding source accompanies the Cage Linux release as $source_file.
-Binary checksum and download URL: packaging/proxy-core.json in Cage sources.
+Corresponding source accompanies the LeeSandbox Linux release as $source_file.
+Binary checksum and download URL: packaging/proxy-core.json in LeeSandbox sources.
 EOF

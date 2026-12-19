@@ -35,30 +35,30 @@ internal static class InstallerDiagnosticTests
                 var detail = Detail(System.Text.Json.JsonSerializer.Serialize(new { phase = "checking_destination", status = "failed", helperExit = "application_file_in_use", busyFile = image }));
                 Check(detail.Contains(image, StringComparison.Ordinal), "probed image was not reported: " + image);
             }
-            Check(Detail("{\"phase\":\"completing_cancelled_upgrade\",\"status\":\"failed\",\"helperExit\":\"application_file_in_use/complete:1\",\"busyFile\":\"Cage.exe\"}").Contains("Cage.exe"),
+            Check(Detail("{\"phase\":\"completing_cancelled_upgrade\",\"status\":\"failed\",\"helperExit\":\"application_file_in_use/complete:1\",\"busyFile\":\"LeeSandbox.exe\"}").Contains("LeeSandbox.exe"),
                 "a failed cancellation lost the busy image");
 
             // Records from older installers have no busyFile: keep generic advice.
             var legacy = Detail("{\"phase\":\"checking_destination\",\"status\":\"failed\",\"helperExit\":\"application_file_in_use\"}");
             Check(legacy.Length > 0 && !legacy.Contains(@"resources\", StringComparison.Ordinal), "legacy record invented a file: " + legacy);
             // An unknown or absolute name is never echoed back.
-            foreach (var busy in new[] { @"C:\\Users\\someone\\secret.exe", @"..\\outside.exe", "notepad.exe", "Cage.exe\\n" })
+            foreach (var busy in new[] { @"C:\\Users\\someone\\secret.exe", @"..\\outside.exe", "notepad.exe", "LeeSandbox.exe\\n" })
             {
                 var detail = Detail("{\"phase\":\"checking_destination\",\"status\":\"failed\",\"helperExit\":\"application_file_in_use\",\"busyFile\":\"" + busy + "\"}");
                 Check(detail.Length > 0 && !detail.Contains("secret", StringComparison.Ordinal) && !detail.Contains("outside", StringComparison.Ordinal) && !detail.Contains("notepad", StringComparison.Ordinal),
                     "unknown busy file was reported: " + detail);
             }
             // Unrelated failures and malformed, oversized or stale records add nothing.
-            Check(Detail("{\"phase\":\"unpacking_application\",\"status\":\"failed\",\"helperExit\":\"unpack_files\",\"busyFile\":\"Cage.exe\"}") == "", "unrelated failure reported a busy file");
+            Check(Detail("{\"phase\":\"unpacking_application\",\"status\":\"failed\",\"helperExit\":\"unpack_files\",\"busyFile\":\"LeeSandbox.exe\"}") == "", "unrelated failure reported a busy file");
             Check(Detail("{\"phase\":\"checking_destination\",\"helperExit\":\"application_file_in_use\",\"busyFile\":\"resources\\runtime") == "", "malformed record was used");
             Check(Detail("[]") == "", "non-object record was used");
-            Check(Detail("{\"helperExit\":\"application_file_in_use\",\"busyFile\":\"Cage.exe\",\"pad\":\"" + new string('x', 16384) + "\"}") == "", "oversized record was read");
-            Check(Detail("{\"helperExit\":\"application_file_in_use\",\"busyFile\":\"Cage.exe\"}", DateTime.UtcNow.AddMinutes(5)) == "", "stale record from an earlier setup was used");
+            Check(Detail("{\"helperExit\":\"application_file_in_use\",\"busyFile\":\"LeeSandbox.exe\",\"pad\":\"" + new string('x', 16384) + "\"}") == "", "oversized record was read");
+            Check(Detail("{\"helperExit\":\"application_file_in_use\",\"busyFile\":\"LeeSandbox.exe\"}", DateTime.UtcNow.AddMinutes(5)) == "", "stale record from an earlier setup was used");
             File.Delete(record);
             Check(UpdateInstaller.InstallerFailureDetail(record, started) == "", "missing record produced a detail");
 
             // The installer may still hold its record open when the helper looks.
-            File.WriteAllText(record, "{\"helperExit\":\"application_file_in_use\",\"busyFile\":\"Cage.exe\"}");
+            File.WriteAllText(record, "{\"helperExit\":\"application_file_in_use\",\"busyFile\":\"LeeSandbox.exe\"}");
             using (new FileStream(record, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                 Check(!OperatingSystem.IsWindows() || UpdateInstaller.InstallerFailureDetail(record, started) == "", "an unreadable record threw instead of being skipped");
         }

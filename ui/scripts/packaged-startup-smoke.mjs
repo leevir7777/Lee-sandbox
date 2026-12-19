@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 
 const run = promisify(execFile);
 const target = process.argv[2];
-assert.ok(path.isAbsolute(target || ""), "supply an absolute Cage.app or full Cage helper path");
+assert.ok(path.isAbsolute(target || ""), "supply an absolute LeeSandbox.app or full Lee Sandbox helper path");
 const packaged = target.endsWith(".app");
 const cage = packaged ? path.join(target, "Contents/Resources/cage") : target;
 const evidence = process.env.CAGE_REMOTE_QA_DIR;

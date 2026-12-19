@@ -24,7 +24,7 @@ async function withProxyEnv(vars, fn) {
 const credentialedProxy = { HTTPS_PROXY: 'http://user:proxy-secret@127.0.0.1:61214' };
 function release(platform) {
   const suffix = { 'darwin-arm64': 'macos-arm64.dmg', 'darwin-amd64': 'macos-amd64.dmg', 'linux-amd64': 'linux-amd64.deb', 'win32-amd64': 'windows-amd64-setup-unsigned.exe' }[platform];
-  const name = `Cage-${tag.slice(1)}-${suffix}`;
+  const name = `LeeSandbox-${tag.slice(1)}-${suffix}`;
   return { tag_name: tag, assets: [{ name, size: data.length, browser_download_url: prefix + name }, { name: 'SHA256SUMS', browser_download_url: prefix + 'SHA256SUMS' }] };
 }
 
@@ -44,9 +44,9 @@ test('select only exact platform artifacts and explicit unsigned consent', () =>
 });
 
 test('checksum manifest must identify exactly one package', () => {
-  assert.equal(checksumFor(`${hash}  Cage.deb\r\n`, 'Cage.deb'), hash);
-  assert.throws(() => checksumFor(`${hash}  other.deb`, 'Cage.deb'), { code: 'invalid_checksum_manifest' });
-  assert.throws(() => checksumFor(`${hash}  Cage.deb\n${hash} *Cage.deb`, 'Cage.deb'), { code: 'invalid_checksum_manifest' });
+  assert.equal(checksumFor(`${hash}  LeeSandbox.deb\r\n`, 'LeeSandbox.deb'), hash);
+  assert.throws(() => checksumFor(`${hash}  other.deb`, 'LeeSandbox.deb'), { code: 'invalid_checksum_manifest' });
+  assert.throws(() => checksumFor(`${hash}  LeeSandbox.deb\n${hash} *LeeSandbox.deb`, 'LeeSandbox.deb'), { code: 'invalid_checksum_manifest' });
 });
 
 test('plan pins metadata and sums to one release; downloads are verified and exclusive', async t => {
@@ -97,7 +97,7 @@ test('env proxy hints depend on Node support and never echo proxy values', () =>
 test('stalled and interrupted package downloads keep specific network codes', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'cage-bootstrap-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  const plan = { asset: 'Cage-0.1.0-test-linux-amd64.deb', url: prefix + 'Cage-0.1.0-test-linux-amd64.deb', size: data.length, sha256: hash, installation: {} };
+  const plan = { asset: 'LeeSandbox-0.1.0-test-linux-amd64.deb', url: prefix + 'LeeSandbox-0.1.0-test-linux-amd64.deb', size: data.length, sha256: hash, installation: {} };
   const stalled = async (url, init) => new Response(new ReadableStream({ start(controller) {
     controller.enqueue(data.subarray(0, 4));
     init.signal.addEventListener('abort', () => controller.error(init.signal.reason));
@@ -109,8 +109,8 @@ test('stalled and interrupted package downloads keep specific network codes', as
 });
 
 test('static release files select the package, its checksum and unsigned consent', () => {
-  const manifest = `${hash}  Cage-0.1.0-test-windows-amd64-setup-unsigned.exe\n${hash} *Cage-0.1.0-test-linux-amd64.deb\n`;
-  assert.equal(selectStaticAsset(tag, manifest, { platform: 'linux-amd64' }).name, 'Cage-0.1.0-test-linux-amd64.deb');
+  const manifest = `${hash}  LeeSandbox-0.1.0-test-windows-amd64-setup-unsigned.exe\n${hash} *LeeSandbox-0.1.0-test-linux-amd64.deb\n`;
+  assert.equal(selectStaticAsset(tag, manifest, { platform: 'linux-amd64' }).name, 'LeeSandbox-0.1.0-test-linux-amd64.deb');
   assert.throws(() => selectStaticAsset(tag, manifest, { platform: 'win32-amd64' }), { code: 'unsigned_package_requires_consent' });
   assert.equal(selectStaticAsset(tag, manifest, { platform: 'win32-amd64', allowUnsigned: true }).unsigned, true);
   assert.throws(() => selectStaticAsset(tag, manifest, { platform: 'darwin-arm64' }), { code: 'asset_unavailable' });
@@ -119,7 +119,7 @@ test('static release files select the package, its checksum and unsigned consent
 
 test('a rate-limited latest lookup falls back to the release redirect and static files', async () => {
   const options = parseArgs(['plan', '--platform', 'linux-amd64']);
-  const name = 'Cage-0.1.0-test-linux-amd64.deb';
+  const name = 'LeeSandbox-0.1.0-test-linux-amd64.deb';
   const seen = [];
   const fetchFixture = async (url, init = {}) => {
     seen.push(`${init.method ?? 'GET'} ${url}`);

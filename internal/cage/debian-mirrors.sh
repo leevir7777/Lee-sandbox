@@ -1,5 +1,5 @@
 #!/bin/sh
-# Only stock and Cage-owned lists are managed. Custom lists and direct URIs
+# Only stock and LeeSandbox-owned lists are managed. Custom lists and direct URIs
 # remain under the user's control. The preference survives guest cloning.
 # A choice measured on the host arrives as a plain shell variable, never an
 # exported one, so later installers do not inherit it.
@@ -40,7 +40,7 @@ for repository in debian debian-security; do
   official="https://deb.debian.org/$repository"
   old=$(printf '%s\tpriority:%s\n' "https://mirrors.nju.edu.cn/$repository" 1 "https://mirrors.ustc.edu.cn/$repository" 2 "$official" 3)
   case "$content" in
-    "$official"|"$old"|'# Managed Debian mirrors'*|'# Cage managed Debian mirrors'*) ;;
+    "$official"|"$old"|'# Managed Debian mirrors'*|'# LeeSandbox managed Debian mirrors'*) ;;
     *) continue;;
   esac
   stage=$(mktemp "$list.XXXXXX")

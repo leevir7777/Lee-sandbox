@@ -36,7 +36,7 @@ enum CageProfile {
 }
 
 struct CageUpdateBusy: LocalizedError {
-    var errorDescription: String? { "此安装或配置正由其他 Cage 工作台或更新器使用。请在已打开的工作台更新，或退出后重试 cage update。" }
+    var errorDescription: String? { "此安装或配置正由其他 Lee Sandbox 工作台或更新器使用。请在已打开的工作台更新，或退出后重试 cage update。" }
 }
 
 /// All profiles using an installed bundle coordinate on the same kernel locks.
@@ -44,12 +44,12 @@ struct CageUpdateBusy: LocalizedError {
 final class CageUpdateLock {
     private let descriptor: Int32
     private init(fd: Int32, shared: Bool = false) throws {
-        guard fd >= 0 else { throw CageUpdateError("无法访问当前 Cage 安装目录") }
+        guard fd >= 0 else { throw CageUpdateError("无法访问当前 Lee Sandbox 安装目录") }
         if flock(fd, (shared ? LOCK_SH : LOCK_EX) | LOCK_NB) != 0 {
             let busy = errno == EWOULDBLOCK
             close(fd)
             if busy { throw CageUpdateBusy() }
-            throw CageUpdateError("无法锁定 Cage 更新任务，请检查安装位置后重试。")
+            throw CageUpdateError("无法锁定 Lee Sandbox 更新任务，请检查安装位置后重试。")
         }
         descriptor = fd
     }
@@ -93,7 +93,7 @@ enum CageUpdateProcess {
         return URL(fileURLWithPath: String(cString: path)).resolvingSymlinksInPath()
     }
     static func isNativeParent(_ pid: pid_t, target: URL) -> Bool {
-        let expected = target.appendingPathComponent("Contents/MacOS/Cage")
+        let expected = target.appendingPathComponent("Contents/MacOS/LeeSandbox")
         guard pid == getppid(), expected.path == expected.resolvingSymlinksInPath().path,
               executable(pid)?.path == expected.path else { return false }
         if let registered = NSRunningApplication(processIdentifier: pid)?.bundleURL {
@@ -102,7 +102,7 @@ enum CageUpdateProcess {
         return true
     }
     static func hasOtherWindow(_ bundle: URL) -> Bool {
-        let executablePath = bundle.resolvingSymlinksInPath().appendingPathComponent("Contents/MacOS/Cage").path
+        let executablePath = bundle.resolvingSymlinksInPath().appendingPathComponent("Contents/MacOS/LeeSandbox").path
         return NSWorkspace.shared.runningApplications.contains {
             $0.processIdentifier != getpid() && $0.bundleURL?.resolvingSymlinksInPath().path == bundle.resolvingSymlinksInPath().path &&
                 executable($0.processIdentifier)?.path == executablePath
@@ -209,7 +209,7 @@ enum CageUpdateVersion {
 
 enum CageUpdateFiles {
     static func cachedArchive(in root: URL) -> URL {
-        root.resolvingSymlinksInPath().appendingPathComponent("download-resume/Cage.dmg")
+        root.resolvingSymlinksInPath().appendingPathComponent("download-resume/LeeSandbox.dmg")
     }
     static func discardCachedArchive(in root: URL) {
         let archive = cachedArchive(in: root)
@@ -352,7 +352,7 @@ enum CageUpdateFiles {
         guard let info = try PropertyListSerialization.propertyList(from: Data(contentsOf: plist), format: nil) as? [String: Any],
               info["CFBundleIdentifier"] as? String == cageUpdateBundleID,
               info["CageClientOnly"] as? Bool != true,
-              info["CFBundleExecutable"] as? String == "Cage" else {
+              info["CFBundleExecutable"] as? String == "LeeSandbox" else {
             throw CageUpdateError("当前应用身份不匹配，无法自动切换为官方签名版本")
         }
         if let version, info["CageVersion"] as? String != version {
@@ -381,19 +381,19 @@ enum CageUpdateFiles {
     static func verifyApp(_ url: URL, version: String, team: String, gatekeeper: Bool = true, validation: CageUpdateValidation? = nil) throws {
         try validation?.checkCancellation()
         let values = try url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
-        guard values.isDirectory == true, values.isSymbolicLink != true, url.pathExtension == "app" else { throw CageUpdateError("更新包中缺少有效的 Cage.app") }
+        guard values.isDirectory == true, values.isSymbolicLink != true, url.pathExtension == "app" else { throw CageUpdateError("更新包中缺少有效的 LeeSandbox.app") }
         let plist = url.appendingPathComponent("Contents/Info.plist")
         guard let info = try PropertyListSerialization.propertyList(from: Data(contentsOf: plist), format: nil) as? [String: Any],
               info["CFBundleIdentifier"] as? String == cageUpdateBundleID,
               info["CageVersion"] as? String == version,
-              info["CFBundleExecutable"] as? String == "Cage" else { throw CageUpdateError("更新包的应用身份或版本不匹配") }
+              info["CFBundleExecutable"] as? String == "LeeSandbox" else { throw CageUpdateError("更新包的应用身份或版本不匹配") }
         if let minimum = info["LSMinimumSystemVersion"] as? String {
             let parts = minimum.split(separator: ".").compactMap { Int($0) }
             guard minimum.range(of: "^[0-9]+(\\.[0-9]+){0,2}$", options: .regularExpression) != nil,
                   (1...3).contains(parts.count), ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: parts[0], minorVersion: parts.count > 1 ? parts[1] : 0, patchVersion: parts.count > 2 ? parts[2] : 0)) else { throw CageUpdateError("此更新需要更高版本的 macOS") }
         }
         _ = try signingInfo(url, bundle: true, expectedTeam: team)
-        try verifyArchitecture(url.appendingPathComponent("Contents/MacOS/Cage"), validation: validation)
+        try verifyArchitecture(url.appendingPathComponent("Contents/MacOS/LeeSandbox"), validation: validation)
         for name in ["cage", "mihomo", "CageUpdateInstaller"] {
             let nested = url.appendingPathComponent("Contents/Resources/\(name)")
             guard FileManager.default.fileExists(atPath: nested.path) else { throw CageUpdateError("更新包缺少必要的应用组件") }
@@ -431,10 +431,10 @@ enum CageUpdateFiles {
     static func extract(archive: URL, hash: String, version: String, team: String, directory: URL, validation: CageUpdateValidation? = nil) throws -> URL {
         guard try digest(archive, validation: validation) == hash else { throw CageUpdateError("安装包下载后发生变化，请重新下载") }
         return try withMountedImage(archive: archive, directory: directory, validation: validation) { mount in
-            let source = mount.appendingPathComponent("Cage.app", isDirectory: true)
+            let source = mount.appendingPathComponent("LeeSandbox.app", isDirectory: true)
             try validateTree(source, validation: validation)
             try verifyApp(source, version: version, team: team, validation: validation)
-            let target = directory.appendingPathComponent("Cage.app", isDirectory: true)
+            let target = directory.appendingPathComponent("LeeSandbox.app", isDirectory: true)
             _ = try run("/usr/bin/ditto", [source.path, target.path], validation: validation)
             try validateTree(target, validation: validation)
             try verifyApp(target, version: version, team: team, validation: validation)
@@ -467,7 +467,7 @@ final class CageCLIUpdate {
         do {
             windowLock = try CageUpdateLock(directory: bundle)
             if CageUpdateProcess.hasOtherWindow(bundle) {
-                receive(["phase": "waiting", "message": "此安装的 Cage 工作台已打开。请在工作台更新，或退出后重试 cage update。"])
+                receive(["phase": "waiting", "message": "此安装的 Lee Sandbox 工作台已打开。请在工作台更新，或退出后重试 cage update。"])
                 return
             }
         } catch {
@@ -511,7 +511,7 @@ final class CageCLIUpdate {
                 DispatchQueue.main.async {
                     guard !self.finishing else { return }
                     if authorized && !CageUpdateProcess.hasOtherWindow(self.bundle) { _ = self.updater.handle("complete") }
-                    else { self.receive(["phase": "waiting", "message": authorized ? "Cage 工作台已打开，请在工作台更新或退出后重试。" : "尚未确认安装，原应用已保留。"]) }
+                    else { self.receive(["phase": "waiting", "message": authorized ? "Lee Sandbox 工作台已打开，请在工作台更新或退出后重试。" : "尚未确认安装，原应用已保留。"]) }
                 }
             }
         case "current", "manual", "waiting", "handed_off": finish(code: 0)
@@ -608,7 +608,7 @@ final class CageUpdateProcessMonitor {
 
 /// All transitions for a desktop or terminal update run on the main queue.
 final class CageAppUpdater {
-    private static let unsignedManualMessage = "当前 macOS 应用未签名或签名无法验证，请从官方发布页下载安装包，退出 Cage 后替换原应用；配置、凭据、项目和虚拟机磁盘会保留。"
+    private static let unsignedManualMessage = "当前 macOS 应用未签名或签名无法验证，请从官方发布页下载安装包，退出 Lee Sandbox 后替换原应用；配置、凭据、项目和虚拟机磁盘会保留。"
     private let bundleURL: URL
     private let root: URL
     private let onChange: ([String: Any]) -> Void
@@ -727,7 +727,7 @@ final class CageAppUpdater {
             try CageUpdateFiles.privateDirectory(root)
             try CageUpdateFiles.write(data, to: root.appendingPathComponent("launch-\(token).json"))
             launchAcknowledged = true
-            change(["phase": "current", "message": "Cage 已更新至 \(state["currentVersion"] as? String ?? "")"])
+            change(["phase": "current", "message": "Lee Sandbox 已更新至 \(state["currentVersion"] as? String ?? "")"])
         } catch { failure("更新已安装，但启动确认未能保存") }
     }
     private func change(_ values: [String: Any]) {
@@ -834,7 +834,7 @@ final class CageAppUpdater {
         let archive = URL(fileURLWithPath: path).resolvingSymlinksInPath()
         let downloadDirectory = archive.deletingLastPathComponent()
         guard downloadDirectory.deletingLastPathComponent().path == root.resolvingSymlinksInPath().path,
-              downloadDirectory.lastPathComponent.hasPrefix("download-"), archive.lastPathComponent == "Cage.dmg" else { failure("安装包路径不属于本次私有下载"); return }
+              downloadDirectory.lastPathComponent.hasPrefix("download-"), archive.lastPathComponent == "LeeSandbox.dmg" else { failure("安装包路径不属于本次私有下载"); return }
         let keepForRetry = headless && archive.path == CageUpdateFiles.cachedArchive(in: root).path
         let discardDownload = {
             if keepForRetry { CageUpdateFiles.discardCachedArchive(in: self.root) }
@@ -885,7 +885,7 @@ final class CageAppUpdater {
     private func beginInstallation() {
         guard let prepared, installer == nil else { return }
         if CageUpdateProcess.hasOtherWindow(bundleURL) {
-            change(["phase": "waiting", "message": "此安装还有其他 Cage 工作台。请保存工作并退出其他窗口后重试更新。", "retryable": true])
+            change(["phase": "waiting", "message": "此安装还有其他 Lee Sandbox 工作台。请保存工作并退出其他窗口后重试更新。", "retryable": true])
             return
         }
         change(["phase": "installing", "message": "正在准备安装更新", "retryable": false, "officialUpgrade": prepared.unsignedSource])
@@ -901,12 +901,12 @@ final class CageAppUpdater {
                 if prepared.unsignedSource {
                     guard prepared.team == cageOfficialAppleTeamID,
                           CageUpdateFiles.isInstalledApplicationsPath(self.bundleURL) else {
-                        throw CageUpdateError("请先将 Cage 安装到应用程序目录，再自动切换为官方签名版本")
+                        throw CageUpdateError("请先将 Lee Sandbox 安装到应用程序目录，再自动切换为官方签名版本")
                     }
                     try CageUpdateFiles.verifyUnsignedAppIdentity(self.bundleURL)
                 } else {
                     guard !self.bundleURL.path.hasPrefix("/Volumes/"), self.bundleURL.pathExtension == "app" else {
-                        throw CageUpdateError("请先将 Cage 安装到应用程序目录，再自动更新")
+                        throw CageUpdateError("请先将 Lee Sandbox 安装到应用程序目录，再自动更新")
                     }
                 }
                 do { try CageUpdateFiles.verifyApp(prepared.app, version: prepared.version, team: prepared.team, validation: task) }
@@ -951,7 +951,7 @@ final class CageAppUpdater {
             let reply = output.flatMap { CageUpdateFiles.installerReply(from: $0, within: 15) }
             DispatchQueue.main.async {
                 if reply?["status"] as? String == "committed" {
-                    self.change(["phase": "handed_off", "message": "安全安装程序已接手，将启动新版 Cage 核验后完成安装"])
+                    self.change(["phase": "handed_off", "message": "安全安装程序已接手，将启动新版 Lee Sandbox 核验后完成安装"])
                     self.quit()
                 } else {
                     self.failure("安装请求已发送，但未收到安全安装程序接手的确认。请核对安装状态和当前版本。")
@@ -993,7 +993,7 @@ final class CageAppUpdater {
                             self.installationCommitted = true
                             if self.headless { self.awaitCommitReceipt(from: installer) }
                             else {
-                                self.change(["phase": "installing", "message": "正在安装并重启 Cage"])
+                                self.change(["phase": "installing", "message": "正在安装并重启 Lee Sandbox"])
                                 self.quit()
                             }
                         } catch { self.abortInstaller(); self.failure("无法开始安装，原应用已保留"); self.reconnect() }

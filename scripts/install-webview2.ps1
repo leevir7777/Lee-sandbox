@@ -4,7 +4,7 @@
 # The runtime is machine-wide and updated in the background by EdgeUpdate.
 # Some runner images already include it, and its updater may be installing at
 # the same moment, in which case the offline installer exits with an error
-# such as 0x8004090D even though the runtime ends up present. Like the Cage
+# such as 0x8004090D even though the runtime ends up present. Like the LeeSandbox
 # installer, accept a runtime that is already registered; otherwise install
 # the pinned, hash-checked and signature-checked offline installer, and retry
 # a failed attempt after checking whether the runtime appeared anyway.

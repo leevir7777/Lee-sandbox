@@ -158,7 +158,7 @@ test(
     const fixture = await createFixture(t);
     const res = runBuild(fixture, ["ios-ipa", "ABCDE12345", "com.example.cage-mobile"]);
     assert.equal(res.status, 0, res.stderr);
-    assert.match(res.stdout, /Cage iPhone development IPA: .*\/export\/CageMobile\.ipa/);
+    assert.match(res.stdout, /LeeSandbox iPhone development IPA: .*\/export\/CageMobile\.ipa/);
 
     const calls = await readInvocations(fixture.logFile);
     assert.equal(calls.length, 2);
@@ -180,7 +180,7 @@ test(
       CAGE_APP_ID: "org.example.cage.basic",
     });
     assert.equal(envRes.status, 0, envRes.stderr);
-    assert.match(envRes.stdout, /Cage iPhone development IPA: .*\/export\/CageMobileBasic\.ipa/);
+    assert.match(envRes.stdout, /LeeSandbox iPhone development IPA: .*\/export\/CageMobileBasic\.ipa/);
     const envCalls = await readInvocations(envFixture.logFile);
     assert.equal(envCalls.length, 2);
     assert.ok(envCalls[0].includes("CageMobileBasic"));

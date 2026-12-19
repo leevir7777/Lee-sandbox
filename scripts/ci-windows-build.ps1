@@ -101,7 +101,7 @@ try {
     Enter-CiPhase $(if ($Release) { 'Build and sign the application' } else { 'Build the application' })
     & (Join-Path $PSScriptRoot 'build-windows.ps1') -Release:$Release
     Enter-CiPhase 'Go and desktop shell tests'
-    Invoke-BuildTool 'dotnet' @('run', '--project', 'desktop/windows.tests/Cage.Windows.Tests.csproj')
+    Invoke-BuildTool 'dotnet' @('run', '--project', 'desktop/windows.tests/LeeSandbox.Windows.Tests.csproj')
     # RUNNER_TEMP and the checkout share D: on hosted runners. Use a
     # unique system-drive directory, outside user data, for the other side.
     if (-not $env:CAGE_TEST_STORAGE_VOLUME) {
@@ -147,9 +147,9 @@ try {
     $version = Get-CageVersion $repository
     $suffix = if ($Release) { '' } else { '-unsigned' }
     Invoke-BuildTool 'node' @('scripts/package-size-report.mjs', (Join-Path $repository '_output/windows-amd64/app'), '--title', 'Windows amd64 application',
-        '--package', "$repository/_output/releases/$version/windows/Cage-$version-windows-amd64-setup$suffix.exe")
+        '--package', "$repository/_output/releases/$version/windows/LeeSandbox-$version-windows-amd64-setup$suffix.exe")
     Enter-CiPhase 'Install, update and uninstall with isolated data'
-    & (Join-Path $PSScriptRoot 'test-windows-install.ps1') -Installer "$repository/_output/releases/$version/windows/Cage-$version-windows-amd64-setup$suffix.exe" -RequireSignedQemu:$Release
+    & (Join-Path $PSScriptRoot 'test-windows-install.ps1') -Installer "$repository/_output/releases/$version/windows/LeeSandbox-$version-windows-amd64-setup$suffix.exe" -RequireSignedQemu:$Release
     if ($Release) {
         Enter-CiPhase 'Signed automatic update and rollback transactions'
         & (Join-Path $PSScriptRoot 'test-windows-update-flow.ps1')

@@ -39,7 +39,7 @@ func TestCorePathResolvesExecutableSymlink(t *testing.T) {
 	}
 
 	// Official app bundle: mihomo beside the real cage; a decoy beside the alias must be ignored.
-	official := filepath.Join(root, "Cage.app", "Contents", "Resources")
+	official := filepath.Join(root, "LeeSandbox.app", "Contents", "Resources")
 	write(filepath.Join(official, "cage"))
 	write(filepath.Join(official, "mihomo"))
 	bin := filepath.Join(root, "bin")

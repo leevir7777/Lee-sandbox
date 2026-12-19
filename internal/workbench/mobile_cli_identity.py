@@ -207,7 +207,7 @@ def windows_registry_settings():
 
 
 def validate_shared_mcp(args, extra_paths=(), config_env=None, workspace=None):
-    # Preserve every existing server. Cage's own name/channels may not silently
+    # Preserve every existing server. LeeSandbox's own name/channels may not silently
     # replace an existing launch configuration.
     sources = []
     index = 0
@@ -261,7 +261,7 @@ def validate_shared_mcp(args, extra_paths=(), config_env=None, workspace=None):
 
 
 def managed_settings():
-    # Cage installs terminal presentation and a default permission mode here.
+    # LeeSandbox installs terminal presentation and a default permission mode here.
     # These values do not select a provider. Check every policy fragment before
     # allowing it, and bind its contents along with the user configuration.
     directory = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "ClaudeCode" if os.name == "nt" else Path("/etc/claude-code")
@@ -371,7 +371,7 @@ def resolve_actual_context(binary, prefix, args, env, settings, snapshot):
         # server-managed policy, which outranks the pinned --settings file.
         raise Unverified()
     # Include unknown user/profile settings conservatively: a future CLI can
-    # introduce a routing key before Cage knows its name.
+    # introduce a routing key before LeeSandbox knows its name.
     material = [prefix, str(config.resolve()), method, route_env, route_settings, settings]
     if policies:
         material.append(policies)

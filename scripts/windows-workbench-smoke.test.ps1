@@ -34,7 +34,7 @@ try {
     if ($IsWindows -and $env:LOCALAPPDATA) {
         # An AppData checkout recreates the old timeout even with the new
         # checkout-relative default. No files need to be written there.
-        $privateStage = Join-Path $env:LOCALAPPDATA 'Cage-test-checkout/_output/workbench-smoke'
+        $privateStage = Join-Path $env:LOCALAPPDATA 'LeeSandbox-test-checkout/_output/workbench-smoke'
         $rejected = $false
         try { Assert-WindowsWorkbenchTestBase $privateStage }
         catch { $rejected = $_.Exception.Message -match 'Set RUNNER_TEMP' }
@@ -65,7 +65,7 @@ try {
     $report = Join-Path $directory 'smoke.json'
     $fixture = Join-Path $directory 'fixture.json'
     $profile = Join-Path $directory 'profile'
-    $storageError = '请选择具体项目，不要共享主目录、Cage 配置或包含配置的上级目录'
+    $storageError = '请选择具体项目，不要共享主目录、LeeSandbox 配置或包含配置的上级目录'
     $controllerLogs = Join-Path $profile 'logs'
     New-Item -ItemType Directory -Path $controllerLogs -Force | Out-Null
     @(
@@ -122,7 +122,7 @@ try {
         Assert-SmokeContract (-not $failure.Contains('unrelated-private-controller-message')) 'Unsafe controller or report content leaked.'
     }
     $timeoutFailure = ''
-    try { Stop-WindowsWorkbenchAcceptance 'Cage workbench acceptance timed out.' $profile }
+    try { Stop-WindowsWorkbenchAcceptance 'LeeSandbox workbench acceptance timed out.' $profile }
     catch { $timeoutFailure = $_.Exception.Message }
     Assert-SmokeContract ($timeoutFailure.Contains('timed out') -and $timeoutFailure.Contains($storageError)) 'Missing backend evidence on timeout.'
     [IO.File]::WriteAllText($report, '{"success":true,"nativeBridgeReady":true}')
@@ -132,7 +132,7 @@ try {
     Assert-SmokeContract $rejected 'Nonzero child exit was accepted because its report said success.'
     $app = Join-Path $directory 'app'
     New-Item -ItemType Directory -Path (Join-Path $app 'resources') -Force | Out-Null
-    [IO.File]::WriteAllText((Join-Path $app 'Cage.exe'), 'native fixture')
+    [IO.File]::WriteAllText((Join-Path $app 'LeeSandbox.exe'), 'native fixture')
     $image = Join-Path $app 'resources/cage.exe'
     [IO.File]::WriteAllText($image, 'backend fixture')
     $ready = Join-Path $directory 'image-locked'

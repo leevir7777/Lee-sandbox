@@ -61,11 +61,11 @@ Issue 按涉及的主机系统带有三个标签：`macOS 主机`、`Windows 主
 
 | 功能面 | 共用 | macOS | Windows | Linux |
 | --- | --- | --- | --- | --- |
-| 原生桥动作 | `ui/src/api.js`、`desktop/native-actions.json` | `desktop/Cage.swift` | `desktop/windows/MainWindow.cs` | `desktop/linux/cage-desktop.c` |
-| 菜单与快捷键 | `ui/src/workbench-shortcuts.mjs` | `desktop/Cage.swift` 菜单 | `MainWindow.cs`、`TrayMenu.cs` | `cage-desktop.c` 菜单 |
-| 窗口位置与外观 | — | `desktop/Cage.swift` | `WindowLayout.cs`、`WindowChrome.cs` | `cage-desktop.c` |
+| 原生桥动作 | `ui/src/api.js`、`desktop/native-actions.json` | `desktop/LeeSandbox.swift` | `desktop/windows/MainWindow.cs` | `desktop/linux/cage-desktop.c` |
+| 菜单与快捷键 | `ui/src/workbench-shortcuts.mjs` | `desktop/LeeSandbox.swift` 菜单 | `MainWindow.cs`、`TrayMenu.cs` | `cage-desktop.c` 菜单 |
+| 窗口位置与外观 | — | `desktop/LeeSandbox.swift` | `WindowLayout.cs`、`WindowChrome.cs` | `cage-desktop.c` |
 | 输入法与按键转发 | `ui/src/remote-input.js` | `desktop/NativeInput.swift`、`MacKeyboard.swift` | `desktop/windows/NativeInput.cs` | `desktop/linux/native-input.h` |
-| 剪贴板 | `internal/workbench/shared_clipboard.go` | `desktop/Cage.swift` | `desktop/windows/SharedClipboard.cs` | `cage-desktop.c` |
+| 剪贴板 | `internal/workbench/shared_clipboard.go` | `desktop/LeeSandbox.swift` | `desktop/windows/SharedClipboard.cs` | `cage-desktop.c` |
 | 应用更新 | `internal/appupdate`、`cmd/cage/update_native.go` | `desktop/Updates.swift`、`UpdateInstaller.swift` | `AppUpdater.cs`、`UpdateInstaller.cs`、`UpdateRecovery.cs` | `internal/appupdate/package_linux.go` |
 | 安装、卸载与打包 | — | `scripts/build-app.sh`、`package-macos.sh` | `packaging/windows/Cage.nsi`、`installation-files.ps1` | `scripts/build-linux.sh`、`package-linux.sh`、`packaging/linux` |
 | 终端 | `internal/workbench/terminal*.go` | `terminal_unix.go` | `terminal_windows.go`（ConPTY） | `terminal_unix.go` |

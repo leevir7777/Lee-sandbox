@@ -43,36 +43,36 @@ go run ./cmd/check-client "$stage/cage"
 mkdir -p "$stage/result"
 
 if [[ "$platform" == macos ]]; then
-  bundle="$stage/result/Cage Client.app"
+  bundle="$stage/result/LeeSandbox Client.app"
   mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
   xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} -import-objc-header desktop/ProcessBridge.h -O -target "$(uname -m)-apple-macosx14.0" -parse-as-library \
     -framework Cocoa -framework WebKit -framework Security -framework LocalAuthentication -framework UserNotifications \
-    desktop/Cage.swift desktop/InterfaceLanguage.swift desktop/MacKeyboard.swift desktop/NativeInput.swift desktop/SharedClipboard.swift desktop/Updates.swift desktop/AccountDevice.swift \
-    -o "$bundle/Contents/MacOS/Cage"
+    desktop/LeeSandbox.swift desktop/InterfaceLanguage.swift desktop/MacKeyboard.swift desktop/NativeInput.swift desktop/SharedClipboard.swift desktop/Updates.swift desktop/AccountDevice.swift \
+    -o "$bundle/Contents/MacOS/LeeSandbox"
   node scripts/bundle-cloud-kit.mjs --container-only "$bundle/Contents/Resources"
   cp "$stage/cage" "$bundle/Contents/Resources/cage"
   node scripts/collect-app-licenses.mjs "$bundle/Contents/Resources/licenses"
   # 先编译再运行图标生成器：仅装 Command Line Tools 时，Swift 解释器的 JIT 可能解析不到 AppKit 符号（#687）
   xcrun swiftc ${swift_flags[@]+"${swift_flags[@]}"} desktop/Icon.swift -o "$stage/cage-icon"
   "$stage/cage-icon" logo.png "$stage/Cage.iconset"
-  iconutil -c icns "$stage/Cage.iconset" -o "$bundle/Contents/Resources/Cage.icns"
+  iconutil -c icns "$stage/Cage.iconset" -o "$bundle/Contents/Resources/LeeSandbox.icns"
   cat > "$bundle/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Cage Client</string>
-<key>CFBundleDisplayName</key><string>Cage Client</string>
+<key>CFBundleName</key><string>LeeSandbox Client</string>
+<key>CFBundleDisplayName</key><string>LeeSandbox Client</string>
 <key>CFBundleIdentifier</key><string>io.github.leevir7777.lee-sandbox-client</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>$short_version</string>
 <key>CageVersion</key><string>$version</string>
 <key>CageClientOnly</key><true/>
-<key>CFBundleExecutable</key><string>Cage</string>
-<key>CFBundleIconFile</key><string>Cage</string>
+<key>CFBundleExecutable</key><string>LeeSandbox</string>
+<key>CFBundleIconFile</key><string>LeeSandbox</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
-<key>NSMicrophoneUsageDescription</key><string>Cage only uses your microphone when an application inside the environment requests audio input.</string>
+<key>NSMicrophoneUsageDescription</key><string>LeeSandbox only uses your microphone when an application inside the environment requests audio input.</string>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict></plist>
 PLIST
@@ -80,10 +80,10 @@ PLIST
   # certificate, notarization, installer, or installed app is touched.
   macos_clear_bundle_attributes "$bundle"
   codesign --force --sign - "$bundle/Contents/Resources/cage"
-  codesign --force --sign - --entitlements packaging/macos/cage-app.entitlements "$bundle/Contents/MacOS/Cage"
+  codesign --force --sign - --entitlements packaging/macos/cage-app.entitlements "$bundle/Contents/MacOS/LeeSandbox"
   codesign --force --sign - --entitlements packaging/macos/cage-app.entitlements "$bundle"
   codesign --verify --deep --strict "$bundle"
-  ditto -c -k --keepParent "$bundle" "$stage/result/Cage-Client-macos-$arch.zip"
+  ditto -c -k --keepParent "$bundle" "$stage/result/LeeSandbox-Client-macos-$arch.zip"
 else
   pkg-config --atleast-version=2.40 webkit2gtk-4.1
   pkg-config --exists gtk+-3.0 json-glib-1.0
@@ -100,23 +100,23 @@ else
   cp /etc/os-release "$app/BUILD-PLATFORM.txt"
   pkg-config --modversion gtk+-3.0 webkit2gtk-4.1 json-glib-1.0 >> "$app/BUILD-PLATFORM.txt"
   cat > "$app/README.txt" <<'LINUX_README'
-Cage 轻量远程客户端（Linux 开发构建）
+LeeSandbox 轻量远程客户端（Linux 开发构建）
 在兼容 BUILD-PLATFORM.txt 所列发行版的图形桌面中，以普通用户运行 cage-desktop。
 系统依赖见 dependencies.txt。项目、应用与网络在云端运行；本机连接配置默认位于 ~/.lee-sandbox/client。
 本机不需要虚拟机。随附的部署包包含 Linux 服务器使用的代理核心。
 LINUX_README
   "$app/cage-desktop" --self-test
-  tar -C "$stage/result" -czf "$stage/result/Cage-Client-linux-$arch.tar.gz" app
+  tar -C "$stage/result" -czf "$stage/result/LeeSandbox-Client-linux-$arch.tar.gz" app
 fi
 cp LICENSE "$stage/result/LICENSE"
 printf '%s\n' "$version" > "$stage/result/VERSION"
 cat > "$stage/result/README.txt" <<'README'
-Cage 轻量远程客户端（开发构建）
+LeeSandbox 轻量远程客户端（开发构建）
 
 从 SSH 主机列表连接服务器。空白主机可在确认后部署容器服务。终端、浏览器与网络出口位于服务器。
 默认连接配置目录为 ~/.lee-sandbox/client；显式设置 CLAUDE_CAGE_CONFIG 时沿用指定路径。
-此目录为独立构建产物，不会安装或替换已安装的 Cage。当前构建使用手动更新。
-macOS 运行 Cage Client.app。Linux 安装 app/dependencies.txt 中的系统依赖后运行 app/cage-desktop。
+此目录为独立构建产物，不会安装或替换已安装的 LeeSandbox。当前构建使用手动更新。
+macOS 运行 LeeSandbox Client.app。Linux 安装 app/dependencies.txt 中的系统依赖后运行 app/cage-desktop。
 本构建未公证或发布；原生运行验收范围以项目测试报告为准。
 README
 mv "$stage/result" "$destination"

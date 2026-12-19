@@ -175,7 +175,7 @@ internal sealed class AppUpdater : IDisposable
             var target = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
             if (string.IsNullOrEmpty(target)) return false;
             UpdatePolicy.PlainPath(target);
-            var idPath = Path.Combine(target, "Cage.install-id");
+            var idPath = Path.Combine(target, "LeeSandbox.install-id");
             if (!File.Exists(idPath)) return false;
             UpdatePolicy.PlainPath(idPath);
             return File.ReadAllText(idPath).Trim() == "io.github.leevir7777.lee-sandbox";

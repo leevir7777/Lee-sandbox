@@ -28,11 +28,11 @@ func nativeUpdateLauncher(executable, platform string) (string, error) {
 	switch platform {
 	case "darwin":
 		if filepath.Base(executable) == "cage" && filepath.Base(resources) == "Resources" && filepath.Base(parent) == "Contents" && strings.EqualFold(filepath.Ext(filepath.Dir(parent)), ".app") {
-			return filepath.Join(parent, "MacOS", "Cage"), nil
+			return filepath.Join(parent, "MacOS", "LeeSandbox"), nil
 		}
 	case "windows":
 		if strings.EqualFold(filepath.Base(executable), "cage.exe") && strings.EqualFold(filepath.Base(resources), "resources") {
-			return filepath.Join(parent, "Cage.exe"), nil
+			return filepath.Join(parent, "LeeSandbox.exe"), nil
 		}
 	}
 	return "", errors.New("此命令来自独立二进制或源码构建。请通过原安装包或源码构建流程升级 Lee Sandbox。")

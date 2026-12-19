@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// Linux renders Cage-owned provisioning/control templates, never user commands.
+// Linux renders LeeSandbox-owned provisioning/control templates, never user commands.
 // Service names and clipboard role names deliberately stay stable: only OS
 // accounts, home directories and the chosen public device preferences change.
 func (p *Profile) Linux(script string) string {

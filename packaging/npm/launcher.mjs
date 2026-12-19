@@ -12,7 +12,7 @@ const run = promisify(execFile);
 const cliFloor = '0.2.2-0';
 const updateUsage = 'Usage: cage update [--check] [--yes]';
 const installationGuide = 'https://lee-sandbox.931200.xyz/docs/installation/';
-// These commands were already handled by Cage in the first 0.2.2 previews.
+// These commands were already handled by LeeSandbox in the first 0.2.2 previews.
 // Other first words may be account names and must never reach their Claude fallback.
 const legacyManagement = new Set([
   'version', '--version', '-V', 'licenses', 'agent', 'start', 'status', 'up', 'login', 'stop', 'restart',
@@ -161,7 +161,7 @@ export async function nativeCommand(version, adapter, args = [], planFor = makeP
     return null;
   }
   if (compareVersions(version, cliFloor) < 0) {
-    throw new Error('The terminal launcher requires Cage 0.2.2 or later. Install the lee-sandbox npm package for that release once it is published.');
+    throw new Error('The terminal launcher requires LeeSandbox 0.2.2 or later. Install the lee-sandbox npm package for that release once it is published.');
   }
   if (existing && adapter.upgradeExisting) {
     const executable = await adapter.upgradeExisting(existing, installed, version);

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Pinned pure-Python wheels used only by QEMU's mkvenv bootstrap (MIT /
-# Apache-2.0 OR BSD-2-Clause licensed, never bundled into Cage.app). Kept in
+# Apache-2.0 OR BSD-2-Clause licensed, never bundled into LeeSandbox.app). Kept in
 # sync with packaging/windows/dependencies.json.
 QEMU_PYTHON_WHEELS=(
     "pip-26.3-py3-none-any.whl|https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl|f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
@@ -65,7 +65,7 @@ prepare_qemu_python_wheels() {
     export PIP_NO_INDEX=1 PIP_FIND_LINKS
 }
 
-# Cage's QEMU patches for the Intel Mac runtime only. The Windows runtime
+# LeeSandbox's QEMU patches for the Intel Mac runtime only. The Windows runtime
 # applies patches/qemu; Apple Silicon ships no QEMU.
 INTEL_QEMU_PATCH_DIR=patches/qemu-intel-macos
 QEMU_ARCHIVE_SHA256=5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22

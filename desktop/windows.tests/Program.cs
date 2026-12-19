@@ -245,9 +245,9 @@ Check(Organization("C=CN, O=Example Publisher") != Organization("C=CN, O=Example
 foreach (var subject in new[] { "CN=Example Publisher", "C=CN, CN=Example Publisher", "O=Example Publisher", "C=CN, O=First, O=Second" })
     Check(Organization(subject).Length == 0, "incomplete or ambiguous publisher accepted: " + subject);
 var root = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "cage-update-policy-tests"));
-var good = Path.Combine(root, "download-abc", "Cage-setup.exe");
+var good = Path.Combine(root, "download-abc", "LeeSandbox-setup.exe");
 Check(UpdatePolicy.DownloadPath(good, root) == good, "private download rejected");
-foreach (var path in new[] { Path.Combine(root + "-other", "download-abc", "Cage-setup.exe"), Path.Combine(root, "verified-abc", "Cage-setup.exe"), Path.Combine(root, "download-abc", "nested", "Cage-setup.exe"), Path.Combine(root, "download-abc", "Cage.exe") })
+foreach (var path in new[] { Path.Combine(root + "-other", "download-abc", "LeeSandbox-setup.exe"), Path.Combine(root, "verified-abc", "LeeSandbox-setup.exe"), Path.Combine(root, "download-abc", "nested", "LeeSandbox-setup.exe"), Path.Combine(root, "download-abc", "LeeSandbox.exe") })
     Reject(() => UpdatePolicy.DownloadPath(path, root), "untrusted download path accepted: " + path);
 Console.WriteLine($"Windows update/bridge policy: {assertions} assertions passed.");
 
@@ -331,7 +331,7 @@ try
     Directory.CreateDirectory(Path.Combine(snapshotSource, "my-project"));
     File.WriteAllText(Path.Combine(snapshotSource, "program.txt"), "program");
     File.WriteAllText(Path.Combine(snapshotSource, "my-project", "work.txt"), "personal data");
-    File.WriteAllText(Path.Combine(snapshotSource, "Cage.install-files.json"), System.Text.Json.JsonSerializer.Serialize(new {
+    File.WriteAllText(Path.Combine(snapshotSource, "LeeSandbox.install-files.json"), System.Text.Json.JsonSerializer.Serialize(new {
         version = 1, files = new[] { new { path = "program.txt", sha256 = new string('a', 64) } },
     }));
     var copyTree = typeof(UpdateInstaller).GetMethod("CopyTree", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
@@ -350,8 +350,8 @@ try
     foreach (var directory in new[] { intactApp, intactBackup })
     {
         Directory.CreateDirectory(Path.Combine(directory, "resources"));
-        File.WriteAllText(Path.Combine(directory, "Cage.exe"), "original launcher");
-        File.WriteAllText(Path.Combine(directory, "Cage.install-id"), "io.github.leevir7777.lee-sandbox");
+        File.WriteAllText(Path.Combine(directory, "LeeSandbox.exe"), "original launcher");
+        File.WriteAllText(Path.Combine(directory, "LeeSandbox.install-id"), "io.github.leevir7777.lee-sandbox");
         File.WriteAllText(Path.Combine(directory, "resources", "cage.exe"), "original backend");
     }
     Directory.CreateDirectory(Path.Combine(intactApp, "my-project"));
@@ -363,7 +363,7 @@ try
     File.WriteAllText(intactApp + ".cage-installation.json", "unresolved transaction");
     Check(!UpdateRecovery.OriginalIntact(intactApp, intactBackup), "unfinished personal-file transfer was treated as intact");
     File.Delete(intactApp + ".cage-installation.json");
-    File.Delete(Path.Combine(intactApp, "Cage.exe"));
+    File.Delete(Path.Combine(intactApp, "LeeSandbox.exe"));
     Check(!UpdateRecovery.OriginalIntact(intactApp, intactBackup), "missing launcher was treated as intact");
     Check(File.ReadAllText(Path.Combine(intactApp, "my-project", "work.txt")) == "latest personal data", "recovery classification changed personal data");
     var ensureComplete = typeof(UpdateInstaller).GetMethod("EnsureInstallationComplete", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
@@ -389,7 +389,7 @@ try
     Check(rejectedMissingInstallation, "updater accepted a missing installation and could restore a program-only snapshot");
     if (!OperatingSystem.IsWindows())
     {
-        File.Delete(Path.Combine(snapshotSource, "Cage.install-files.json"));
+        File.Delete(Path.Combine(snapshotSource, "LeeSandbox.install-files.json"));
         Directory.CreateSymbolicLink(Path.Combine(snapshotSource, "external-link"), Path.Combine(snapshotSource, "my-project"));
         var legacySnapshot = Path.Combine(integration, "legacy snapshot");
         copyTree.Invoke(null, [snapshotSource, legacySnapshot]);
@@ -412,9 +412,9 @@ try
         InstallFixture(running, false);
         foreach (var file in Directory.EnumerateFiles(AppContext.BaseDirectory))
             File.Copy(file, Path.Combine(running, Path.GetFileName(file)));
-        File.Copy(Environment.ProcessPath!, Path.Combine(running, "Cage.exe"), true);
+        File.Copy(Environment.ProcessPath!, Path.Combine(running, "LeeSandbox.exe"), true);
         var runningRelease = Path.Combine(integration, "running release");
-        using var runningApp = System.Diagnostics.Process.Start(Backend.StartInfo(Path.Combine(running, "Cage.exe"), "smoke-wait", runningRelease))!;
+        using var runningApp = System.Diagnostics.Process.Start(Backend.StartInfo(Path.Combine(running, "LeeSandbox.exe"), "smoke-wait", runningRelease))!;
         using var runningChild = System.Diagnostics.Process.Start(Backend.StartInfo(Path.Combine(running, "resources", "cage.exe"), "smoke-wait", runningRelease))!;
         try
         {
@@ -443,7 +443,7 @@ try
         Directory.Move(running, detached);
         var detachedRelease = Path.Combine(integration, "detached release");
         var controllerInvoked = Path.Combine(backup, "resources", "controller-invoked");
-        using var detachedApp = System.Diagnostics.Process.Start(Backend.StartInfo(Path.Combine(detached, "Cage.exe"), "smoke-wait", detachedRelease))!;
+        using var detachedApp = System.Diagnostics.Process.Start(Backend.StartInfo(Path.Combine(detached, "LeeSandbox.exe"), "smoke-wait", detachedRelease))!;
         using var detachedChild = System.Diagnostics.Process.Start(Backend.StartInfo(Path.Combine(detached, "resources", "cage.exe"), "smoke-wait", detachedRelease))!;
         try
         {
@@ -471,7 +471,7 @@ try
     var lockedFile = Path.Combine(garbage, "old.dll"); File.WriteAllText(lockedFile, "old version");
     var download = Path.Combine(integration, "download"); Directory.CreateDirectory(download);
     var marker = Path.Combine(integration, "ack.json"); File.WriteAllText(marker, "confirmed");
-    var liveApp = Path.Combine(candidate, "Cage.exe"); File.WriteAllText(liveApp, "healthy new application");
+    var liveApp = Path.Combine(candidate, "LeeSandbox.exe"); File.WriteAllText(liveApp, "healthy new application");
     FileStream? locked = null;
     if (OperatingSystem.IsWindows()) locked = new FileStream(lockedFile, FileMode.Open, FileAccess.Read, FileShare.Read);
     else File.SetUnixFileMode(garbage, UnixFileMode.UserRead | UnixFileMode.UserExecute);

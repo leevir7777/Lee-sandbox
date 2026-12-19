@@ -61,7 +61,7 @@ while read -r base version; do
     done
     $found || { echo "No verified corresponding source for $base $version" >&2; exit 1; }
 done < "$runtime/build-source-packages.txt"
-# Firmware sources remain unmodified; the Cage patch and reproducible build
+# Firmware sources remain unmodified; the LeeSandbox patch and reproducible build
 # commands travel beside them. The manifest covers every distributed source.
 find "$stage/source" -name .git -type d -prune -exec rm -rf {} +
 find "$stage/source" -name .git -type f -delete

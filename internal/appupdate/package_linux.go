@@ -36,5 +36,5 @@ func (u Updater) FetchLinuxPackage(ctx context.Context, config string, state Sta
 	}
 	client := u.updateClient(config)
 	defer client.CloseIdleConnections()
-	return fetchArchive(ctx, client, config, *release, "Cage.deb", state, report)
+	return fetchArchive(ctx, client, config, *release, "LeeSandbox.deb", state, report)
 }

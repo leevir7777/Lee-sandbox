@@ -132,9 +132,9 @@ func (u Updater) Run(configPath string, args []string, output io.Writer) int {
 	if runtime.GOOS == "linux" {
 		return fail(errors.New("Linux 版本使用系统安装包更新，请从发布页面下载新版 .deb"))
 	}
-	localName := "Cage.dmg"
+	localName := "LeeSandbox.dmg"
 	if runtime.GOOS == "windows" {
-		localName = "Cage-setup.exe"
+		localName = "LeeSandbox-setup.exe"
 	}
 	state, err = fetchArchive(ctx, client, configPath, *c, localName, state, func(next State) { _ = enc.Encode(next) })
 	if err != nil {

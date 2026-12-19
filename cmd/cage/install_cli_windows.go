@@ -23,7 +23,7 @@ func installTerminalCommand() int {
 		return fail(err)
 	}
 	root := filepath.Dir(filepath.Dir(exe))
-	if _, err := os.Stat(filepath.Join(root, "Cage.exe")); err != nil || !strings.EqualFold(filepath.Base(filepath.Dir(exe)), "resources") {
+	if _, err := os.Stat(filepath.Join(root, "LeeSandbox.exe")); err != nil || !strings.EqualFold(filepath.Base(filepath.Dir(exe)), "resources") {
 		return fail(fmt.Errorf("请使用完整 Lee Sandbox 应用 resources 目录中的 cage.exe 安装终端命令"))
 	}
 	script, err := os.CreateTemp("", "cage-terminal-*.ps1")

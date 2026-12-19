@@ -131,7 +131,7 @@ func launchHostCLIDesktop(config string, windowOnly bool) error {
 	case "darwin":
 		bundle := filepath.Dir(filepath.Dir(dir))
 		if filepath.Ext(bundle) != ".app" {
-			return errors.New("请使用 Cage.app 自带的终端命令打开工作台")
+			return errors.New("请使用 LeeSandbox.app 自带的终端命令打开工作台")
 		}
 		command = "/usr/bin/open"
 		args = []string{"-a", bundle}
@@ -139,7 +139,7 @@ func launchHostCLIDesktop(config string, windowOnly bool) error {
 			args = append(args, "--env", entry)
 		}
 	case "windows":
-		command = filepath.Join(filepath.Dir(dir), "Cage.exe")
+		command = filepath.Join(filepath.Dir(dir), "LeeSandbox.exe")
 	default:
 		command = filepath.Join(dir, "cage-desktop")
 		if _, err = os.Stat(command); err != nil {

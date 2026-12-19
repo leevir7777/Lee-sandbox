@@ -32,16 +32,16 @@ ManifestSupportedOS all
 !define APP_ID "io.github.leevir7777.lee-sandbox"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\LeeSandbox"
 !define WEBVIEW2_APP_ID "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
-Name "Cage ${VERSION}"
+Name "LeeSandbox ${VERSION}"
 OutFile "${OUTPUT_FILE}"
-InstallDir "$LOCALAPPDATA\Programs\Cage"
+InstallDir "$LOCALAPPDATA\Programs\LeeSandbox"
 InstallDirRegKey HKCU "${UNINSTALL_KEY}" "InstallLocation"
 VIProductVersion "${VERSION_NUMERIC}"
-VIAddVersionKey /LANG=1033 "ProductName" "Cage"
+VIAddVersionKey /LANG=1033 "ProductName" "LeeSandbox"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=1033 "FileDescription" "Cage Windows Installer"
-VIAddVersionKey /LANG=1033 "LegalCopyright" "Cage contributors"
+VIAddVersionKey /LANG=1033 "FileDescription" "LeeSandbox Windows Installer"
+VIAddVersionKey /LANG=1033 "LegalCopyright" "LeeSandbox contributors"
 
 !ifdef SIGN_SCRIPT
   !uninstfinalize '"${SIGN_PWSH}" -NoProfile -File "${SIGN_SCRIPT}" -Path "%1"' = 0
@@ -49,9 +49,9 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "Cage contributors"
 
 !define MUI_ABORTWARNING
 !define MUI_LANGDLL_ALLLANGUAGES
-!define MUI_LANGDLL_WINDOWTITLE "Cage"
+!define MUI_LANGDLL_WINDOWTITLE "LeeSandbox"
 !define MUI_LANGDLL_INFO "$(CageInstallerLanguage)"
-!define MUI_FINISHPAGE_RUN "$INSTDIR\Cage.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\LeeSandbox.exe"
 !define MUI_FINISHPAGE_RUN_NOTCHECKED
 !define MUI_FINISHPAGE_TEXT "$(CageFinishHelp)"
 !insertmacro MUI_PAGE_WELCOME
@@ -95,7 +95,7 @@ Function WriteInstallDiagnostic
   ; quiet unless that option was passed.
   ${If} $4 == ""
   ${AndIf} ${Silent}
-    StrCpy $4 "$TEMP\Cage-setup-diagnostics.json"
+    StrCpy $4 "$TEMP\LeeSandbox-setup-diagnostics.json"
   ${EndIf}
   ${If} $4 != ""
     StrCpy $3 0
@@ -184,7 +184,7 @@ FunctionEnd
 !macro AcquireInstallationMutex
   ; NSIS and UpdateInstaller both reject an existing named object and keep
   ; their handle until the transaction ends. No caller waits for ownership.
-  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Global\Cage.Installation") p.r0 ?e'
+  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Global\LeeSandbox.Installation") p.r0 ?e'
   Pop $1
   ${If} $0 == 0
     SetErrorLevel 2
@@ -214,8 +214,8 @@ FunctionEnd
 !macroend
 
 !macro AcquireFolderInstallationMutex
-  ; Cage's launch guard checks this lock for its own folder only, so an
-  ; installer another account runs for its folder does not keep Cage closed.
+  ; LeeSandbox's launch guard checks this lock for its own folder only, so an
+  ; installer another account runs for its folder does not keep LeeSandbox closed.
   nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\installation-files.ps1" -Operation lock-key -Target "$INSTDIR"'
   Pop $0
   Pop $1
@@ -225,7 +225,7 @@ FunctionEnd
     SetErrorLevel 2
     Abort "$(CageSetupDetail0)"
   ${EndIf}
-  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Global\Cage.Installation-$1") p.r0'
+  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Global\LeeSandbox.Installation-$1") p.r0'
   ${If} $0 == 0
     SetErrorLevel 2
     Abort "$(CageSetupDetail0)"
@@ -260,10 +260,10 @@ Function LoadShortcutOptions
   ${If} $0 != ""
     StrCpy $DesktopShortcut 0
     StrCpy $StartMenuShortcuts 0
-    ${If} ${FileExists} "$DESKTOP\Cage.lnk"
+    ${If} ${FileExists} "$DESKTOP\LeeSandbox.lnk"
       StrCpy $DesktopShortcut 1
     ${EndIf}
-    ${If} ${FileExists} "$SMPROGRAMS\Cage\Cage.lnk"
+    ${If} ${FileExists} "$SMPROGRAMS\LeeSandbox\LeeSandbox.lnk"
       StrCpy $StartMenuShortcuts 1
     ${EndIf}
   ${EndIf}
@@ -317,7 +317,7 @@ Function SetDefaultInstallDirectory
   ${EndIf}
   System::Call 'kernel32::GetDriveTypeW(w "D:\") i .r0'
   ${If} $0 == 3
-    !insertmacro PreferWritableInstallParent "D:\" "D:\Cage"
+    !insertmacro PreferWritableInstallParent "D:\" "D:\LeeSandbox"
   ${EndIf}
 FunctionEnd
 
@@ -383,7 +383,7 @@ FunctionEnd
 !macro ProbeApplicationStopped
   StrCpy $BusyImage ""
   StrCpy $BusyImageJson ""
-  !insertmacro ProbeStopped "Cage.exe"
+  !insertmacro ProbeStopped "LeeSandbox.exe"
   !insertmacro ProbeStopped "resources\cage.exe"
   !insertmacro ProbeStopped "resources\mihomo.exe"
   !insertmacro ProbeStopped "resources\runtime\qemu\qemu-system-x86_64.exe"
@@ -436,7 +436,7 @@ Function CheckDestination
     Abort "$(CageSetupDedicated)"
   ${EndIf}
   StrCpy $ExistingInstall "0"
-  IfFileExists "$INSTDIR\Cage.install-id" existing
+  IfFileExists "$INSTDIR\LeeSandbox.install-id" existing
   ; IfFileExists with a wildcard also matches an empty directory.
   ${DirState} "$INSTDIR" $0
   ${If} $0 == 1
@@ -448,7 +448,7 @@ Function CheckDestination
   ${EndIf}
   Goto done
   existing:
-    FileOpen $0 "$INSTDIR\Cage.install-id" r
+    FileOpen $0 "$INSTDIR\LeeSandbox.install-id" r
     FileRead $0 $1
     FileClose $0
     ${If} $1 != "${APP_ID}"
@@ -456,7 +456,7 @@ Function CheckDestination
     ${EndIf}
     StrCpy $ExistingInstall "1"
     ; Never stop processes by their name or force-close user workloads.
-    !insertmacro CheckStopped "Cage.exe"
+    !insertmacro CheckStopped "LeeSandbox.exe"
     !insertmacro CheckStopped "resources\cage.exe"
     !insertmacro CheckStopped "resources\mihomo.exe"
     !insertmacro CheckStopped "resources\runtime\qemu\qemu-system-x86_64.exe"
@@ -623,7 +623,7 @@ Section "Lee Sandbox" Main
     GetTempFileName $BackupDir "$0"
     Delete "$BackupDir"
   ${EndIf}
-  ; Taken before the second probe below, so a Cage opened after it exits at
+  ; Taken before the second probe below, so a LeeSandbox opened after it exits at
   ; launch and one opened earlier is still found by that probe.
   !insertmacro AcquireFolderInstallationMutex
   DetailPrint "$(CageSetupDetail6)"
@@ -642,7 +642,7 @@ Section "Lee Sandbox" Main
     Abort "$(CageSetupDetail7)"
   ${EndIf}
   ${If} $ExistingInstall == "1"
-    ; Cage can be opened again while the payload unpacks. Windows lets detach
+    ; LeeSandbox can be opened again while the payload unpacks. Windows lets detach
     ; rename a running image, so the old App and controller would keep running
     ; from the backup folder and the new App would attach to that controller.
     !insertmacro InstallPhase "rechecking_running_application"
@@ -769,13 +769,13 @@ Section "Lee Sandbox" Main
   ; (#1617). Re-read InstallLocation, and keep this helper's code separate
   ; from the language seed below. Published files stay either way.
   ClearErrors
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "Cage"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "LeeSandbox"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "Cage contributors"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "LeeSandbox contributors"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegStr HKCU "${UNINSTALL_KEY}" "QuietUninstallString" '$\"$INSTDIR\Uninstall.exe$\" /S'
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\Cage.exe,0"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\LeeSandbox.exe,0"
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
   StrCpy $R0 0
@@ -789,18 +789,18 @@ Section "Lee Sandbox" Main
   ClearErrors
   SetOutPath "$INSTDIR"
   ${If} $DesktopShortcut == 1
-    CreateShortcut "$DESKTOP\Cage.lnk" "$INSTDIR\Cage.exe"
+    CreateShortcut "$DESKTOP\LeeSandbox.lnk" "$INSTDIR\LeeSandbox.exe"
   ${Else}
-    Delete "$DESKTOP\Cage.lnk"
+    Delete "$DESKTOP\LeeSandbox.lnk"
   ${EndIf}
   ${If} $StartMenuShortcuts == 1
-    CreateDirectory "$SMPROGRAMS\Cage"
-    CreateShortcut "$SMPROGRAMS\Cage\Cage.lnk" "$INSTDIR\Cage.exe"
-    CreateShortcut "$SMPROGRAMS\Cage\Uninstall Cage.lnk" "$INSTDIR\Uninstall.exe"
+    CreateDirectory "$SMPROGRAMS\LeeSandbox"
+    CreateShortcut "$SMPROGRAMS\LeeSandbox\LeeSandbox.lnk" "$INSTDIR\LeeSandbox.exe"
+    CreateShortcut "$SMPROGRAMS\LeeSandbox\Uninstall LeeSandbox.lnk" "$INSTDIR\Uninstall.exe"
   ${Else}
-    Delete "$SMPROGRAMS\Cage\Cage.lnk"
-    Delete "$SMPROGRAMS\Cage\Uninstall Cage.lnk"
-    RMDir "$SMPROGRAMS\Cage"
+    Delete "$SMPROGRAMS\LeeSandbox\LeeSandbox.lnk"
+    Delete "$SMPROGRAMS\LeeSandbox\Uninstall LeeSandbox.lnk"
+    RMDir "$SMPROGRAMS\LeeSandbox"
   ${EndIf}
   ClearErrors
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "DesktopShortcut" $DesktopShortcut
@@ -865,7 +865,7 @@ Section "Lee Sandbox" Main
   StrCpy $HelperExit "0"
   !insertmacro InstallPhase "completed"
   ; Release before the finish page: its Run option and the new shortcuts start
-  ; Cage, whose launch guard treats a held installation mutex as busy.
+  ; LeeSandbox, whose launch guard treats a held installation mutex as busy.
   !insertmacro ReleaseInstallationMutexes
   SetErrorLevel 0
 SectionEnd
@@ -883,7 +883,7 @@ Function un.onInit
   !insertmacro UninstallPhase "checking_installation_identity"
   SetShellVarContext current
   SetRegView 64
-  FileOpen $0 "$INSTDIR\Cage.install-id" r
+  FileOpen $0 "$INSTDIR\LeeSandbox.install-id" r
   FileRead $0 $1
   FileClose $0
   ${If} $1 != "${APP_ID}"
@@ -893,7 +893,7 @@ Function un.onInit
     Abort "$(CageSetupIdentity)"
   ${EndIf}
   !insertmacro UninstallPhase "checking_stopped_processes"
-  !insertmacro CheckStopped "Cage.exe"
+  !insertmacro CheckStopped "LeeSandbox.exe"
   !insertmacro CheckStopped "resources\cage.exe"
   !insertmacro CheckStopped "resources\mihomo.exe"
   !insertmacro CheckStopped "resources\runtime\qemu\qemu-system-x86_64.exe"
@@ -936,10 +936,10 @@ Section "Uninstall"
   nsExec::ExecToLog /TIMEOUT=20000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\terminal-path.ps1" -InstallLocation "$INSTDIR" -Action Unregister'
   Pop $0
   SendMessage ${HWND_BROADCAST} ${WM_SETTINGCHANGE} 0 "STR:Environment" /TIMEOUT=3000
-  Delete "$DESKTOP\Cage.lnk"
-  Delete "$SMPROGRAMS\Cage\Cage.lnk"
-  Delete "$SMPROGRAMS\Cage\Uninstall Cage.lnk"
-  RMDir "$SMPROGRAMS\Cage"
+  Delete "$DESKTOP\LeeSandbox.lnk"
+  Delete "$SMPROGRAMS\LeeSandbox\LeeSandbox.lnk"
+  Delete "$SMPROGRAMS\LeeSandbox\Uninstall LeeSandbox.lnk"
+  RMDir "$SMPROGRAMS\LeeSandbox"
   DeleteRegKey HKCU "${UNINSTALL_KEY}"
   !insertmacro UninstallPhase "removing_install_directory"
   RMDir "$INSTDIR"

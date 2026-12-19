@@ -14,8 +14,8 @@ func writePackagedWindowsApp(t *testing.T, app string) string {
 	t.Helper()
 	backend := filepath.Join(app, "resources", "cage.exe")
 	writeStorageFixture(t, backend, []byte("backend"))
-	writeStorageFixture(t, filepath.Join(app, "Cage.exe"), []byte("launcher"))
-	writeStorageFixture(t, filepath.Join(app, "Cage.install-id"), []byte("io.github.leevir7777.lee-sandbox"))
+	writeStorageFixture(t, filepath.Join(app, "LeeSandbox.exe"), []byte("launcher"))
+	writeStorageFixture(t, filepath.Join(app, "LeeSandbox.install-id"), []byte("io.github.leevir7777.lee-sandbox"))
 	return backend
 }
 
@@ -24,12 +24,12 @@ func TestWindowsInitialDataDirectoryAndApplicationBoundary(t *testing.T) {
 	app := filepath.Join(root, "Lee Sandbox")
 	backend := filepath.Join(app, "resources", "cage.exe")
 	writeStorageFixture(t, backend, []byte("backend"))
-	writeStorageFixture(t, filepath.Join(app, "Cage.exe"), []byte("launcher"))
+	writeStorageFixture(t, filepath.Join(app, "LeeSandbox.exe"), []byte("launcher"))
 	excluded := windowsTargetStorageExcludedRoots()
 	if got := initialStorageDirectory(backend, "windows", excluded); got != "" {
 		t.Fatalf("unmarked build default=%s", got)
 	}
-	writeStorageFixture(t, filepath.Join(app, "Cage.install-id"), []byte("io.github.leevir7777.lee-sandbox"))
+	writeStorageFixture(t, filepath.Join(app, "LeeSandbox.install-id"), []byte("io.github.leevir7777.lee-sandbox"))
 	data := filepath.Join(app, "CageData")
 	if got := initialStorageDirectory(backend, "windows", excluded); got != data {
 		t.Fatalf("default=%s want=%s", got, data)
@@ -50,7 +50,7 @@ func TestWindowsInitialDataDirectoryAndApplicationBoundary(t *testing.T) {
 	if err := validateStorageTarget(profile, data, app, "darwin"); err == nil {
 		t.Fatal("Mac application directory allowed")
 	}
-	if err := os.Remove(filepath.Join(app, "Cage.install-id")); err != nil {
+	if err := os.Remove(filepath.Join(app, "LeeSandbox.install-id")); err != nil {
 		t.Fatal(err)
 	}
 	if err := validateStorageTarget(profile, data, app, "windows"); err == nil {
