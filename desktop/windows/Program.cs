@@ -55,7 +55,7 @@ internal static class Program
         if (RuntimeInformation.ProcessArchitecture != architecture || Environment.OSVersion.Version.Build < minimumBuild)
         {
             if (SmokeOutput == null)
-                MessageBox.Show(InterfaceLanguage.Text("Cage 需要匹配的原生 Windows 架构。x64 需要 Windows 10 22H2 或更高版本，ARM64 需要 Windows 11 24H2 或更高版本。"), "Cage");
+                MessageBox.Show(InterfaceLanguage.Text("Lee Sandbox 需要匹配的原生 Windows 架构。x64 需要 Windows 10 22H2 或更高版本，ARM64 需要 Windows 11 24H2 或更高版本。"), "Lee Sandbox");
             return 1;
         }
         var key = InstanceKey();
@@ -75,16 +75,16 @@ internal static class Program
                     // mutex then passes to this launch, which opens here.
                     try { owner = mutex.WaitOne(TimeSpan.FromSeconds(15)); }
                     catch (AbandonedMutexException) { owner = true; }
-                    if (!owner) MessageBox.Show(InterfaceLanguage.Text("Cage 已在运行，但窗口暂时无法唤起。请从任务栏打开 Cage。"), "Cage");
+                    if (!owner) MessageBox.Show(InterfaceLanguage.Text("Lee Sandbox 已在运行，但窗口暂时无法唤起。请从任务栏打开 Lee Sandbox。"), "Lee Sandbox");
                 }
             }
             // CurrentUserOnly rejects a pipe whose owner is the other elevation's
             // default owner (the user or Administrators) with UnauthorizedAccessException.
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
             {
-                MessageBox.Show(InterfaceLanguage.Text("Cage 已在运行，但窗口暂时无法唤起。请从任务栏打开 Cage。"), "Cage");
+                MessageBox.Show(InterfaceLanguage.Text("Lee Sandbox 已在运行，但窗口暂时无法唤起。请从任务栏打开 Lee Sandbox。"), "Lee Sandbox");
             }
-            catch (TimeoutException) { MessageBox.Show(InterfaceLanguage.Text("Cage 正在启动，请稍候。"), "Cage"); }
+            catch (TimeoutException) { MessageBox.Show(InterfaceLanguage.Text("Lee Sandbox 正在启动，请稍候。"), "Lee Sandbox"); }
             if (!owner) return 0;
         }
         // Held, never locked: its existence tells a later launch that this
