@@ -81,10 +81,10 @@ export function selectAsset(release, options) {
   if (!/^v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(tag) || release.draft || (options.version && tag !== options.version)) fail('invalid_release', 'Release tag does not match the requested published release.');
   const version = tag.slice(1);
   const suffix = { 'darwin-arm64': 'macos-arm64.dmg', 'darwin-amd64': 'macos-amd64.dmg', 'linux-amd64': 'linux-amd64.deb', 'win32-amd64': 'windows-amd64-setup.exe' }[options.platform];
-  let asset = release.assets?.find(a => a.name === `Cage-${version}-${suffix}`);
+  let asset = release.assets?.find(a => a.name === `LeeSandbox-${version}-${suffix}`);
   let unsigned = false;
   if (!asset && options.platform === 'win32-amd64') {
-    asset = release.assets?.find(a => a.name === `Cage-${version}-windows-amd64-setup-unsigned.exe`);
+    asset = release.assets?.find(a => a.name === `LeeSandbox-${version}-windows-amd64-setup-unsigned.exe`);
     if (asset && !options.allowUnsigned) fail('unsigned_package_requires_consent', 'Only an unsigned Windows preview is available. Ask the user before selecting it with --allow-unsigned.', 'user_decision');
     unsigned = !!asset;
   }
@@ -114,11 +114,11 @@ export function selectStaticAsset(tag, manifest, options) {
   const version = tag.slice(1);
   const names = new Set(manifest.split(/\r?\n/).map(line => line.match(/^[a-fA-F0-9]{64} [ *](\S+)\s*$/)?.[1]).filter(Boolean));
   const listed = name => names.has(name);
-  let name = `Cage-${version}-${suffixes[options.platform]}`;
+  let name = `LeeSandbox-${version}-${suffixes[options.platform]}`;
   let unsigned = false;
-  if (!listed(name) && options.platform === 'win32-amd64' && listed(`Cage-${version}-windows-amd64-setup-unsigned.exe`)) {
+  if (!listed(name) && options.platform === 'win32-amd64' && listed(`LeeSandbox-${version}-windows-amd64-setup-unsigned.exe`)) {
     if (!options.allowUnsigned) fail('unsigned_package_requires_consent', 'Only an unsigned Windows preview is available. Ask the user before selecting it with --allow-unsigned.', 'user_decision');
-    name = `Cage-${version}-windows-amd64-setup-unsigned.exe`;
+    name = `LeeSandbox-${version}-windows-amd64-setup-unsigned.exe`;
     unsigned = true;
   }
   if (!listed(name)) fail('asset_unavailable', 'This release has no matching package and checksum manifest. Choose a published release containing both.');
