@@ -68,7 +68,6 @@ Options:
                       and the others. OpenCode's does not: 'code-opencode'
                       also installs 'opencode'.
                       Selecting codex or pi also installs node (npm).
-                      The optional Playwright MCP uses Playwright’s Firefox build.
                       Examples:
                         --preinstall=default,rust       # default set plus Rust
                         --preinstall=python,docker,claude
@@ -293,7 +292,7 @@ func (e *app) wizard(in install, disk, memory, cpus int, memorySeen bool) (int, 
 		"For more: https://www.agent-vm.org/\n\n"+
 		"Software\n────────\n"+
 		"  Agents:   Claude Code, OpenCode, Codex CLI, Mistral Vibe\n"+
-		"  Tools:    Python, Node.js, Docker, Firefox, gh\n"+
+		"  Tools:    Python, Node.js, Docker, gh\n"+
 		"  Skip:     Pi, Ruby, Rust, Go, Playwright MCP, code-server\n\n")
 	if !yn("Use this default", true) {
 		fmt.Fprint(w, "\nAI coding agents\n────────────────\n")
@@ -307,9 +306,8 @@ func (e *app) wizard(in install, disk, memory, cpus int, memorySeen bool) (int, 
 		e.askCodeExtensions(in)
 		fmt.Fprint(w, "\nSystem tools\n────────────\n")
 		in["docker"] = yn("Docker", true)
-		in["firefox"] = yn("Firefox (headless browser)", true)
 		in["gh"] = yn("GitHub CLI (gh)", true)
-		in["mcp-playwright"] = in["firefox"] && yn("Playwright MCP (Firefox)", false)
+		in["mcp-playwright"] = yn("Playwright MCP", false)
 		reason := in.nodeNeededBy()
 		fmt.Fprint(w, "\nLanguages\n─────────\n")
 		in["python"] = yn("Python 3", true)
