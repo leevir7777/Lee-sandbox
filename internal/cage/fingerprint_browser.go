@@ -151,8 +151,10 @@ func fingerprintEnginePath() string {
 // buildFingerprintArgs constructs the Chromium command line for a given
 // profile, mirroring Code Sandbox's fingerprint.json args 1:1. The engine is
 // fingerprint-chromium; the flags below are exactly the fingerprint + isolation
-// flags Code Sandbox passes.
-func buildFingerprintArgs(cfg *FingerprintBrowserConfig, proxyURL, enginePath string) []string {
+// flags Code Sandbox passes. debugPort, when non-zero, adds the
+// --remote-debugging-port flag Code Sandbox uses to drive login handling over
+// CDP.
+func buildFingerprintArgs(cfg *FingerprintBrowserConfig, proxyURL, enginePath string, debugPort int) []string {
 	args := []string{
 		"--fingerprint=" + cfg.FingerprintSeed,
 		"--fingerprint-platform=" + cfg.FingerprintPlatform,
@@ -185,6 +187,12 @@ func buildFingerprintArgs(cfg *FingerprintBrowserConfig, proxyURL, enginePath st
 		// this flag. The host side enumerates Win32_Process command lines and
 		// rejects any browser process that lacks it (see runtime guardian).
 		"--lee-sandbox-runtime-guardian",
+	}
+	if debugPort > 0 {
+		// Insert the CDP port after --disable-features so the ordering mirrors
+		// Code Sandbox's fingerprint.json args (remote-debugging-port appears
+		// among the network/flags tail).
+		args = append(args, "--remote-debugging-port="+strconv.Itoa(debugPort))
 	}
 	return args
 }

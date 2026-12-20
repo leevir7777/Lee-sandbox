@@ -39,7 +39,7 @@ func runFingerprintBrowserHost(ctx context.Context, profile, sandboxID, url stri
 	// sandboxes never collide.
 	baseDir := filepath.Join(profile, "browsers", sandboxID)
 
-	cmd, _, _, err := cage.LaunchFingerprintBrowser(ctx, cage.FingerprintLaunchRequest{
+	cmd, _, _, result, err := cage.LaunchFingerprintBrowserResult(ctx, cage.FingerprintLaunchRequest{
 		SandboxID: sandboxID,
 		BaseDir:   baseDir,
 		ProxyURL:  proxyURL,
@@ -47,6 +47,20 @@ func runFingerprintBrowserHost(ctx context.Context, profile, sandboxID, url stri
 	})
 	if err != nil {
 		return fmt.Errorf("launch fingerprint browser: %w", err)
+	}
+
+	// Drive the browser over CDP exactly as Code Sandbox does: once the engine
+	// is up, inject the Claude callback guard into the claude.ai page so the
+	// claude:/claude-nest:/... OAuth callbacks never navigate the page away.
+	// The guard is re-injected as new claude.ai tabs open during login.
+	if result != nil && result.DebugPort > 0 {
+		injectCtx, cancel := context.WithCancel(ctx)
+		defer cancel()
+		go func() {
+			if err := cage.RunCDPInjectionLoop(injectCtx, result.DebugPort, 0); err != nil && ctx.Err() == nil {
+				fmt.Fprintf(os.Stderr, "fingerprint browser cdp injection: %v\n", err)
+			}
+		}()
 	}
 
 	// The launcher stays alive for the browser's lifetime, matching the

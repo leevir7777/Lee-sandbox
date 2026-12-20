@@ -18,7 +18,7 @@ func TestBuildFingerprintArgs(t *testing.T) {
 	}
 	cfg.Profile.Device.HardwareConcurrency = 12
 
-	args := buildFingerprintArgs(cfg, "socks5://127.0.0.1:35235", `C:\tmp\chrome.exe`)
+	args := buildFingerprintArgs(cfg, "socks5://127.0.0.1:35235", `C:\tmp\chrome.exe`, 52373)
 	joined := strings.Join(args, " ")
 
 	for _, want := range []string{
@@ -31,6 +31,7 @@ func TestBuildFingerprintArgs(t *testing.T) {
 		"--disable-non-proxied-udp",
 		"--disable-quic",
 		"--fingerprinting-canvas-image-data-noise",
+		"--remote-debugging-port=52373",
 		runtimeGuardianFlag,
 	} {
 		if !strings.Contains(joined, want) {

@@ -35,25 +35,58 @@ type FingerprintLaunchRequest struct {
 	EnginePath string
 	// Seed overrides the fingerprint seed derived from SandboxID.
 	Seed string
+	// DebugPort is the CDP --remote-debugging-port value. When zero, a free
+	// loopback port is allocated and returned via the launch result so the
+	// caller can dial the browser for login handling (Code Sandbox's CDP
+	// injection model).
+	DebugPort int
 	// Env carries extra environment variables for the child process.
 	Env []string
 }
 
+// FingerprintLaunchResult reports the resolved CDP debug port so callers can
+// dial the browser with DialCDPBrowser after launch.
+type FingerprintLaunchResult struct {
+	// DebugPort is the --remote-debugging-port the browser was started with.
+	DebugPort int
+}
+
 // LaunchFingerprintBrowser materializes the extensions and launches the
 // fingerprint Chromium engine for the sandbox. It returns the started process
-// and the resolved on-disk extension directories.
+// and the resolved on-disk extension directories. The CDP debug port is
+// resolved (from req.DebugPort or allocated) and passed to Chromium; callers
+// that need to dial the browser for login handling read it from the returned
+// result via LaunchFingerprintBrowserResult.
 func LaunchFingerprintBrowser(ctx context.Context, req FingerprintLaunchRequest) (*exec.Cmd, string, string, error) {
+	cmd, guardDir, loginDir, _, err := LaunchFingerprintBrowserResult(ctx, req)
+	return cmd, guardDir, loginDir, err
+}
+
+// LaunchFingerprintBrowserResult is LaunchFingerprintBrowser with the resolved
+// CDP debug port returned so callers can dial the browser with DialCDPBrowser.
+func LaunchFingerprintBrowserResult(ctx context.Context, req FingerprintLaunchRequest) (*exec.Cmd, string, string, *FingerprintLaunchResult, error) {
 	if req.SandboxID == "" {
-		return nil, "", "", fmt.Errorf("fingerprint browser: empty sandbox id")
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: empty sandbox id")
 	}
 	if req.ProxyURL == "" {
-		return nil, "", "", fmt.Errorf("fingerprint browser: empty proxy url")
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: empty proxy url")
 	}
 	if req.BaseDir == "" {
-		return nil, "", "", fmt.Errorf("fingerprint browser: empty base dir")
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: empty base dir")
 	}
 	if err := os.MkdirAll(req.BaseDir, 0o700); err != nil {
-		return nil, "", "", fmt.Errorf("fingerprint browser: create base dir: %w", err)
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: create base dir: %w", err)
+	}
+
+	// Resolve the CDP debug port. A zero value allocates a fresh loopback port
+	// (Code Sandbox's AllocateCDPDebugPort contract).
+	debugPort := req.DebugPort
+	if debugPort == 0 {
+		port, err := AllocateCDPDebugPort()
+		if err != nil {
+			return nil, "", "", nil, err
+		}
+		debugPort = port
 	}
 
 	// Per-sandbox layout mirrors Code Sandbox's browsers/sbx-<id>/ tree.
@@ -61,7 +94,7 @@ func LaunchFingerprintBrowser(ctx context.Context, req FingerprintLaunchRequest)
 	extDir := filepath.Join(req.BaseDir, "extensions")
 	guardDir, loginDir, err := materializeFingerprintExtensions(extDir)
 	if err != nil {
-		return nil, "", "", err
+		return nil, "", "", nil, err
 	}
 
 	enginePath := req.EnginePath
@@ -69,7 +102,7 @@ func LaunchFingerprintBrowser(ctx context.Context, req FingerprintLaunchRequest)
 		enginePath = fingerprintEnginePath()
 	}
 	if enginePath == "" {
-		return nil, "", "", fmt.Errorf("fingerprint browser: no fingerprint-chromium engine found; set LEE_SANDBOX_FINGERPRINT_ENGINE to the chrome.exe path")
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: no fingerprint-chromium engine found; set LEE_SANDBOX_FINGERPRINT_ENGINE to the chrome.exe path")
 	}
 
 	seed := req.Seed
@@ -148,7 +181,7 @@ func LaunchFingerprintBrowser(ctx context.Context, req FingerprintLaunchRequest)
 		},
 	}
 
-	args := buildFingerprintArgs(cfg, req.ProxyURL, enginePath)
+	args := buildFingerprintArgs(cfg, req.ProxyURL, enginePath, debugPort)
 
 	cmd := exec.CommandContext(ctx, enginePath, args...)
 	cmd.Env = append(os.Environ(),
@@ -158,7 +191,7 @@ func LaunchFingerprintBrowser(ctx context.Context, req FingerprintLaunchRequest)
 	cmd.Dir = req.BaseDir
 
 	if err := cmd.Start(); err != nil {
-		return nil, "", "", fmt.Errorf("fingerprint browser: start engine: %w", err)
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: start engine: %w", err)
 	}
-	return cmd, guardDir, loginDir, nil
+	return cmd, guardDir, loginDir, &FingerprintLaunchResult{DebugPort: debugPort}, nil
 }
