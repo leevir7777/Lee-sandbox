@@ -13,8 +13,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
-	"strings"
 )
 
 // FingerprintBrowserConfig mirrors Code Sandbox's fingerprint.json profile.
@@ -110,12 +110,47 @@ func fingerprintBrandVersion() string {
 	return "148"
 }
 
+// fingerprintPlatform maps Go's runtime.GOOS to the platform token the
+// fingerprint-chromium engine expects in --fingerprint-platform. The engine
+// only accepts "windows", "linux" or "macos"; notably it wants "macos" rather
+// than Go's "darwin", so a direct runtime.GOOS passthrough would pass a value
+// the engine does not recognize on macOS (and, being a fingerprint input,
+// would also diverge from Code Sandbox's own "macos" value).
+func fingerprintPlatform() string {
+	switch runtime.GOOS {
+	case "darwin":
+		return "macos"
+	case "windows":
+		return "windows"
+	case "linux":
+		return "linux"
+	default:
+		return runtime.GOOS
+	}
+}
+
+// fingerprintEngineBinaryName returns the executable file name the
+// fingerprint-chromium engine uses on this platform. Windows ships chrome.exe;
+// the macOS release is an app bundle whose main binary is
+// Chromium.app/Contents/MacOS/Chromium; the Linux release is a bare "chrome"
+// binary. The engine discovery walk matches this name.
+func fingerprintEngineBinaryName() string {
+	switch runtime.GOOS {
+	case "darwin":
+		return "Chromium"
+	case "windows":
+		return "chrome.exe"
+	default:
+		return "chrome"
+	}
+}
+
 // fingerprintBrowserDefaults returns the engine path and default arguments
 // aligned with Code Sandbox's fingerprint-chromium launch contract.
 //
 // Engine resolution order (configurable so a Lee Sandbox install can point at
 // a self-built engine, an official release, or a reused installation):
-//  1. LEE_SANDBOX_FINGERPRINT_ENGINE env var (absolute path to chrome.exe)
+//  1. LEE_SANDBOX_FINGERPRINT_ENGINE env var (absolute path to the engine binary)
 //  2. a fingerprint-chromium engine discovered under the Lee Sandbox data dir
 //  3. empty (caller must supply one before launching)
 func fingerprintEnginePath() string {
@@ -127,14 +162,18 @@ func fingerprintEnginePath() string {
 	if appData, err := os.UserConfigDir(); err == nil {
 		// A self-built engine would live under the Lee Sandbox root, not the
 		// Code Sandbox install; keep a placeholder for future self-build output.
+		// os.UserConfigDir resolves to %AppData% on Windows and
+		// ~/Library/Application Support on macOS, matching Code Sandbox's
+		// per-platform data root.
 		candidates = append(candidates, filepath.Join(appData, "LeeSandbox", "browser-engines", "fingerprint-chromium"))
 	}
+	engineBin := fingerprintEngineBinaryName()
 	for _, root := range candidates {
 		_ = filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
 			if err != nil || d.IsDir() {
 				return nil
 			}
-			if strings.EqualFold(d.Name(), "chrome.exe") {
+			if d.Name() == engineBin {
 				candidates = append(candidates, path)
 			}
 			return nil

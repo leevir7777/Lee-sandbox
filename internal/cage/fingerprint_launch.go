@@ -13,7 +13,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 )
 
 // FingerprintLaunchRequest carries everything needed to launch a
@@ -102,7 +101,7 @@ func LaunchFingerprintBrowserResult(ctx context.Context, req FingerprintLaunchRe
 		enginePath = fingerprintEnginePath()
 	}
 	if enginePath == "" {
-		return nil, "", "", nil, fmt.Errorf("fingerprint browser: no fingerprint-chromium engine found; set LEE_SANDBOX_FINGERPRINT_ENGINE to the chrome.exe path")
+		return nil, "", "", nil, fmt.Errorf("fingerprint browser: no fingerprint-chromium engine found; set LEE_SANDBOX_FINGERPRINT_ENGINE to the engine binary path")
 	}
 
 	seed := req.Seed
@@ -112,7 +111,7 @@ func LaunchFingerprintBrowserResult(ctx context.Context, req FingerprintLaunchRe
 
 	cfg := &FingerprintBrowserConfig{
 		FingerprintSeed:          seed,
-		FingerprintPlatform:      runtime.GOOS,
+		FingerprintPlatform:      fingerprintPlatform(),
 		ProfileDir:               profileDir,
 		ExtensionDir:             guardDir,
 		SessionLoginExtensionDir: loginDir,

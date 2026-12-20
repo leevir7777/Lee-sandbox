@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -36,6 +37,36 @@ func TestBuildFingerprintArgs(t *testing.T) {
 	} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("args missing %q\nfull: %s", want, joined)
+		}
+	}
+}
+
+func TestFingerprintPlatformMapping(t *testing.T) {
+	// The engine only accepts windows/linux/macos; Go reports darwin on macOS,
+	// so the mapping must translate darwin -> macos. On this host (windows) the
+	// value passes through unchanged, but the mapping function must never return
+	// "darwin" for a non-darwin GOOS.
+	switch runtime.GOOS {
+	case "darwin":
+		if got := fingerprintPlatform(); got != "macos" {
+			t.Errorf("darwin must map to macos, got %q", got)
+		}
+		if got := fingerprintEngineBinaryName(); got != "Chromium" {
+			t.Errorf("darwin engine binary must be Chromium, got %q", got)
+		}
+	case "windows":
+		if got := fingerprintPlatform(); got != "windows" {
+			t.Errorf("windows must map to windows, got %q", got)
+		}
+		if got := fingerprintEngineBinaryName(); got != "chrome.exe" {
+			t.Errorf("windows engine binary must be chrome.exe, got %q", got)
+		}
+	case "linux":
+		if got := fingerprintPlatform(); got != "linux" {
+			t.Errorf("linux must map to linux, got %q", got)
+		}
+		if got := fingerprintEngineBinaryName(); got != "chrome" {
+			t.Errorf("linux engine binary must be chrome, got %q", got)
 		}
 	}
 }
