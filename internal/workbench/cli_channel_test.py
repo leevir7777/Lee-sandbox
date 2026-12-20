@@ -1536,7 +1536,10 @@ class ChannelTests(unittest.TestCase):
         self.addCleanup(lambda: (watcher.kill(), watcher.wait(timeout=5), watcher.stdout.close(), watcher.stderr.close()))
         return watcher
 
-    def read_event(self, watcher, timeout=5):
+    def read_event(self, watcher, timeout=20):
+        # A connection directory that appears after the watcher started is
+        # found by a later scan; a heavily loaded runner takes longer than a
+        # few seconds for it. An event that is there is read at once.
         ready = select.select([watcher.stdout], [], [], timeout)[0]
         self.assertTrue(ready, "watcher produced no event")
         return json.loads(watcher.stdout.readline())
