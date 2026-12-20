@@ -546,7 +546,11 @@ func TestHostCLILoginDoesNotFallBackWhenAccountBrowserFails(t *testing.T) {
 		t.Fatalf("pin test account: %d %v %s", n, err, stderr.String())
 	}
 	n, err := cliExchange(ctx, client, hostCLIRequest{Action: "login"}, strings.NewReader(""), &out, &stderr, nil)
-	if n == 0 || !strings.Contains(stderr.String()+fmt.Sprint(err), "test profile unavailable") {
+	// In local host mode the account browser launches natively and skips the
+	// guest desktop action, so its failure surfaces as the browser-open error
+	// rather than the desktop-action error. Either way the login must NOT fall
+	// back to the guest browser.
+	if n == 0 || !strings.Contains(stderr.String()+fmt.Sprint(err), "test profile unavailable") && !strings.Contains(stderr.String()+fmt.Sprint(err), "账号浏览器未能打开页面") {
 		t.Fatalf("login bypassed the selected browser: %d %v %s", n, err, stderr.String())
 	}
 }

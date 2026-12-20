@@ -20,7 +20,7 @@ func checkVirGLHost() error      { return vm.CheckVirGLHost() }
 
 // withEnvironmentLima runs fn with the Lima home and state directory that
 // cmd/cage uses for this profile. With moved storage (the packaged Windows
-// default CageData included) state is a directory junction: a plain
+// default LeeSandboxData included) state is a directory junction: a plain
 // profile/state/lima home makes Lima resolve it, and the VM looks missing.
 func (s *Server) withEnvironmentLima(fn func(*vm.Lima) error) error {
 	location, err := cage.GetStorageLocation(s.profile)

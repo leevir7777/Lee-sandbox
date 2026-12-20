@@ -2247,7 +2247,7 @@
   "默认": "Caadi",
   "默认 Desktop": "Desktop-ka caadiga ah",
   "默认使用 24 小时制。保存后更新工作台底部时钟，无需重启环境；12 小时制使用 AM/PM 区分上午和下午。": "Si caadi ah waxaa la isticmaalaa habka 24 saacadood. Kaydinta kadib, saacadda hoose ee goobta shaqada ayaa la cusboonaysiinayaa iyadoon deegaanka dib loo bilaabin; habka 12 saacadood wuxuu isticmaalaa AM/PM si loo kala saaro subaxa iyo galabta.",
-  "默认使用 cage，也可填写云端程序的绝对路径。": "Si caadi ah waxaa la isticmaalaa cage; waxaad sidoo kale geli kartaa dariiqa buuxa ee barnaamijka daruuraha.",
+  "默认使用 cage，也可填写云端程序的绝对路径。": "Si caadi ah waxaa la isticmaalaa lee-sandbox; waxaad sidoo kale geli kartaa dariiqa buuxa ee barnaamijka daruuraha.",
   "环境启动时确定自动内存上限，Windows 会为主机预留可用内存。CPU 按实际任务使用。": "Xadka xusuusta ee tooska ah waxaa la go’aamiyaa marka deegaanku bilaabmo. Windows wuxuu qayb ka mid ah xusuusta bannaan u reebaa kombiyuutarka martigeliyaha. CPU-ga waxaa loo isticmaalaa sida hawlaha dhabta ah.",
   "默认使用云端账户的 ~/.lee-sandbox/config.json": "Si caadi ah waxaa la isticmaalaa ~/.lee-sandbox/config.json ee akoonka daruuraha",
   "默认文件夹用于关联会话历史，需保留": "Galka caadiga ah waxaa loo isticmaalaa xidhiidhinta taariikhda fadhiyada, waa in la hayaa",

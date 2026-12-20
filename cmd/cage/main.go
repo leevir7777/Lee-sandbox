@@ -660,6 +660,18 @@ func run() int {
 		}
 		return claudeDesktopHostCommand(filepath.Dir(path))
 	}
+	if args[0] == "browser" {
+		// Host-side fingerprint Chromium launcher (Code Sandbox model).
+		// usage: lee-sandbox browser <sandbox-id> [url]
+		if len(args) < 2 || len(args) > 3 {
+			return fail(errors.New("usage: lee-sandbox browser <sandbox-id> [url]"))
+		}
+		url := ""
+		if len(args) == 3 {
+			url = args[2]
+		}
+		return fingerprintBrowserHostCommand(filepath.Dir(path), args[1], url)
+	}
 	if args[0] == "worker" {
 		// The split SDK spawns this as its execution peer. The grant material
 		// is delivered via CS_WORKER_GRANT and the bridge token on fd 3; the

@@ -2199,7 +2199,7 @@ function App() {
           <h1>{tr("连接 Lee Sandbox 工作台")}</h1>
           <p>{fatal}</p>
           <p className="muted">
-            {tr("请从 Lee Sandbox 应用打开，或在终端运行") + " "}<code>cage desktop</code>。
+            {tr("请从 Lee Sandbox 应用打开，或在终端运行") + " "}<code>lee-sandbox desktop</code>。
           </p>
           <button
             className="primary"

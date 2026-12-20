@@ -23,9 +23,9 @@ try {
     }
 
     Assert-Rollback "$root/absent"
-    [IO.Directory]::CreateDirectory("$output/CageData") | Out-Null
+    [IO.Directory]::CreateDirectory("$output/LeeSandboxData") | Out-Null
     Assert-Rollback $app
-    [IO.Directory]::Delete("$output/CageData")
+    [IO.Directory]::Delete("$output/LeeSandboxData")
 
     if ($IsWindows) {
         # Open without FileShare.Delete, just like the exiting workbench.

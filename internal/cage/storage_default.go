@@ -49,7 +49,7 @@ func windowsApplicationDataDirectory(app, platform string) string {
 	if info, err := os.Stat(filepath.Join(app, "LeeSandbox.exe")); err != nil || !info.Mode().IsRegular() {
 		return ""
 	}
-	return filepath.Join(app, "CageData")
+	return filepath.Join(app, "LeeSandboxData")
 }
 
 func windowsInitialStorageExcludedRoots() []string {

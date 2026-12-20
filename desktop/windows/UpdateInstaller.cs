@@ -283,7 +283,7 @@ internal static class UpdateInstaller
                     CopyTree(backup, restored);
                     var receipt = plan.Target + ".cage-installation.json";
                     await PreserveFiles("prepare", plan.Target, restored, receipt, failed);
-                    // The installation folder and its CageData stay in place,
+                    // The installation folder and its LeeSandboxData stay in place,
                     // as in NSIS: only the other top-level entries move.
                     await PreserveFiles("detach", plan.Target, failed, receipt);
                     try
@@ -412,7 +412,7 @@ internal static class UpdateInstaller
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
             deadline.CancelAfter(TimeSpan.FromMinutes(10));
             var arguments = new List<string> { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script,
-                "-Operation", operation, "-Source", source, "-Target", target, "-Receipt", receipt, "-LegacyTarget", "-KeepInPlace", "CageData" };
+                "-Operation", operation, "-Source", source, "-Target", target, "-Receipt", receipt, "-LegacyTarget", "-KeepInPlace", "LeeSandboxData" };
             if (backupPath != null) { arguments.Add("-Backup"); arguments.Add(backupPath); }
             using var process = new Process { StartInfo = Backend.StartInfo(PowerShell, arguments.ToArray()) };
             if (!process.Start()) throw new IOException("无法启动安装文件保留组件");

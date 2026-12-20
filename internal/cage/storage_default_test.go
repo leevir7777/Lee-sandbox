@@ -30,7 +30,7 @@ func TestWindowsInitialDataDirectoryAndApplicationBoundary(t *testing.T) {
 		t.Fatalf("unmarked build default=%s", got)
 	}
 	writeStorageFixture(t, filepath.Join(app, "LeeSandbox.install-id"), []byte("io.github.leevir7777.lee-sandbox"))
-	data := filepath.Join(app, "CageData")
+	data := filepath.Join(app, "LeeSandboxData")
 	if got := initialStorageDirectory(backend, "windows", excluded); got != data {
 		t.Fatalf("default=%s want=%s", got, data)
 	}
@@ -65,7 +65,7 @@ func TestWindowsInitialDataDirectorySkipsAppDataTempAndJunctions(t *testing.T) {
 	tempDir := filepath.Join(root, "Temp")
 	excluded := []string{localAppData, roamingAppData, tempDir, filepath.Join(root, "AppData")}
 
-	// 1. Direct install inside LocalAppData, Roaming AppData, and Temp must not suggest CageData.
+	// 1. Direct install inside LocalAppData, Roaming AppData, and Temp must not suggest LeeSandboxData.
 	for _, parent := range []string{
 		filepath.Join(localAppData, "Programs", "Lee Sandbox"),
 		filepath.Join(roamingAppData, "Lee Sandbox"),
@@ -77,13 +77,13 @@ func TestWindowsInitialDataDirectorySkipsAppDataTempAndJunctions(t *testing.T) {
 		}
 	}
 
-	// 2. Sibling prefix ("AppDataX") or outside path ("Outside/Lee Sandbox") still recommends CageData.
+	// 2. Sibling prefix ("AppDataX") or outside path ("Outside/Lee Sandbox") still recommends LeeSandboxData.
 	for _, parent := range []string{
 		filepath.Join(root, "AppDataX", "Lee Sandbox"),
 		filepath.Join(root, "Outside", "Lee Sandbox"),
 	} {
 		backend := writePackagedWindowsApp(t, parent)
-		want := filepath.Join(parent, "CageData")
+		want := filepath.Join(parent, "LeeSandboxData")
 		if got := initialStorageDirectory(backend, "windows", excluded); got != want {
 			t.Fatalf("app in safe root %s suggested %q, want %q", parent, got, want)
 		}
@@ -101,25 +101,25 @@ func TestWindowsInitialDataDirectorySkipsAppDataTempAndJunctions(t *testing.T) {
 		t.Fatalf("junctioned app pointing into AppData suggested %q, want empty", got)
 	}
 
-	// 4. Safe app whose pre-existing CageData is a link/junction into AppData must be rejected.
+	// 4. Safe app whose pre-existing LeeSandboxData is a link/junction into AppData must be rejected.
 	safeApp := filepath.Join(root, "SafeWithLinkedData")
 	safeBackend := writePackagedWindowsApp(t, safeApp)
-	appDataTarget := filepath.Join(localAppData, "CageDataTarget")
+	appDataTarget := filepath.Join(localAppData, "LeeSandboxDataTarget")
 	if err := os.MkdirAll(appDataTarget, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	linkedData := filepath.Join(safeApp, "CageData")
+	linkedData := filepath.Join(safeApp, "LeeSandboxData")
 	if err := linkStorage(linkedData, appDataTarget); err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = os.Remove(linkedData) })
 	if got := initialStorageDirectory(safeBackend, "windows", excluded); got != "" {
-		t.Fatalf("CageData junction pointing into AppData suggested %q, want empty", got)
+		t.Fatalf("LeeSandboxData junction pointing into AppData suggested %q, want empty", got)
 	}
 
 	// 5. Explicit user target selection rejects AppData and junctions into AppData on Windows,
 	// while still allowing safe directories outside AppData (and macOS/Linux).
-	appDataChoice := filepath.Join(localAppData, "Programs", "Lee Sandbox", "CageData")
+	appDataChoice := filepath.Join(localAppData, "Programs", "Lee Sandbox", "LeeSandboxData")
 	if err := validateStorageTarget(profile, appDataChoice, filepath.Join(localAppData, "Programs", "Lee Sandbox"), "windows"); err == nil {
 		t.Fatal("validateStorageTarget accepted Windows target inside LOCALAPPDATA")
 	}
@@ -143,7 +143,7 @@ func TestWindowsInitialDataDirectorySkipsAppDataTempAndJunctions(t *testing.T) {
 func TestWindowsExistingAppDataStorageCanStillMigrateOut(t *testing.T) {
 	profile, root := newStorageFixture(t)
 	localAppData := filepath.Join(root, "AppData", "Local")
-	legacyDir := filepath.Join(localAppData, "Programs", "Lee Sandbox", "CageData")
+	legacyDir := filepath.Join(localAppData, "Programs", "Lee Sandbox", "LeeSandboxData")
 	legacyState := filepath.Join(legacyDir, "state")
 	disk := filepath.Join(legacyState, "lima", "guest", "disk")
 	writeStorageFixture(t, disk, []byte("existing-vm-disk"))
@@ -164,7 +164,7 @@ func TestWindowsExistingAppDataStorageCanStillMigrateOut(t *testing.T) {
 		t.Fatalf("unexpected current location: %+v", current)
 	}
 
-	safeDest := filepath.Join(root, "MigratedCageData")
+	safeDest := filepath.Join(root, "MigratedLeeSandboxData")
 	moved, err := MoveStorage(context.Background(), profile, safeDest, current, nil)
 	if err != nil {
 		t.Fatalf("migrating out of AppData failed: %v", err)

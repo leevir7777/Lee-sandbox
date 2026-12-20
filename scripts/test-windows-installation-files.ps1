@@ -302,7 +302,7 @@ try {
         Write-File (Join-Path $scenario 'outside/config.txt') 'outside data'
         [IO.Directory]::CreateDirectory((Join-Path $old 'empty-project')) | Out-Null
         foreach ($file in @('state/guest-media/system.img','state/lima/instance/disk','cache/lima/image')) {
-            Write-File (Join-Path $old ('CageData/' + $file)) ('persistent-' + $file)
+            Write-File (Join-Path $old ('LeeSandboxData/' + $file)) ('persistent-' + $file)
         }
         Prepare $old $stage $receipt
         Check ((Get-Content (Join-Path $old 'program.txt') -Raw) -eq 'old') 'Preparation modified the original installation.'
@@ -315,7 +315,7 @@ try {
         Check ($copies.Count -eq 1) 'Modified same-name program content was not retained exactly once.'
         Check (!(Test-Path $backup)) 'Completed transfer left a full old application copy.'
         foreach ($file in @('state/guest-media/system.img','state/lima/instance/disk','cache/lima/image')) {
-            Check ((Get-Content (Join-Path $old ('CageData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Update changed CageData.'
+            Check ((Get-Content (Join-Path $old ('LeeSandboxData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Update changed LeeSandboxData.'
         }
         $embedded = Join-Path $scenario 'embedded.json'
         Copy-Item (Join-Path $old 'LeeSandbox.install-files.json') $embedded
@@ -327,14 +327,14 @@ try {
         Check (Test-Path (Join-Path $old 'empty-project') -PathType Container) 'Uninstall deleted an unknown empty project.'
         Check (Test-Path (Join-Path $old 'LeeSandbox.install-id')) 'Retained data directory cannot be recognized on reinstall.'
         foreach ($file in @('state/guest-media/system.img','state/lima/instance/disk','cache/lima/image')) {
-            Check ((Get-Content (Join-Path $old ('CageData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Uninstall changed CageData.'
+            Check ((Get-Content (Join-Path $old ('LeeSandboxData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Uninstall changed LeeSandboxData.'
         }
         App $stage 'reinstalled'
         Prepare $old $stage $receipt
         $null = Commit $old $stage $receipt
         Check ((Get-Content (Join-Path $old 'my-project/work.txt') -Raw) -eq 'project data') 'Reinstall after uninstall lost the project.'
         foreach ($file in @('state/guest-media/system.img','state/lima/instance/disk','cache/lima/image')) {
-            Check ((Get-Content (Join-Path $old ('CageData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Reinstall changed CageData.'
+            Check ((Get-Content (Join-Path $old ('LeeSandboxData/' + $file)) -Raw) -eq ('persistent-' + $file)) 'Reinstall changed LeeSandboxData.'
         }
     }
     $scenario = Join-Path $root 'concurrent'
@@ -354,7 +354,7 @@ try {
     $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'staged'; $receipt = Join-Path $scenario 'receipt.json'
     App $old 'old'; App $stage 'new'
     Write-File (Join-Path $old 'project.txt') 'rollback project'
-    Write-File (Join-Path $old 'CageData/state/lima/disk') 'rollback disk'
+    Write-File (Join-Path $old 'LeeSandboxData/state/lima/disk') 'rollback disk'
     Prepare $old $stage $receipt
     $backup = $old + '-backup'
     [IO.Directory]::Move($old, $backup)
@@ -364,7 +364,7 @@ try {
     Invoke-Helper @('-Operation','complete','-Target',$old,'-Receipt',$receipt)
     Check ((Get-Content (Join-Path $old 'project.txt') -Raw) -eq 'rollback project') 'Failed replacement lost the original project.'
     Check ((Get-Content (Join-Path $old 'program.txt') -Raw) -eq 'old') 'Failed replacement changed the original program.'
-    Check ((Get-Content (Join-Path $old 'CageData/state/lima/disk') -Raw) -eq 'rollback disk') 'Failed replacement changed CageData.'
+    Check ((Get-Content (Join-Path $old 'LeeSandboxData/state/lima/disk') -Raw) -eq 'rollback disk') 'Failed replacement changed LeeSandboxData.'
     $stage = Join-Path $scenario 'staged-again'; App $stage 'new'
     $locked = [IO.File]::Open((Join-Path $old 'program.txt'), 'Open', 'ReadWrite', 'None')
     try { Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt) 1 }
@@ -449,28 +449,28 @@ try {
     $retained = @(Get-ChildItem (Join-Path $old 'LeeSandbox-preserved-files') -File -Recurse)
     Check (@($retained | Where-Object { (Get-Content $_.FullName -Raw) -eq 'obsolete library' }).Count -eq 1) 'Legacy DLL bytes were lost.'
     Check (@($retained | Where-Object { (Get-Content $_.FullName -Raw) -eq 'user directory' }).Count -eq 1) 'Conflicting user directory was lost.'
-    # Packaged Windows installations keep their default storage in CageData.
+    # Packaged Windows installations keep their default storage in LeeSandboxData.
     # A registered VM may hold its disk open; the update must neither move
     # nor wait for it, and the installation folder itself stays (#108).
     $scenario = Join-Path $root 'kept-data'
     $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'staged'; $receipt = Join-Path $scenario 'receipt.json'
     $backup = $old + '-backup'
     App $old 'old'; App $stage 'new'
-    Write-File (Join-Path $old 'CageData/vm/disk.vhdx') 'persistent disk'
+    Write-File (Join-Path $old 'LeeSandboxData/vm/disk.vhdx') 'persistent disk'
     Write-File (Join-Path $old 'my-project/work.txt') 'kept project'
-    $disk = [IO.File]::Open((Join-Path $old 'CageData/vm/disk.vhdx'), 'Open', 'Read', 'Read')
+    $disk = [IO.File]::Open((Join-Path $old 'LeeSandboxData/vm/disk.vhdx'), 'Open', 'Read', 'Read')
     try {
-        Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt,'-Backup',$backup,'-KeepInPlace','CageData')
-        Check (!(@((Get-Content $receipt -Raw | ConvertFrom-Json).moves) | Where-Object { $_.path -like 'CageData*' })) 'Preparation scheduled the kept data folder for a move.'
+        Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt,'-Backup',$backup,'-KeepInPlace','LeeSandboxData')
+        Check (!(@((Get-Content $receipt -Raw | ConvertFrom-Json).moves) | Where-Object { $_.path -like 'LeeSandboxData*' })) 'Preparation scheduled the kept data folder for a move.'
         Invoke-Helper @('-Operation','detach','-Source',$old,'-Target',$backup,'-Receipt',$receipt)
-        Check ((@(Get-ChildItem -LiteralPath $old -Force).Name -join ',') -eq 'CageData') 'Detaching left program entries or moved the kept data folder.'
+        Check ((@(Get-ChildItem -LiteralPath $old -Force).Name -join ',') -eq 'LeeSandboxData') 'Detaching left program entries or moved the kept data folder.'
         Invoke-Helper @('-Operation','move','-Source',$backup,'-Target',$stage,'-Receipt',$receipt)
         Invoke-Helper @('-Operation','attach','-Source',$stage,'-Target',$old,'-Receipt',$receipt)
         Check (!(Test-Path -LiteralPath $stage)) 'Attaching left the staged folder behind.'
         Invoke-Helper @('-Operation','cleanup','-Source',$backup,'-Target',$old,'-Receipt',$receipt)
     } finally { $disk.Dispose() }
     Check ((Get-Content (Join-Path $old 'program.txt') -Raw) -eq 'new') 'The kept-data update did not publish the new program.'
-    Check ((Get-Content (Join-Path $old 'CageData/vm/disk.vhdx') -Raw) -eq 'persistent disk') 'The kept data changed.'
+    Check ((Get-Content (Join-Path $old 'LeeSandboxData/vm/disk.vhdx') -Raw) -eq 'persistent disk') 'The kept data changed.'
     Check ((Get-Content (Join-Path $old 'my-project/work.txt') -Raw) -eq 'kept project') 'The kept-data update lost a project.'
     Check (!(Test-Path -LiteralPath $backup) -and !(Test-Path -LiteralPath $receipt)) 'The kept-data update left its backup or receipt.'
     if ($windows) {
@@ -480,10 +480,10 @@ try {
         $old = Join-Path $scenario 'installed'; $stage = Join-Path $scenario 'staged'; $receipt = Join-Path $scenario 'receipt.json'
         $backup = $old + '-backup'; $diagnostic = Join-Path $scenario 'detach.json'
         App $old 'old'; App $stage 'new'
-        Write-File (Join-Path $old 'CageData/vm/disk.vhdx') 'persistent disk'
+        Write-File (Join-Path $old 'LeeSandboxData/vm/disk.vhdx') 'persistent disk'
         Write-File (Join-Path $old 'my-project/work.txt') 'kept project'
         $before = @(Get-ChildItem -LiteralPath $old -Force).Name -join ','
-        Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt,'-Backup',$backup,'-KeepInPlace','CageData')
+        Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt,'-Backup',$backup,'-KeepInPlace','LeeSandboxData')
         $held = [IO.File]::Open((Join-Path $old 'program.txt'), 'Open', 'Read', 'Read')
         try { Invoke-Helper @('-Operation','detach','-Source',$old,'-Target',$backup,'-Receipt',$receipt,'-Diagnostics',$diagnostic) 1 }
         finally { $held.Dispose() }
@@ -510,9 +510,9 @@ try {
             $manifest.files += @{path='LeeSandbox.exe'; sha256=(Get-FileHash -LiteralPath (Join-Path $appRoot 'LeeSandbox.exe')).Hash}
             $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
         }
-        $disk = Join-Path $scenario 'CageData/disk.img'
+        $disk = Join-Path $scenario 'LeeSandboxData/disk.img'
         Write-File $disk 'original disk'
-        Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt,'-Backup',$backup,'-KeepInPlace','CageData')
+        Invoke-Helper @('-Operation','prepare','-Source',$old,'-Target',$stage,'-Receipt',$receipt,'-Backup',$backup,'-KeepInPlace','LeeSandboxData')
         $recover = @('-Operation','recover-rollback','-Target',$old)
         Invoke-Helper $recover 1 # stage still present
         $verify = @('-Operation','verify-rollback','-Target',$old)

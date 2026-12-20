@@ -250,10 +250,10 @@ func TestStopOrphanedWithHooksGracefulFallbackAndCleanup(t *testing.T) {
 }
 
 func TestPIDFileMatchesResolvedHandlesAliasesAndJunctions(t *testing.T) {
-	realDir := `D:\Lee Sandbox\CageData\state\lima\test`
+	realDir := `D:\Lee Sandbox\LeeSandboxData\state\lima\test`
 	junctionDir := `C:\Users\alice\.lee-sandbox\state\lima\test`
 	shortDir := `C:\Users\ALICE~1\.CLAUDE~1\state\lima\test`
-	otherDir := `D:\Lee Sandbox\CageData\state\lima\other`
+	otherDir := `D:\Lee Sandbox\LeeSandboxData\state\lima\other`
 
 	resolve := func(p string) (string, error) {
 		switch p {
@@ -271,7 +271,7 @@ func TestPIDFileMatchesResolvedHandlesAliasesAndJunctions(t *testing.T) {
 	if !pidFileMatchesResolved(realDir+`\qemu.pid`, realDir, resolve) {
 		t.Fatal("exact path did not match")
 	}
-	if !pidFileMatchesResolved(`D:/Lee Sandbox/CageData/state/lima/test/qemu.pid`, realDir, nil) {
+	if !pidFileMatchesResolved(`D:/Lee Sandbox/LeeSandboxData/state/lima/test/qemu.pid`, realDir, nil) {
 		t.Fatal("forward-slash path did not match")
 	}
 	if !pidFileMatchesResolved(realDir+`\qemu.pid`, junctionDir, resolve) {

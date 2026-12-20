@@ -140,7 +140,7 @@ func TestDeletedStorageDirectoryCanBeReplaced(t *testing.T) {
 		return awaitJobIdle(t, &s.jobs)
 	}
 	_, initial, _ := query()
-	target := filepath.Join(t.TempDir(), "CageData")
+	target := filepath.Join(t.TempDir(), "LeeSandboxData")
 	if job := write(map[string]any{"directory": target, "previous": initial.Directory, "migrate": false}); job.Error != "" {
 		t.Fatal(job)
 	}
@@ -188,7 +188,7 @@ func TestDeletedStorageDirectoryCanBeReplaced(t *testing.T) {
 	if code != http.StatusOK || !gone.Missing || gone.Directory != moved.Directory || gone.HasEnvironment || !strings.Contains(gone.Error, "已不存在") {
 		t.Fatal("deleted storage hid the location from settings", code, raw)
 	}
-	next := filepath.Join(t.TempDir(), "New CageData")
+	next := filepath.Join(t.TempDir(), "New LeeSandboxData")
 	if job := write(map[string]any{"directory": next, "previous": gone.Directory, "migrate": false}); job.Error == "" {
 		t.Fatal("a request unaware of the deleted directory was accepted")
 	}

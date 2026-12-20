@@ -257,7 +257,7 @@ func TestStorageResolvesAliasesToPrivateDisk(t *testing.T) {
 
 func TestResetBrokenStorageForRebuildDetachesLinkAndPreservesExistingData(t *testing.T) {
 	profile, root := newStorageFixture(t)
-	externalDir := filepath.Join(root, "OldCageData")
+	externalDir := filepath.Join(root, "OldLeeSandboxData")
 	externalState := filepath.Join(externalDir, "state")
 	keptFile := filepath.Join(externalState, "keep.txt")
 	writeStorageFixture(t, keptFile, []byte("surviving-user-data"))
@@ -313,7 +313,7 @@ func TestResetBrokenStorageForRebuildDetachesLinkAndPreservesExistingData(t *tes
 
 func TestRealAnchorIsNotTreatedAsDeletedStorage(t *testing.T) {
 	profile, root := newStorageFixture(t)
-	external := filepath.Join(root, "CageData")
+	external := filepath.Join(root, "LeeSandboxData")
 	writeStorageFixture(t, filepath.Join(profile, "state", "lima", "instance", "disk"), []byte("local-disk"))
 	writeStorageFixture(t, filepath.Join(profile, storagepath.LocationFile), []byte(`{"directory":"`+filepath.ToSlash(external)+`","id":"0123456789abcdef0123456789abcdef"}`))
 	loc, err := GetStorageLocation(profile)
@@ -330,7 +330,7 @@ func TestRealAnchorIsNotTreatedAsDeletedStorage(t *testing.T) {
 // not an unplugged disk or deleted storage, and must not allow replacement.
 func TestUnresolvableAnchorWithIntactStorageIsNotReconnectOrMissing(t *testing.T) {
 	profile, root := newStorageFixture(t)
-	dir := filepath.Join(root, "CageData")
+	dir := filepath.Join(root, "LeeSandboxData")
 	if _, err := MoveStorage(context.Background(), profile, dir, storageExpectation(t, profile), nil); err != nil {
 		t.Fatal(err)
 	}
@@ -429,7 +429,7 @@ func TestStorageDeletedAndRecreatedEmptyIsMissing(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			profile, root := newStorageFixture(t)
-			dir := filepath.Join(root, "Lee Sandbox", "CageData")
+			dir := filepath.Join(root, "Lee Sandbox", "LeeSandboxData")
 			if err := os.MkdirAll(filepath.Dir(dir), 0700); err != nil {
 				t.Fatal(err)
 			}
@@ -475,7 +475,7 @@ func TestStorageParentRemovedFromMountedRoot(t *testing.T) {
 	if mounted, err := storageMountRoot(base); base == "" || err != nil || !mounted {
 		t.Skip("set CAGE_TEST_STORAGE_VOLUME to a mounted volume root")
 	}
-	gone := filepath.Join(base, filepath.Base(filepath.Dir(root))+"-gone", "CageData")
+	gone := filepath.Join(base, filepath.Base(filepath.Dir(root))+"-gone", "LeeSandboxData")
 	if _, err := os.Lstat(filepath.Dir(gone)); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("fixture parent must be absent: %v", err)
 	}

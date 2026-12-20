@@ -404,7 +404,7 @@ function ProfileCard({ accountBrowsers, profile, index, total, reorderable, drag
     </div>
     {!hideNames && <p className="claude-profile-command">
       <span>{tr(profile.name ? "终端" : "账号命令名")}</span>
-      {profile.name ? <code dir="ltr">cage {profile.name}</code> : <span>{tr("未设置")}</span>}
+      {profile.name ? <code dir="ltr">lee-sandbox {profile.name}</code> : <span>{tr("未设置")}</span>}
     </p>}
     <ProfileUsage quota={profile.quota} state={usage.state} />
     {hasRoutingConfig && !configOpen && (

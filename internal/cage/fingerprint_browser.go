@@ -100,13 +100,14 @@ type FingerprintBrowserConfig struct {
 // It must match the fingerprint-chromium engine actually shipped so the
 // browser's user-agent brand version and the fingerprint brand version agree;
 // a mismatch is itself a fingerprintable signal. The engine is pinned to the
-// fingerprint-chromium 150.0.7871.186 release; override with
-// LEE_SANDBOX_FINGERPRINT_BRAND_VERSION if a different engine is supplied.
+// fingerprint-chromium 148.0.7778.215 release (the version Code Sandbox 0.4.14
+// ships); override with LEE_SANDBOX_FINGERPRINT_BRAND_VERSION if a different
+// engine is supplied.
 func fingerprintBrandVersion() string {
 	if v := os.Getenv("LEE_SANDBOX_FINGERPRINT_BRAND_VERSION"); v != "" {
 		return v
 	}
-	return "150"
+	return "148"
 }
 
 // fingerprintBrowserDefaults returns the engine path and default arguments

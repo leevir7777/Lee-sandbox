@@ -111,7 +111,7 @@ function Run-Uninstaller([string]$Uninstaller) {
 }
 function Assert-PreservedData([hashtable]$Personal, [string]$Profile, [string]$Target) {
     Check ((Get-Content -LiteralPath (Join-Path $Target 'my-project/work.txt') -Raw) -eq 'original project') 'Update, reinstall, or uninstall lost the project file.'
-    Check ((Get-Content -LiteralPath (Join-Path $Target 'CageData/state/persistent.img') -Raw) -eq 'existing-disk') 'Persistent data in the installation directory changed.'
+    Check ((Get-Content -LiteralPath (Join-Path $Target 'LeeSandboxData/state/persistent.img') -Raw) -eq 'existing-disk') 'Persistent data in the installation directory changed.'
     Check ((Get-Item -LiteralPath (Join-Path $Target 'linked-project')).LinkType -eq 'Junction') 'The project junction was replaced.'
     Check ((Get-Content -LiteralPath (Join-Path $Target 'linked-project/file.txt') -Raw) -eq 'outside-project') 'The project junction target changed.'
     foreach ($entry in $Personal.GetEnumerator()) {
@@ -247,20 +247,20 @@ try {
                 Copy-Item -LiteralPath $target -Destination $staleStage -Recurse
                 $staleReceipt = $target + '.cage-installation.json'
                 $fileHelper = Join-Path $repository 'packaging/windows/installation-files.ps1'
-                Run-Tool 'powershell.exe' @('-NoProfile','-ExecutionPolicy','Bypass','-File',$fileHelper,'-Operation','prepare','-Source',$target,'-Target',$staleStage,'-Backup',(Join-Path $scenario 'unused-backup'),'-Receipt',$staleReceipt,'-KeepInPlace','CageData')
+                Run-Tool 'powershell.exe' @('-NoProfile','-ExecutionPolicy','Bypass','-File',$fileHelper,'-Operation','prepare','-Source',$target,'-Target',$staleStage,'-Backup',(Join-Path $scenario 'unused-backup'),'-Receipt',$staleReceipt,'-KeepInPlace','LeeSandboxData')
                 $staleHash = (Get-FileHash -LiteralPath $staleReceipt).Hash
                 Remove-Item -LiteralPath $staleStage -Recurse -Force
             }
             Write-Text (Join-Path $target 'my-project/work.txt') 'original project'
-            Write-Text (Join-Path $target 'CageData/state/persistent.img') 'existing-disk'
+            Write-Text (Join-Path $target 'LeeSandboxData/state/persistent.img') 'existing-disk'
             Write-Text (Join-Path $scenario 'outside-project/file.txt') 'outside-project'
             $linkCommand = 'mklink /J "' + (Join-Path $target 'linked-project') + '" "' + (Join-Path $scenario 'outside-project') + '"'
             & cmd.exe /d /c $linkCommand | Out-Null
             Check ($LASTEXITCODE -eq 0) 'Could not create the isolated project junction.'
             if ($success) {
                 # A registered VM can keep its disk open while the update runs.
-                # CageData stays in place, so the open disk must not block it (#108).
-                $disk = [IO.File]::Open((Join-Path $target 'CageData/state/persistent.img'), 'Open', 'Read', 'Read')
+                # LeeSandboxData stays in place, so the open disk must not block it (#108).
+                $disk = [IO.File]::Open((Join-Path $target 'LeeSandboxData/state/persistent.img'), 'Open', 'Read', 'Read')
             }
             if ($mode -in @('registration-incomplete','legacy-registration')) {
                 # The uninstall value can still be read. SetValue is denied, which
@@ -358,7 +358,7 @@ try {
             }
             $project = if ($mode -eq 'startup-failure') { 'saved by new version' } else { 'original project' }
             Check ((Get-Content -LiteralPath (Join-Path $target 'my-project/work.txt') -Raw) -eq $project) 'Update or rollback lost the latest project contents.'
-            Check ((Get-Content -LiteralPath (Join-Path $target 'CageData/state/persistent.img') -Raw) -eq 'existing-disk') 'Persistent data in the installation directory changed.'
+            Check ((Get-Content -LiteralPath (Join-Path $target 'LeeSandboxData/state/persistent.img') -Raw) -eq 'existing-disk') 'Persistent data in the installation directory changed.'
             Check ((Get-Item -LiteralPath (Join-Path $target 'linked-project')).LinkType -eq 'Junction') 'Update or rollback replaced the project junction.'
             Check ((Get-Content -LiteralPath (Join-Path $target 'linked-project/file.txt') -Raw) -eq 'outside-project') 'The project junction target changed.'
             foreach ($entry in $personal.GetEnumerator()) { Check ((Get-Content -LiteralPath (Join-Path $profile $entry.Key) -Raw) -eq $entry.Value) "Personal data changed: $($entry.Key)" }

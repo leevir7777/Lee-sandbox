@@ -9,12 +9,12 @@ function Invoke-BuildTool {
     if ($LASTEXITCODE -ne 0) { throw "$Tool failed with exit code $LASTEXITCODE" }
 }
 
-function Assert-NoCageDataInBuildOutput {
+function Assert-NoLeeSandboxDataInBuildOutput {
     param([string]$Directory)
 
-    $dataPath = Join-Path $Directory 'CageData'
+    $dataPath = Join-Path $Directory 'LeeSandboxData'
     if (Test-Path -LiteralPath $dataPath) {
-        throw "Build output contains CageData user data at '$dataPath'. Choose a separate -OutputDirectory or move the storage using LeeSandbox Settings."
+        throw "Build output contains LeeSandboxData user data at '$dataPath'. Choose a separate -OutputDirectory or move the storage using LeeSandbox Settings."
     }
 }
 
@@ -22,7 +22,7 @@ function Publish-WindowsBuild {
     param([Parameter(Mandatory)][string]$Candidate, [Parameter(Mandatory)][string]$OutputDirectory)
 
     # LeeSandbox may have initialized storage in the old build while this build was running.
-    Assert-NoCageDataInBuildOutput $OutputDirectory
+    Assert-NoLeeSandboxDataInBuildOutput $OutputDirectory
     [IO.Directory]::CreateDirectory((Split-Path $OutputDirectory -Parent)) | Out-Null
     $previousOutput = $null
     if (Test-Path -LiteralPath $OutputDirectory) {

@@ -13,7 +13,7 @@ import (
 )
 
 // moveTestStorage moves the profile's environment storage the way the
-// settings page does (and a packaged Windows install does with CageData):
+// settings page does (and a packaged Windows install does with LeeSandboxData):
 // profile/state becomes a directory junction or symlink.
 func moveTestStorage(t *testing.T, s *Server) {
 	t.Helper()

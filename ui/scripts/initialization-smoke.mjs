@@ -106,7 +106,7 @@ for (const platform of ["darwin", "windows", "linux"]) {
   const system = "debian-13";
   let starts = 0, rejectComplete = true;
   let directory = "/preview/cage-state";
-  const initialDirectory = platform === "windows" ? "/preview/Cage/CageData" : directory;
+  const initialDirectory = platform === "windows" ? "/preview/Lee Sandbox/LeeSandboxData" : directory;
   const fixture = await createWorkbench({
     initialization: { required: true, tracked: true, started: false },
     clientContext: { mode: "local", connection_id: "local", client_platform: platform, server_platform: platform },

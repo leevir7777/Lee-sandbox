@@ -4,8 +4,13 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"os/exec"
 	"strings"
 	"time"
+
+	"github.com/leevir7777/Lee-sandbox/internal/cage"
+	"github.com/leevir7777/Lee-sandbox/internal/containerenv"
+	"github.com/leevir7777/Lee-sandbox/internal/host"
 )
 
 const (
@@ -140,17 +145,27 @@ func (s *Server) openAccountBrowserPage(ctx context.Context, a claudeAccount, ad
 	if !a.hasBrowser() {
 		return errors.New("此账号没有独立浏览器配置")
 	}
-	if err := s.changeAccountDesktop(ctx, a.BrowserInstanceID, a, "browser"); err != nil {
-		return err
+	// In local host mode the account browser is a host-side fingerprint
+	// Chromium window; there is no guest Firefox desktop to start, so skip the
+	// guest desktop lifecycle and launch directly on the host.
+	if !s.accountBrowserOnHost() {
+		if err := s.changeAccountDesktop(ctx, a.BrowserInstanceID, a, "browser"); err != nil {
+			return err
+		}
 	}
 	return s.sendAccountBrowser(ctx, a, address)
 }
 
-// Send the URL on stdin so SSH command arguments and sudo logs do not carry
-// official authorization links. The guest opens it in the account display.
+// Send the URL so it is never carried in SSH command arguments or sudo logs.
+// The guest opens it in the account display; in local host mode the account
+// browser is instead a host-side fingerprint Chromium window, so the URL is
+// handed to `lee-sandbox browser` without touching the guest.
 func (s *Server) sendAccountBrowser(parent context.Context, a claudeAccount, address string) error {
 	if !a.BrowserProfile || !validClaudeID(a.BrowserInstanceID) {
 		return errors.New("账号浏览器配置无效")
+	}
+	if s.accountBrowserOnHost() {
+		return s.launchHostAccountBrowser(a, address)
 	}
 	ctx, cancel := context.WithTimeout(parent, 10*time.Second)
 	defer cancel()
@@ -160,6 +175,39 @@ func (s *Server) sendAccountBrowser(parent context.Context, a claudeAccount, add
 	if err := cmd.Run(); err != nil {
 		return errors.New("账号浏览器未能打开页面，请确认配置已打开。")
 	}
+	return nil
+}
+
+// accountBrowserOnHost reports whether the account browser runs natively on
+// the host as fingerprint Chromium (the Code Sandbox model) instead of inside
+// the guest. Cloud containers and remote controllers have no host browser to
+// spawn, so they keep the original guest Firefox path.
+func (s *Server) accountBrowserOnHost() bool {
+	if containerenv.Configured(s.profile) {
+		return false
+	}
+	if s.remote != nil && s.remote.IsRemote() {
+		return false
+	}
+	return true
+}
+
+// launchHostAccountBrowser starts `lee-sandbox browser <id> <url>` on the host
+// and lets that subcommand own the Chromium window for its whole lifetime. The
+// caller's request returns as soon as the launcher starts; the window stays up
+// independent of the request lifecycle.
+func (s *Server) launchHostAccountBrowser(a claudeAccount, address string) error {
+	cmd := exec.Command(s.exe, "browser", a.BrowserInstanceID, address)
+	host.HideCommandWindow(cmd)
+	cmd.Dir = s.environmentDir()
+	if cmd.Dir == "" {
+		cmd.Dir = s.profile
+	}
+	cmd.Env = append(workloadChildEnv(), cage.ConfigEnv+"="+s.configPath)
+	if err := cmd.Start(); err != nil {
+		return errors.New("账号浏览器未能打开页面，请确认配置已打开。")
+	}
+	go func() { _ = cmd.Wait() }()
 	return nil
 }
 

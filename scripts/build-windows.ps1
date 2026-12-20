@@ -21,7 +21,7 @@ if ($OutputDirectory) {
 }
 if (-not $DependencyCache) { $DependencyCache = Join-Path $repository '_output/windows-deps' }
 if (Test-Path -LiteralPath (Join-Path $OutputDirectory 'Uninstall.exe')) { throw 'Do not build over an installed application. Choose a separate output directory and use the installer to upgrade.' }
-Assert-NoCageDataInBuildOutput $OutputDirectory
+Assert-NoLeeSandboxDataInBuildOutput $OutputDirectory
 Assert-WindowsWorkbenchTestBase
 Assert-WindowsRepositoryLinks $repository
 Assert-WindowsInteractiveDesktop
