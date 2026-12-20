@@ -54,7 +54,7 @@ Options:
                         'all' for everything,
                         'none' for nothing.
                       Available names:
-                        python, node, ruby, rust, golang, docker, firefox,
+                        python, node, ruby, rust, golang, docker,
                         gh, claude, opencode, codex, vibe, pi,
                         mcp-playwright, code-server, code-claude,
                         code-opencode, code-codex, code-vibe
@@ -72,21 +72,21 @@ Options:
                       Examples:
                         --preinstall=default,rust       # default set plus Rust
                         --preinstall=python,docker,claude
-                        --preinstall=node,firefox,opencode
+                        --preinstall=node,opencode
                         --preinstall=default,code-claude      # plus the editor
   --help              Show this help
 `
 
 // The software of the base, as agent-vm.setup.sh names it
 // (AGENT_VM_INSTALL_<NAME>).
-var software = []string{"python", "node", "ruby", "rust", "golang", "docker", "firefox", "gh", "claude", "opencode", "codex", "vibe", "pi",
+var software = []string{"python", "node", "ruby", "rust", "golang", "docker", "gh", "claude", "opencode", "codex", "vibe", "pi",
 	"code-server", "code-claude", "code-opencode", "code-codex", "code-vibe", "mcp-playwright"}
 
 // The default set. Opt-in: Ruby, Rust, Go, Pi (released several times a
 // week), Playwright MCP (a second browser-driving server, whose tools cost
 // context in every agent), and code-server with its extensions (an editor
 // most use on the host).
-var defaultSoftware = []string{"python", "node", "docker", "firefox", "gh", "claude", "opencode", "codex", "vibe"}
+var defaultSoftware = []string{"python", "node", "docker", "gh", "claude", "opencode", "codex", "vibe"}
 
 // skipPrereqs is for tests, on hosts without KVM.
 var skipPrereqs = false

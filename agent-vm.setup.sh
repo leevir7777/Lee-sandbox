@@ -95,7 +95,6 @@ INSTALL_RUBY="${AGENT_VM_INSTALL_RUBY:-0}"
 INSTALL_RUST="${AGENT_VM_INSTALL_RUST:-0}"
 INSTALL_GOLANG="${AGENT_VM_INSTALL_GOLANG:-0}"
 INSTALL_DOCKER="${AGENT_VM_INSTALL_DOCKER:-1}"
-INSTALL_FIREFOX="${AGENT_VM_INSTALL_FIREFOX:-1}"
 INSTALL_GH="${AGENT_VM_INSTALL_GH:-1}"
 INSTALL_CLAUDE="${AGENT_VM_INSTALL_CLAUDE:-1}"
 INSTALL_OPENCODE="${AGENT_VM_INSTALL_OPENCODE:-1}"
@@ -152,7 +151,6 @@ setup_done() {
     shell) [[ -s "$HOME/.zshenv" && -s "$HOME/.zshrc" ]] ;;
     mise) MISE_DISABLE_UPDATE_WARNING=1 "$HOME/.local/bin/mise" --version </dev/null >/dev/null ;;
     node) node --version </dev/null | grep -q '^v24\.' && command -v npm >/dev/null ;;
-    firefox) [[ -x /usr/bin/firefox-esr ]] ;;
     gh) gh --version </dev/null >/dev/null ;;
     claude) DISABLE_AUTOUPDATER=1 "$HOME/.local/bin/claude" --version </dev/null >/dev/null ;;
     editor) code-server --version --config /dev/null </dev/null >/dev/null && [[ -s "$HOME/.local/share/code-server/Machine/settings.json" ]] ;;
@@ -341,20 +339,6 @@ if [[ "$INSTALL_NODE" == "1" ]] && ! setup_done node; then
   apt_get update
   apt_get install -y --no-install-recommends nodejs
   setup_finished node
-fi
-
-if [[ "$INSTALL_FIREFOX" == "1" ]] && ! setup_done firefox; then
-  # Install Firefox and dependencies for headless browsing
-  echo "Installing Firefox..."
-  # xauth: xvfb-run needs it, and it is only a Recommends of xvfb.
-  # fonts-dejavu-core: with Liberation alone, fontconfig resolves the generic
-  # sans-serif and serif to Liberation Mono.
-  firefox_packages=(firefox-esr fonts-liberation fonts-dejavu-core xvfb xauth)
-  if [[ "${CLAUDE_CAGE:-}" == 1 ]]; then
-    cage_cache_firefox --no-install-recommends "${firefox_packages[@]}"
-  fi
-  apt_get install -y --no-install-recommends "${firefox_packages[@]}"
-  setup_finished firefox
 fi
 
 if [[ "$INSTALL_GH" == "1" ]] && ! setup_done gh; then
@@ -664,7 +648,7 @@ fi
 # instead of being copy-pasted per server.
 #
 # Usage: configure_mcp <server-name> <command> [arg...]
-#   configure_mcp playwright npx -y @playwright/mcp@latest --headless --browser firefox
+#   configure_mcp playwright npx -y @playwright/mcp@latest --headless
 #
 # Passing a command (rather than assuming npx) is what lets a server be
 # launched through `env VAR=value npx ...`: every one of the four formats below
@@ -752,16 +736,5 @@ any_agent_installed() {
   [[ "$HAS_CLAUDE" == "1" || "$HAS_OPENCODE" == "1" \
      || "$HAS_CODEX" == "1" || "$HAS_VIBE" == "1" ]]
 }
-
-if [[ "$INSTALL_MCP_PLAYWRIGHT" == "1" ]] && any_agent_installed; then
-  if [[ "$INSTALL_NODE" == "1" && "$INSTALL_FIREFOX" == "1" ]]; then
-    npx -y playwright@latest install firefox
-    configure_mcp playwright env PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright" \
-      npx -y @playwright/mcp@latest --headless --isolated \
-      --browser firefox
-  else
-    echo "Skipping Playwright MCP config: requires Node.js and Firefox." >&2
-  fi
-fi
 
 echo "VM setup complete."

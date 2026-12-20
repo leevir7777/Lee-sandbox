@@ -81,15 +81,15 @@ function applyBadge(status) {
   if (status === "ok") {
     text = BADGE_OK;
     color = COLOR_OK;
-    title = "Lee Sandbox · 安全隔离已开启";
+    title = "隔离环境 · 安全隔离已开启";
   } else if (status === "unknown") {
     text = BADGE_UNKNOWN;
     color = COLOR_UNKNOWN;
-    title = "Lee Sandbox · 未配置预期出口，隔离状态未知";
+    title = "隔离环境 · 未配置预期出口，隔离状态未知";
   } else {
     text = BADGE_BAD;
     color = COLOR_BAD;
-    title = "Lee Sandbox · 出口异常，点击查看";
+    title = "隔离环境 · 出口异常，点击查看";
   }
   chrome.action.setBadgeText({text: text});
   chrome.action.setBadgeBackgroundColor({color: color});

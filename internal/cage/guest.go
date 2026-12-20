@@ -347,9 +347,6 @@ func DebianPrepareScriptFor(preference string) string {
 	return "#!/bin/sh\n" + APTBootstrapScript + "\n" + debianMirrorChoice(preference) + DebianMirrorsScript
 }
 
-//go:embed firefox-download.py
-var firefoxDownload string
-
 func toolInstallFunctions() string {
 	return toolVersions + `
 cage_curl_download() {
@@ -358,28 +355,15 @@ cage_curl_download() {
 CAGE_DOWNLOAD_IDLE
 }
 ` + guestTools + `
-cage_install_firefox() {
-  cage_cache_firefox --no-install-recommends firefox-esr
-  cage_apt_get install -y --no-install-recommends firefox-esr
-}
 `
 }
 
 func ToolInstallPrelude() string {
-	return toolInstallFunctions() + `
-cage_cache_firefox() {
-  local status=0
-  sudo env APT_CONFIG="${CAGE_APT_CONFIG:-}" CAGE_SETUP_PROGRESS="${CAGE_SETUP_PROGRESS:-}" /usr/bin/python3 -I - "$@" <<'CAGE_FIREFOX_DOWNLOAD' || status=$?
-` + firefoxDownload + `
-CAGE_FIREFOX_DOWNLOAD
-  if (( status >= 128 )); then return "$status"; fi
-  if (( status != 0 )); then echo 'Firefox mirror prefetch unavailable; continuing with APT.' >&2; fi
-}
-`
+	return toolInstallFunctions()
 }
 
 func RequiredToolVersions() map[string]string {
-	result := map[string]string{"firefox": "Debian security repository"}
+	result := map[string]string{}
 	for _, line := range strings.Split(toolVersions, "\n") {
 		key, value, ok := strings.Cut(line, "=")
 		if !ok {
@@ -403,7 +387,6 @@ func ToolsUpdateScript() string { return ToolsUpdateScriptFor(false) }
 func ToolsUpdateScriptFor(tls12Compat bool) string {
 	return "set -euo pipefail\nexport PATH=\"$HOME/.local/bin:$PATH\"\n" + InstallTLS12Prelude(tls12Compat) + aptBootstrapScript(true) + ToolInstallPrelude() + `
 cage_apt_get update
-cage_install_firefox
 cage_apt_get install -y --no-install-recommends python3-xlib || echo 'python3-xlib is unavailable; displays keep their full refresh rate.' >&2
 cage_apt_get install -y --no-install-recommends xsettingsd || echo 'xsettingsd is unavailable; displays keep their configured density.' >&2
 cage_install_tool mise

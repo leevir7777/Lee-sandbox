@@ -61,27 +61,6 @@ jobs:
           node internal/cage/device-observation.test.mjs
           node internal/cage/browser-audit.test.mjs
           node --test internal/cage/browser-cookies.test.mjs ui/scripts/cursor-fallback.test.mjs
-  browser-popups:
-    needs: workflow-checks
-    # The Debian guest controller is Linux-only; hosts never run it directly.
-    runs-on: ubuntu-22.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Test Firefox ESR popups and phone sessions in an isolated Debian guest
-        run: |
-          docker build -t browser-fixture - <<'DOCKERFILE'
-          FROM node:24-trixie-slim
-          RUN apt-get update && apt-get install -y --no-install-recommends firefox-esr xvfb xauth openbox xsettingsd fonts-liberation \
-            && install -d -o node -g node /home/cage-browser /etc/workbench
-          ENV HOME=/home/cage-browser CAGE_POPUP_FIXTURE=1 CAGE_TEST_FIREFOX=/usr/bin/firefox-esr
-          USER node
-          DOCKERFILE
-          # xvfb-run must not be PID 1 or it waits indefinitely for Xvfb readiness.
-          docker run --rm --init --network none --shm-size=512m -v "$PWD/internal/cage:/project:ro" browser-fixture \
-            xvfb-run -a node --test --test-concurrency=1 /project/browser-popup.integration.mjs /project/browser-phone.test.mjs
   linux-integration:
     needs: workflow-checks
     # A hosted VM, not a container: the proxy lifecycle binds a physical
