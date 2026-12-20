@@ -21,12 +21,12 @@ func hiddenSysProcAttr() *syscall.SysProcAttr {
 
 // Distro is a registered WSL distribution, as read from the Lxss registry.
 type Distro struct {
-	Name        string
-	BasePath    string
-	Version     uint32
-	DefaultUID  uint32
-	Flags       uint32
-	DefaultEnv  []string
+	Name       string
+	BasePath   string
+	Version    uint32
+	DefaultUID uint32
+	Flags      uint32
+	DefaultEnv []string
 }
 
 // DistroRegistrations enumerates every registered WSL distribution from the
@@ -50,6 +50,10 @@ func DistroRegistrations() ([]Distro, error) {
 			continue
 		}
 		d := Distro{Name: name}
+		// The subkey is a GUID; the distribution's name is its value.
+		if v, _, err := sub.GetStringValue("DistributionName"); err == nil {
+			d.Name = v
+		}
 		if v, _, err := sub.GetStringValue("BasePath"); err == nil {
 			d.BasePath = strings.TrimSuffix(strings.TrimPrefix(v, `\\?\`), `\`)
 		}
@@ -80,9 +84,21 @@ func ReadDistroRegistration(distroName string) (Distro, bool, error) {
 		return Distro{}, false, err
 	}
 	for _, d := range distros {
-		if d.Name == distroName {
+		if SameWSLDistroName(d.Name, distroName) {
 			return d, true, nil
 		}
 	}
 	return Distro{}, false, nil
+}
+
+// computeServiceInstalled reports whether the Host Compute Service (vmcompute)
+// is installed: WSL2's virtual machines run on it, and wsl.exe fails every
+// start with HCS_E_SERVICE_NOT_AVAILABLE where it is not.
+func computeServiceInstalled() bool {
+	key, err := registry.OpenKey(registry.LOCAL_MACHINE, `SYSTEM\CurrentControlSet\Services\vmcompute`, registry.QUERY_VALUE)
+	if err != nil {
+		return false
+	}
+	key.Close()
+	return true
 }

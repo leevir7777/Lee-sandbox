@@ -33,18 +33,31 @@ func SameWSLDistroName(a, b string) bool {
 	return strings.EqualFold(a, b)
 }
 
+// DistroPrefix starts every distribution Lee Sandbox registers. Only
+// distributions with it are listed, stopped or removed: a user's own
+// distributions are never touched. Code Sandbox keeps the same scheme with
+// its own tag.
+const DistroPrefix = "lee-sandbox-"
+
 // InstanceStorageName names the per-sandbox storage directory for a sandbox
 // identifier, mirroring Code Sandbox's InstanceStorageName which prefixes
 // each sandbox's WSL storage with a stable product tag.
 func InstanceStorageName(sandboxID string) string {
-	return "lee-sandbox-" + SafeName(sandboxID)
+	return DistroPrefix + SafeName(sandboxID)
 }
 
 // DistroNameFor returns the WSL distribution name for a sandbox identifier.
 // Code Sandbox names each distribution after its sandbox (sbx-<id>); Lee
 // Sandbox keeps the same per-sandbox scheme under its own product tag.
 func DistroNameFor(sandboxID string) string {
-	return "lee-sandbox-" + SafeName(sandboxID)
+	return DistroPrefix + SafeName(sandboxID)
+}
+
+// Owned reports whether a registered distribution is Lee Sandbox's own: its
+// name carries the product prefix. No other distribution is ever listed,
+// stopped or unregistered by the WSL2 backend.
+func Owned(distroName string) bool {
+	return strings.HasPrefix(strings.ToLower(distroName), DistroPrefix)
 }
 
 // PrepareWSLStorageDirectory creates (or verifies) the per-sandbox storage

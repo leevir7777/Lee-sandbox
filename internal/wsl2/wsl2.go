@@ -1,15 +1,11 @@
-// Package wsl2 mirrors Code Sandbox's native WSL2 backend (its runutil
-// package): managing per-sandbox WSL distributions directly through
-// wsl.exe, instead of running Lima's WSL2 driver. This is the Windows half
-// of Code Sandbox's dual backend (IsWSLCommand on Windows, IsLimaCommand on
-// macOS/Linux). It lives alongside the existing Lima backend rather than
-// replacing it, exactly as Code Sandbox keeps both.
 package wsl2
 
 import (
+	"bytes"
 	"errors"
 	"os"
 	"os/exec"
+	"regexp"
 	"runtime"
 	"strings"
 )
@@ -26,6 +22,11 @@ func IsWSLCommand() bool {
 func IsLimaCommand() bool {
 	return !IsWSLCommand()
 }
+
+// ErrUnavailable is returned where the host has no WSL2 to run a
+// distribution on: no wsl.exe, the optional component not enabled, or no
+// version 2 kernel. Callers on Windows fall back to the Lima backend.
+var ErrUnavailable = errors.New("WSL2 在此系统上不可用：请启用“适用于 Linux 的 Windows 子系统”并安装 WSL2 内核（wsl --install），或改用 Lima 后端")
 
 // wslExecutable returns the wsl.exe to invoke. Code Sandbox requires the
 // trusted System32 wsl.exe and refuses a reparse point standing in for it.
@@ -45,10 +46,11 @@ func wslExecutable() (string, error) {
 	return path, nil
 }
 
-// command builds an exec.Cmd for wsl.exe with the given arguments. The
-// window is hidden, matching the owner-process model used by the rest of the
-// host-side launchers.
-func command(args ...string) (*exec.Cmd, error) {
+// NewCommand builds an exec.Cmd for wsl.exe with the given arguments. The
+// console window is hidden, matching the owner-process model used by the rest
+// of the host-side launchers. Shell is the exception: its input and output
+// stay with the caller's console.
+func NewCommand(args ...string) (*exec.Cmd, error) {
 	exe, err := wslExecutable()
 	if err != nil {
 		return nil, err
@@ -58,36 +60,78 @@ func command(args ...string) (*exec.Cmd, error) {
 	return cmd, nil
 }
 
-// RunCommand runs a raw wsl.exe command (for example --status, --terminate,
-// --unregister) and returns its combined output. Errors from wsl.exe are
-// returned as-is so callers can branch on the exit behaviour.
+// command builds a hidden wsl.exe process.
+func command(args ...string) (*exec.Cmd, error) {
+	return NewCommand(args...)
+}
+
+// RunCommand runs a raw wsl.exe command (for example --import, --terminate,
+// --unregister) and returns its combined output as UTF-8. Errors from
+// wsl.exe are returned as-is so callers can branch on the exit behaviour.
 func RunCommand(args ...string) (string, error) {
 	cmd, err := command(args...)
 	if err != nil {
 		return "", err
 	}
 	out, err := cmd.CombinedOutput()
-	return string(out), err
+	return string(decodeOutput(out)), err
 }
 
-// RunCommandOutput runs wsl.exe and returns its stdout. It is the direct
-// equivalent of Code Sandbox's runutil.RunCommandOutput.
+// RunCommandOutput runs wsl.exe and returns its stdout as UTF-8. A failed
+// command has its stderr appended, so the error is explained where it
+// happened. It is the direct equivalent of Code Sandbox's
+// runutil.RunCommandOutput.
 func RunCommandOutput(args ...string) (string, error) {
 	cmd, err := command(args...)
 	if err != nil {
 		return "", err
 	}
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
 	out, err := cmd.Output()
-	return string(out), err
+	if err != nil && stderr.Len() > 0 {
+		out = append(out, stderr.Bytes()...)
+	}
+	return string(decodeOutput(out)), err
 }
 
 // DistroCommand runs a command inside a named distribution via
 // `wsl.exe -d <distro> -- <cmd...>`, the guest execution path Code Sandbox
-// uses instead of Lima's SSH hostagent.
+// uses instead of Lima's SSH hostagent. The command's output is returned as
+// it was written.
 func DistroCommand(distro string, cmdline ...string) (string, error) {
-	args := []string{"-d", distro, "--"}
-	args = append(args, cmdline...)
-	return RunCommandOutput(args...)
+	return RunCommandOutput(Exec(distro, cmdline...)...)
+}
+
+// Available reports whether a distribution can be started on this host:
+// wsl.exe answers --status, and the Host Compute Service that runs WSL2
+// virtual machines is installed. A machine can have distributions registered
+// and no compute service to start them on (wsl.exe then fails with
+// HCS_E_SERVICE_NOT_AVAILABLE); Lima stays the backend there.
+func Available() bool {
+	if !IsWSLCommand() {
+		return false
+	}
+	if _, err := RunCommandOutput("--status"); err != nil {
+		return false
+	}
+	return computeServiceInstalled()
+}
+
+var versionRe = regexp.MustCompile(`([0-9]+)\.([0-9]+)\.([0-9]+)`)
+
+// Version returns the WSL version wsl.exe reports, as "major.minor.patch",
+// or empty where it does not say.
+func Version() string {
+	out, err := RunCommandOutput("--version")
+	if err != nil {
+		return ""
+	}
+	m := versionRe.FindStringSubmatch(out)
+	if m == nil {
+		return ""
+	}
+	return m[0]
 }
 
 // ShellQuote quotes a value for a POSIX shell, matching the intent of Code

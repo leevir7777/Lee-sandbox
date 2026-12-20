@@ -25,3 +25,7 @@ func DistroRegistrations() ([]Distro, error) { return nil, nil }
 func ReadDistroRegistration(distroName string) (Distro, bool, error) {
 	return Distro{}, false, nil
 }
+
+// computeServiceInstalled is false outside Windows: there is no Host
+// Compute Service there.
+func computeServiceInstalled() bool { return false }

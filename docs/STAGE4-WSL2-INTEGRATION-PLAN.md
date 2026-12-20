@@ -6,6 +6,46 @@
 
 ---
 
+## 零、实测校正与当前状态（2026-12-21）
+
+本节以**本机 Code Sandbox 0.4.14 的真实安装**为准：`C:/Users/ASUS/AppData/Local/CodeSandbox/` 下的 rootfs 镜像（`rootfs/amd64/3c554dd5ea7b-rootfs-linux-amd64.tar`，765 MB）与 `runtimes/sbx-*/base-environment.json`。下文第三节与第五节里取自 VMware 虚拟机旧版（0.4.x 之前）的描述与之不符的，以本节为准。
+
+### 0.1 核实到的事实
+
+| 项目 | Code Sandbox 0.4.14 实际情况 |
+|---|---|
+| 后端 | `backend: "wsl2"`，每个沙箱一个发行版 `code-sandbox-sbx-<id>`，数据目录 `persistent-data\sbx-<id>\workspace` |
+| 镜像 | 预先制作好的 rootfs tar（`etc/code-sandbox-image/prebaked`：`runtime=headless`、`claude=2.1.222`、`sing-box=v1.13.14`、`guestd_version=1.0.0`），用 `wsl.exe --import` 导入，无需 VHDX 转换 |
+| `etc/wsl.conf` | `[boot] systemd=true` 与 `[user] default=workspace`；**没有** `guiApplications=false` |
+| 账号 | 默认用户 `workspace`（uid 1000，家目录 `/workspace`），`etc/sudoers.d/code-sandbox-workspace` 给予免密 sudo；root 未被锁定 |
+| guest 服务 | `code-sandbox-guestd.service`（root 运行的常驻进程，带 `firewall-sync` / `firewall-clear` / `daemon` 三个子命令，读 `/run/code-sandbox/guest-runtime/config.json`）。网络隔离由它完成，**没有**名为 `network-namespace` 的 systemd 单元 |
+| guest 里的工具 | Claude **Code 命令行** 2.1.222（`/workspace/.local/bin/claude`） |
+| 图形环境 | **没有** Xvfb、TigerVNC、openbox、noVNC、websockify，**也没有 Claude Desktop**。浏览器是宿主侧的指纹 Chromium |
+| wsl.exe 输出 | 自身消息（list、status、报错）为不带 BOM 的 UTF-16LE；发行版内命令的输出原样返回 |
+
+由此纠正两处此前的判断：
+
+1. **「Code Sandbox 的 Claude Desktop 是无头运行」不成立。** Code Sandbox 的 guest 里根本没有 Claude Desktop，也没有任何显示服务；它是带 Claude Code 命令行的无头沙箱。
+2. **「必须把 rootfs 转成 ext4 VHDX 再 `--import-in-place`」不成立。** 真实分发物就是 rootfs tar，直接 `--import`。
+
+### 0.2 已实现（`internal/wsl2` + `internal/vm/wsl2*.go`）
+
+- `wsl2` 包对齐真实契约：`wsl.conf` 写 `systemd=true` + 默认用户 + `[network] hostname=`；只建 `workspace` 一个账号并给免密 sudo；`Import` 按 `.vhdx` 走 `--import-in-place`，其余走 `--import --version 2`；wsl.exe 输出按 UTF-16LE 解码；`Running()` 用 `--list --running`（不依赖本地化的状态列）；`Available()` 同时要求 wsl.exe 应答与 `vmcompute` 服务已安装。
+- `vm.WSL2` 完整实现 `vm.Backend`（List / Get / Create / Clone / Edit / Start / Stop / Delete / Shell），只管理带 `lee-sandbox-` 前缀的发行版，用户自己的发行版不会被列出、停止或删除。
+- `internal/cli/app.go` 用 `LEE_SANDBOX_VM_BACKEND=wsl2` 选择该后端；发行版与 rootfs 所在目录可用 `LEE_SANDBOX_WSL_HOME` 指定，rootfs 可用 `LEE_SANDBOX_ROOTFS` 指定。
+- 真实验证：`TestWSL2RoundTrip`（设置 `LEE_SANDBOX_WSL2_TEST_ROOTFS` 后才会运行）在 VMware 虚拟机上以真实 rootfs 跑通「导入 → 配置 → 启动 → 执行命令 → 克隆 → 停止 → 删除」，约 30 秒，结束后无残留。
+
+### 0.3 尚未完成（WSL2 后端成为 Windows 默认之前的必要工作）
+
+当前 `LEE_SANDBOX_VM_BACKEND` 的默认值在所有平台仍是 `lima`。原因：工作台的 guest 准备（`setup` / `vm-start`）、网络闸门（limaembed 内的 netguard 与出口闸门）和 guest 连接方式（`internal/workbench/guest_link.go` 的 SSH 转发）都绑定在 Lima 上。若现在切换默认值，VM 命令管理的会是工作台无法启动的 WSL2 发行版。需要完成：
+
+1. 工作台的 guest 连接改为 `wsl.exe -d`（实现 `workbench.Guest` 接口），替代 SSH 及其端口转发。
+2. guest 工具的安装与启动改走 WSL2（现有脚本按 Debian 13 编写，需要一份带 systemd 的 Ubuntu 或 Debian rootfs 作为 `rootfs.tar`）。
+3. 出口闸门与网络隔离接到 WSL2 的宿主代理上（对应 `code-sandbox-guestd` 的职责）。
+4. 以上完成后再把 Windows 的默认值改为 `wsl2`，WSL2 不可用时回退 Lima。
+
+---
+
 ## 一、当前 Lima 启动链路梳理
 
 ### 1.1 进程入口与后端分发

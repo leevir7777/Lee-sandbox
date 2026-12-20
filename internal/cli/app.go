@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 
 	"github.com/leevir7777/Lee-sandbox/internal/cage"
@@ -16,6 +17,7 @@ import (
 	"github.com/leevir7777/Lee-sandbox/internal/ui"
 	"github.com/leevir7777/Lee-sandbox/internal/vm"
 	"github.com/leevir7777/Lee-sandbox/internal/vmname"
+	"github.com/leevir7777/Lee-sandbox/internal/wsl2"
 )
 
 // app is what the commands work with.
@@ -195,6 +197,13 @@ func newApp(io IO) (*app, error) {
 		e.privateStorage = append(e.privateStorage, filepath.Dir(config))
 	}
 	e.newBack = func() (vm.Backend, error) {
+		backend := vmBackend()
+		if backend == vmBackendWSL2 {
+			// Code Sandbox's Windows backend: each sandbox a WSL2
+			// distribution run through wsl.exe. Asked for by name, it
+			// is an error to have none, not a quiet change of backend.
+			return vm.NewWSL2(WSLHome(st), string(st))
+		}
 		// Every VM there is agent-vm's: list, rm and destroy-all take them
 		// all. Never a Lima home the user's own VMs live in.
 		if h := LimaHome(st); sameDir(h, oldLimaHome()) {
@@ -203,6 +212,42 @@ func newApp(io IO) (*app, error) {
 		return vm.NewLima(LimaHome(st), string(st))
 	}
 	return e, nil
+}
+
+// The backends LEE_SANDBOX_VM_BACKEND names.
+const (
+	vmBackendLima = "lima"
+	vmBackendWSL2 = "wsl2"
+)
+
+// vmBackend is the backend the VM commands use on this machine, from
+// LEE_SANDBOX_VM_BACKEND: "wsl2" for Code Sandbox's Windows backend, "lima"
+// (the default, and the only one off Windows) for Lima's.
+//
+// The default stays Lima everywhere because the workbench provisions and
+// reaches its environment through Lima (its guest setup, the network gate
+// and the SSH transport); the VM commands would otherwise look after WSL2
+// distributions the workbench cannot start. On Windows Lima runs its guest
+// on WSL2 all the same, through its own driver.
+func vmBackend() string {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("LEE_SANDBOX_VM_BACKEND"))) {
+	case vmBackendWSL2:
+		if wsl2.IsWSLCommand() {
+			return vmBackendWSL2
+		}
+	case vmBackendLima, "":
+	}
+	return vmBackendLima
+}
+
+// WSLHome is where the WSL2 backend keeps its distributions: their disks,
+// the rootfs image new ones are imported from. LEE_SANDBOX_WSL_HOME
+// overrides it, made absolute.
+func WSLHome(st state.Dir) string {
+	if h := os.Getenv("LEE_SANDBOX_WSL_HOME"); h != "" {
+		return paths.Host(absOr(h))
+	}
+	return st.Path("wsl")
 }
 
 func (e *app) instanceName(dir string) string {

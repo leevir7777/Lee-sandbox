@@ -2,13 +2,29 @@ package wsl2
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
 	"strings"
 )
 
+// Import creates a distribution from a rootfs image, the way Code Sandbox
+// ships its guest: `wsl.exe --import <distro> <dir> <image> --version 2`.
+// image is a rootfs tar (plain or gzipped) or, with importInPlace, an ext4
+// VHDX that is registered where it lies.
+func Import(distroName, installDir, image string) (string, error) {
+	if filepath.Ext(strings.ToLower(image)) == ".vhdx" {
+		return ImportInPlace(distroName, image)
+	}
+	if err := os.MkdirAll(installDir, 0o700); err != nil {
+		return "", fmt.Errorf("wsl2: create install dir: %w", err)
+	}
+	return RunCommand("--import", distroName, installDir, image, "--version", "2")
+}
+
 // ImportInPlace imports a distribution from an existing ext4 VHDX without
-// copying it, the exact mechanism Code Sandbox uses
-// (`wsl.exe --import-in-place <distro> <vhdx>`). The VHDX must be a valid
-// ext4 filesystem image.
+// copying it (`wsl.exe --import-in-place <distro> <vhdx>`). The VHDX must be
+// a valid ext4 filesystem image.
 func ImportInPlace(distroName, vhdxPath string) (string, error) {
 	return RunCommand("--import-in-place", distroName, vhdxPath)
 }
@@ -25,26 +41,55 @@ func Unregister(distroName string) (string, error) {
 	return RunCommand("--unregister", distroName)
 }
 
-// Status returns the distribution's status line (--status), or empty when
-// the distribution is not running.
-func Status(distroName string) (string, error) {
-	return RunCommandOutput("--status", distroName)
+// Registered lists the names of every registered distribution. Windows
+// writes it as UTF-16LE whatever the locale; the names themselves are the
+// only thing read.
+func Registered() ([]string, error) {
+	out, err := RunCommandOutput("--list", "--quiet")
+	if err != nil {
+		return nil, err
+	}
+	var names []string
+	for _, line := range strings.Split(out, "\n") {
+		if name := strings.TrimSpace(line); name != "" {
+			names = append(names, name)
+		}
+	}
+	sort.Strings(names)
+	return names, nil
 }
 
-// IsRunning reports whether a distribution is currently running, based on
-// --status output (a running distribution prints a status line).
+// Running lists the names of the distributions that are running. wsl.exe
+// answers with an error when none is, which is an empty list here. The state
+// column of --list --verbose is localized, so it is not read.
+func Running() ([]string, error) {
+	out, err := RunCommandOutput("--list", "--running", "--quiet")
+	if err != nil {
+		// No distribution running: wsl.exe exits with its message on stdout.
+		return nil, nil
+	}
+	var names []string
+	for _, line := range strings.Split(out, "\n") {
+		if name := strings.TrimSpace(line); name != "" {
+			names = append(names, name)
+		}
+	}
+	return names, nil
+}
+
+// IsRunning reports whether a distribution is currently running. Its name
+// is matched the way WSL does: case-insensitively.
 func IsRunning(distroName string) (bool, error) {
-	out, err := Status(distroName)
+	running, err := Running()
 	if err != nil {
 		return false, err
 	}
-	return strings.TrimSpace(out) != "", nil
-}
-
-// ListVerbose returns the full `wsl.exe --list --verbose` output, used to
-// discover running distributions and their versions.
-func ListVerbose() (string, error) {
-	return RunCommandOutput("--list", "--verbose")
+	for _, name := range running {
+		if SameWSLDistroName(name, distroName) {
+			return true, nil
+		}
+	}
+	return false, nil
 }
 
 // InstalledDistro returns true when a distribution with the given name is
@@ -68,5 +113,5 @@ func Exec(distroName string, cmdline ...string) []string {
 // VersionString is a human-readable description of this backend for
 // diagnostics and error messages.
 func VersionString() string {
-	return fmt.Sprintf("native wsl2 backend (distro prefix %q)", "lee-sandbox-")
+	return fmt.Sprintf("native wsl2 backend (distro prefix %q)", DistroPrefix)
 }
