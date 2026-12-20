@@ -761,18 +761,6 @@ func TestGeneratedGuestScriptsParseAsBash(t *testing.T) {
 	}
 }
 
-func TestFirefoxPrefetchFallsBackButPropagatesCancellation(t *testing.T) {
-	skipGuestScriptOnWindows(t)
-	for _, status := range []int{1, 143} {
-		cmd := exec.Command("bash", "-c", fmt.Sprintf("set -e\nsudo() { cat >/dev/null; return %d; }\n", status)+ToolInstallPrelude()+"cage_cache_firefox --only-upgrade firefox\necho normal-apt")
-		out, err := cmd.CombinedOutput()
-		fellBack := err == nil && strings.Contains(string(out), "normal-apt")
-		if (status == 1 && !fellBack) || (status == 143 && (err == nil || cmd.ProcessState.ExitCode() != 143)) {
-			t.Fatalf("prefetch exit %d: %v %s", status, err, out)
-		}
-	}
-}
-
 func TestPinnedToolInstallerRejectsWrongHashBeforeInstalling(t *testing.T) {
 	skipGuestScriptOnWindows(t)
 	dir := t.TempDir()

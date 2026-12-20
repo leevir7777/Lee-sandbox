@@ -67,11 +67,13 @@ func TestSubcommandHelpText(t *testing.T) {
 
 func TestSetupPreinstallKeepsWorkbenchTools(t *testing.T) {
 	for _, c := range []struct{ in, want []string }{
-		{[]string{"--preinstall=default"}, []string{"--preinstall=default,firefox,code-server"}},
-		{[]string{"--preinstall=python,code-server", "--disk", "30"}, []string{"--preinstall=python,code-server,firefox", "--disk", "30"}},
-		{[]string{"--preinstall", "--disk", "30"}, []string{"--preinstall=default,firefox,code-server", "--disk", "30"}},
-		{[]string{"--preinstall", "none"}, []string{"--preinstall=none,firefox,code-server"}},
-		{[]string{"--preinstall="}, []string{"--preinstall=default,firefox,code-server"}},
+		// The workbench's tools are code-server alone: the browser is the
+		// host's fingerprint Chromium, and no browser is installed in the guest.
+		{[]string{"--preinstall=default"}, []string{"--preinstall=default,code-server"}},
+		{[]string{"--preinstall=python,code-server", "--disk", "30"}, []string{"--preinstall=python,code-server", "--disk", "30"}},
+		{[]string{"--preinstall", "--disk", "30"}, []string{"--preinstall=default,code-server", "--disk", "30"}},
+		{[]string{"--preinstall", "none"}, []string{"--preinstall=none,code-server"}},
+		{[]string{"--preinstall="}, []string{"--preinstall=default,code-server"}},
 		{[]string{"--disk", "30"}, []string{"--disk", "30"}},
 	} {
 		if got := requireWorkbenchTools(c.in); !slices.Equal(got, c.want) {

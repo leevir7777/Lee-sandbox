@@ -106,8 +106,8 @@ func TestSetupPreinstall(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"--preinstall=default"}, "python,node,docker,firefox,gh,claude,opencode,codex,vibe"},
-		{[]string{"--preinstall", "--disk", "20"}, "python,node,docker,firefox,gh,claude,opencode,codex,vibe"},
+		{[]string{"--preinstall=default"}, "python,node,docker,gh,claude,opencode,codex,vibe"},
+		{[]string{"--preinstall", "--disk", "20"}, "python,node,docker,gh,claude,opencode,codex,vibe"},
 		{[]string{"--preinstall=none"}, ""},
 		{[]string{"--preinstall=all"}, strings.Join(software, ",")},
 		{[]string{"--preinstall=python, docker,claude"}, "python,docker,claude"},
@@ -183,10 +183,10 @@ func TestSetupWizard(t *testing.T) {
 		"n",                   // the default set
 		"", "n", "y", "n", "", // Claude, OpenCode, Codex, Vibe, Pi
 		"y", "2", // code-server, extension only
-		"n", "y", "n", "y", // Docker, Firefox, gh, Playwright MCP
+		"n", "n", "y", // Docker, gh, Playwright MCP
 		"n", "y", "", "", // Python, Ruby, Rust, Go
 		"n", "15", "", "3") // resources
-	if got := on(exportsOf(t, stdin)); got != "node,ruby,firefox,code-server,code-claude,code-codex,mcp-playwright" {
+	if got := on(exportsOf(t, stdin)); got != "node,ruby,code-server,code-claude,code-codex,mcp-playwright" {
 		t.Errorf("picked: %s", got)
 	}
 	if b := te.fake.VMs[vmname.Template]; b.CPUs != 3 || b.Memory != 4<<30 || b.Disk != 15<<30 {
@@ -202,12 +202,12 @@ func TestSetupWizard(t *testing.T) {
 		"n",                    // the default set
 		"n", "y", "n", "n", "", // Claude, OpenCode, Codex, Vibe, Pi
 		"y", "2", // code-server, extension only
-		"n", "n", "n", // Docker, Firefox, gh
+		"n", "n", "n", // Docker, gh, Playwright MCP
 		"n", "n", "", "", "", // Python, Node, Ruby, Rust, Go
 		"", // resources
 	)
 	if got := on(exportsOf(t, stdin)); got != "opencode,code-server,code-opencode" {
-		t.Errorf("opencode extension: %s", got)
+		t.Errorf("opencode extension: %s\n%s", got, te.out())
 	}
 	if !strings.Contains(te.out(), "OpenCode's extension needs its command line: it stays installed.") {
 		t.Errorf("note not shown: %s", te.out())

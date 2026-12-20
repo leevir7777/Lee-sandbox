@@ -119,13 +119,16 @@ func TestGuestPluginFilesAreCopiedWhole(t *testing.T) {
 	}
 	done := make(chan error, 1)
 	go func() { done <- left.Wait() }()
-	for range 50 {
-		if _, err := os.Stat(filepath.Join(home, folder+".pid")); err == nil {
+	// Wait for the record of the program left running: a slow or
+	// race-instrumented runner takes longer than a fixed pause to write
+	// it, and the next start can only end what is recorded.
+	pidFile := filepath.Join(home, folder+".pid")
+	for range 500 {
+		if recorded, err := os.ReadFile(pidFile); err == nil && strings.TrimSpace(string(recorded)) != "" {
 			break
 		}
 		time.Sleep(20 * time.Millisecond)
 	}
-	time.Sleep(100 * time.Millisecond)
 	if output, err := run("tool", "next").Output(); err != nil || string(output) != "bare next\n" {
 		t.Fatalf("second start: %v %q", err, output)
 	}
