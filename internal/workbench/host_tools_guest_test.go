@@ -6,6 +6,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -119,15 +120,20 @@ func TestGuestPluginFilesAreCopiedWhole(t *testing.T) {
 	}
 	done := make(chan error, 1)
 	go func() { done <- left.Wait() }()
-	// Wait for the record of the program left running: a slow or
-	// race-instrumented runner takes longer than a fixed pause to write
-	// it, and the next start can only end what is recorded.
-	pidFile := filepath.Join(home, folder+".pid")
+	// Wait until the record names the program left running. The runs before
+	// left a record of their own, so the file existing says nothing: on a
+	// loaded machine the new shell takes longer than any fixed pause to
+	// write its pid, and the next start could only end what is recorded.
+	want := strconv.Itoa(left.Process.Pid) + "\n"
 	for range 500 {
-		if recorded, err := os.ReadFile(pidFile); err == nil && strings.TrimSpace(string(recorded)) != "" {
+		if recorded, err := os.ReadFile(filepath.Join(home, folder+".pid")); err == nil && string(recorded) == want {
 			break
 		}
 		time.Sleep(20 * time.Millisecond)
+	}
+	if recorded, _ := os.ReadFile(filepath.Join(home, folder+".pid")); string(recorded) != want {
+		_ = left.Process.Kill()
+		t.Fatalf("the program left running recorded %q, want %q", recorded, want)
 	}
 	if output, err := run("tool", "next").Output(); err != nil || string(output) != "bare next\n" {
 		t.Fatalf("second start: %v %q", err, output)
