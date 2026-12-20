@@ -146,7 +146,7 @@ func (s *Server) openAccountBrowserPage(ctx context.Context, a claudeAccount, ad
 		return errors.New("此账号没有独立浏览器配置")
 	}
 	// In local host mode the account browser is a host-side fingerprint
-	// Chromium window; there is no guest Firefox desktop to start, so skip the
+	// Chromium window; there is no guest browser desktop to start, so skip the
 	// guest desktop lifecycle and launch directly on the host.
 	if !s.accountBrowserOnHost() {
 		if err := s.changeAccountDesktop(ctx, a.BrowserInstanceID, a, "browser"); err != nil {
@@ -181,7 +181,7 @@ func (s *Server) sendAccountBrowser(parent context.Context, a claudeAccount, add
 // accountBrowserOnHost reports whether the account browser runs natively on
 // the host as fingerprint Chromium (the Code Sandbox model) instead of inside
 // the guest. Cloud containers and remote controllers have no host browser to
-// spawn, so they keep the original guest Firefox path.
+// spawn, so they keep the guest browser path.
 func (s *Server) accountBrowserOnHost() bool {
 	if containerenv.Configured(s.profile) {
 		return false

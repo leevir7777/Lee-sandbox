@@ -290,7 +290,7 @@ func (s *Server) changeAccountDesktop(parent context.Context, instance string, a
 		}
 		msg := "Desktop 操作失败，请确认已安装 Claude Desktop 并检查客机服务"
 		if action == "browser" {
-			msg = "账号浏览器未能打开，请检查 Firefox 和环境网络。"
+			msg = "账号浏览器未能打开，请检查环境网络。"
 		}
 		if bytes.Contains(output, []byte("请先关闭该账号的 Desktop")) {
 			return errors.New("请先关闭该账号的 Desktop，再启用账号浏览器")
