@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 )
 
 // FingerprintLaunchRequest carries everything needed to launch a
@@ -34,6 +35,10 @@ type FingerprintLaunchRequest struct {
 	EnginePath string
 	// Seed overrides the fingerprint seed derived from SandboxID.
 	Seed string
+	// StartURL is the launch URL(s) appended as positional arguments, matching
+	// Code Sandbox's "https://ip.me/ https://ipcheck.ing/" launch contract.
+	// Empty falls back to the default IP-echo pair.
+	StartURL string
 	// DebugPort is the CDP --remote-debugging-port value. When zero, a free
 	// loopback port is allocated and returned via the launch result so the
 	// caller can dial the browser for login handling (Code Sandbox's CDP
@@ -180,7 +185,7 @@ func LaunchFingerprintBrowserResult(ctx context.Context, req FingerprintLaunchRe
 		},
 	}
 
-	args := buildFingerprintArgs(cfg, req.ProxyURL, enginePath, debugPort)
+	args := buildFingerprintArgs(cfg, req.ProxyURL, enginePath, debugPort, startURLFor(req.StartURL))
 
 	cmd := exec.CommandContext(ctx, enginePath, args...)
 	cmd.Env = append(os.Environ(),
@@ -193,4 +198,14 @@ func LaunchFingerprintBrowserResult(ctx context.Context, req FingerprintLaunchRe
 		return nil, "", "", nil, fmt.Errorf("fingerprint browser: start engine: %w", err)
 	}
 	return cmd, guardDir, loginDir, &FingerprintLaunchResult{DebugPort: debugPort}, nil
+}
+
+// startURLFor resolves the launch URL(s): an explicit request value wins, and
+// an empty value falls back to Code Sandbox's default IP-echo pair so the
+// browser always opens with the egress IP visible.
+func startURLFor(requested string) string {
+	if strings.TrimSpace(requested) != "" {
+		return requested
+	}
+	return defaultFingerprintStartURL
 }

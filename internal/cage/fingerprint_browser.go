@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strconv"
+	"strings"
 )
 
 // FingerprintBrowserConfig mirrors Code Sandbox's fingerprint.json profile.
@@ -145,9 +146,14 @@ func fingerprintEngineBinaryName() string {
 	}
 }
 
+// defaultFingerprintStartURL is the launch URL Code Sandbox passes to its
+// fingerprint browser: both IP-echo services open on launch so the user sees
+// the sandbox's egress IP immediately. It mirrors Code Sandbox's fingerprint.json
+// launch contract (the positional URLs after the flags).
+const defaultFingerprintStartURL = "https://ip.me/ https://ipcheck.ing/"
+
 // fingerprintBrowserDefaults returns the engine path and default arguments
 // aligned with Code Sandbox's fingerprint-chromium launch contract.
-//
 // Engine resolution order (configurable so a Lee Sandbox install can point at
 // a self-built engine, an official release, or a reused installation):
 //  1. LEE_SANDBOX_FINGERPRINT_ENGINE env var (absolute path to the engine binary)
@@ -192,8 +198,10 @@ func fingerprintEnginePath() string {
 // fingerprint-chromium; the flags below are exactly the fingerprint + isolation
 // flags Code Sandbox passes. debugPort, when non-zero, adds the
 // --remote-debugging-port flag Code Sandbox uses to drive login handling over
-// CDP.
-func buildFingerprintArgs(cfg *FingerprintBrowserConfig, proxyURL, enginePath string, debugPort int) []string {
+// CDP. startURL, when non-empty, is appended as the positional launch URL(s)
+// Code Sandbox passes (its default is "https://ip.me/ https://ipcheck.ing/",
+// opening both to show the egress IP on launch).
+func buildFingerprintArgs(cfg *FingerprintBrowserConfig, proxyURL, enginePath string, debugPort int, startURL string) []string {
 	args := []string{
 		"--fingerprint=" + cfg.FingerprintSeed,
 		"--fingerprint-platform=" + cfg.FingerprintPlatform,
@@ -233,6 +241,13 @@ func buildFingerprintArgs(cfg *FingerprintBrowserConfig, proxyURL, enginePath st
 		// rejects any browser process that lacks it (see runtime guardian).
 		"--lee-sandbox-runtime-guardian",
 	)
+	if startURL != "" {
+		// The launch URL(s) are positional arguments, exactly as Code Sandbox
+		// passes "https://ip.me/ https://ipcheck.ing/" after the flags.
+		for _, u := range strings.Fields(startURL) {
+			args = append(args, u)
+		}
+	}
 	return args
 }
 

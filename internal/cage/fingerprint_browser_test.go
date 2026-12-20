@@ -19,7 +19,7 @@ func TestBuildFingerprintArgs(t *testing.T) {
 	}
 	cfg.Profile.Device.HardwareConcurrency = 12
 
-	args := buildFingerprintArgs(cfg, "socks5://127.0.0.1:35235", `C:\tmp\chrome.exe`, 52373)
+	args := buildFingerprintArgs(cfg, "socks5://127.0.0.1:35235", `C:\tmp\chrome.exe`, 52373, "")
 	joined := strings.Join(args, " ")
 
 	for _, want := range []string{
@@ -43,6 +43,32 @@ func TestBuildFingerprintArgs(t *testing.T) {
 		if !strings.Contains(joined, want) {
 			t.Errorf("args missing %q\nfull: %s", want, joined)
 		}
+	}
+}
+
+func TestBuildFingerprintArgsStartURL(t *testing.T) {
+	cfg := &FingerprintBrowserConfig{
+		FingerprintSeed:          "1875563553",
+		FingerprintPlatform:      "windows",
+		ProfileDir:               `C:\tmp\profile`,
+		ExtensionDir:             `C:\tmp\ext\guard`,
+		SessionLoginExtensionDir: `C:\tmp\ext\login`,
+	}
+	cfg.Profile.Device.HardwareConcurrency = 12
+
+	// Empty start URL must not append any positional URL (caller supplies the
+	// default separately), while a real value appends the IP-echo pair.
+	empty := buildFingerprintArgs(cfg, "socks5://127.0.0.1:35235", `C:\tmp\chrome.exe`, 0, "")
+	if len(empty) != 0 {
+		last := empty[len(empty)-1]
+		if last == "https://ip.me/" || last == "https://ipcheck.ing/" {
+			t.Errorf("empty startURL must not append positional URLs, got %q", last)
+		}
+	}
+
+	args := buildFingerprintArgs(cfg, "socks5://127.0.0.1:35235", `C:\tmp\chrome.exe`, 0, defaultFingerprintStartURL)
+	if args[len(args)-2] != "https://ip.me/" || args[len(args)-1] != "https://ipcheck.ing/" {
+		t.Errorf("expected default IP-echo pair at tail, got %v", args[len(args)-2:])
 	}
 }
 

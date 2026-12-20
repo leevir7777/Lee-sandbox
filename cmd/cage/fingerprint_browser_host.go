@@ -43,7 +43,7 @@ func runFingerprintBrowserHost(ctx context.Context, profile, sandboxID, url stri
 		SandboxID: sandboxID,
 		BaseDir:   baseDir,
 		ProxyURL:  proxyURL,
-		Env:       []string{"LEE_SANDBOX_BROWSER_URL=" + url},
+		StartURL:  url,
 	})
 	if err != nil {
 		return fmt.Errorf("launch fingerprint browser: %w", err)
