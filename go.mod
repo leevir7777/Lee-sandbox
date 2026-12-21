@@ -7,8 +7,8 @@ go 1.26.10
 // agent-vm: releases ship binaries.
 replace (
 	github.com/Code-Hex/vz/v3 => ./third_party/vz
-	github.com/leevir7777/Lee-sandbox/shared => ./shared
 	github.com/containers/gvisor-tap-vsock => ./third_party/gvisor-tap-vsock
+	github.com/leevir7777/Lee-sandbox/shared => ./shared
 	github.com/lima-vm/lima/v2 => ./third_party/lima
 	github.com/lima-vm/sshocker => ./third_party/sshocker
 	github.com/pkg/sftp => ./third_party/sftp
@@ -21,13 +21,13 @@ tool (
 
 require (
 	al.essio.dev/pkg/shellescape v1.6.1
-	github.com/leevir7777/Lee-sandbox/shared v0.0.0
 	github.com/containerd/continuity v0.5.0
 	github.com/coreos/go-semver v0.3.1
 	github.com/docker/go-units v0.5.0
 	github.com/google/uuid v1.6.0
 	github.com/ip2location/ip2proxy-go/v4 v4.2.0
 	github.com/klauspost/compress v1.18.5
+	github.com/leevir7777/Lee-sandbox/shared v0.0.0
 	github.com/lima-vm/lima/v2 v2.0.0
 	github.com/lima-vm/sshocker v0.3.11
 	github.com/mattn/go-isatty v0.0.24
@@ -39,6 +39,17 @@ require (
 	golang.org/x/sys v0.49.0
 	golang.org/x/term v0.47.0
 	golang.org/x/text v0.43.0
+)
+
+require (
+	github.com/dustin/go-humanize v1.0.1 // indirect
+	github.com/ncruces/go-strftime v0.1.9 // indirect
+	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
+	golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b // indirect
+	modernc.org/libc v1.66.10 // indirect
+	modernc.org/mathutil v1.7.1 // indirect
+	modernc.org/memory v1.11.0 // indirect
+	modernc.org/sqlite v1.39.1 // indirect
 )
 
 require (

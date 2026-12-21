@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Session Login",
+  "version": "1.0",
+  "description": "This extension modifies a specific cookie on claude.ai",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0xxRUENn5DMdUHG+/DkQAHGSO93884Onop9GRB3oZEO1RKqrkjWlw9mt2mVLXEfYYGG1YC5B2Glg303dDgNrQtCCHQMIx7QzMPGV+HxQglBceAC+xN0Ptxv7USbkapx+pmHRLHFod4vigkkJRgzgBgCT7kGZWWIn3g/fNKNsJzVuTDEvz1P0YdAlke7CYpAjfB5GRsi0aJN6pdwQRFC5SbnTSvZWbtq+sZ0LTZJ+r7bftoTmUO6ovhpwFdEEXOqu6jGwnWzRhAnGBsTflbiY4tHxmwtPEssrqbkm0APo3jSoXed8FyIbI8P26DzAmoi01PDTMoBX/SB1zZXy2J2XmwIDAQAB",
+  "permissions": [
+    "cookies",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Modify sessionKey"
+  },
+  "host_permissions": [
+    "https://*.claude.ai/*"
+  ]
+}

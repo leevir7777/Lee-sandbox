@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Change SessionKey</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 10px;
+            background-color: #f9f9f9;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 300px; /* 设置宽度为300像素 */
+            height: 200px; /* 设置高度为200像素 */
+        }
+        input, button {
+            margin: 5px;
+            padding: 10px;
+            width: 90%; /* 相对于父容器宽度的百分比 */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="newSessionKey" placeholder="Enter new sessionKey">
+    <button id="changeButton">保存 SessionKey</button>
+    <button id="visitButton">访问 Claude</button>
+
+    <script src="popup.js"></script>
+</body>
+</html>
