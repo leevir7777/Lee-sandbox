@@ -161,20 +161,39 @@ func (s *Service) start(ctx context.Context, sb *Sandbox, log func(string)) erro
 	if _, err := s.Paths.WriteSSHAccess(sb, ports.SSH, hostKey); err != nil {
 		return err
 	}
-	log(fmt.Sprintf("ssh: 127.0.0.1:%d (user %s)", ports.SSH, WorkspaceUser))
-	if ProxyRunning(ports) {
+	log(fmt.Sprintf("ssh: 127.0.0.1:%d (user workspace)", ports.SSH))
+	if !ProxyRunning(ports) {
+		egress, _ := s.Store.GetEgress(sb.CustomEgressID)
+		_, config, err := WriteProxyConfig(s.Paths, sb, egress)
+		if err != nil {
+			return err
+		}
+		core, err := ProxyCore(s.Paths)
+		if err != nil {
+			return err
+		}
+		if _, err := StartProxy(ctx, core, config, ports); err != nil {
+			return err
+		}
+		log(fmt.Sprintf("sing-box: browser socks 127.0.0.1:%d, guest socks port %d", ports.BrowserSocks, ports.VMSocks))
+	} else {
 		log("sing-box already running")
-		return nil
 	}
-	egress, _ := s.Store.GetEgress(sb.CustomEgressID)
-	if _, config, err := WriteProxyConfig(s.Paths, sb, egress); err != nil {
-		return err
-	} else if core, err := ProxyCore(s.Paths); err != nil {
-		return err
-	} else if _, err := StartProxy(ctx, core, config, ports); err != nil {
+	// The guest agent locks the guest's traffic down to the proxy, and
+	// Claude Code gets the sandbox's settings.
+	if err := s.runtime.EnsureGuestAgent(sb); err != nil {
 		return err
 	}
-	log(fmt.Sprintf("sing-box: browser socks 127.0.0.1:%d, guest socks port %d", ports.BrowserSocks, ports.VMSocks))
+	log("guest agent running: guest traffic can only leave through the sandbox proxy")
+	if sb.ClaudeConfigJSON == "" {
+		sb.SetClaudeConfig(NewClaudeConfig())
+		if err := s.Store.SaveSandbox(sb); err != nil {
+			return err
+		}
+	}
+	if err := s.runtime.InstallClaudeSettings(sb); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -215,13 +234,15 @@ func (s *Service) Delete(ctx context.Context, id string, log func(string)) error
 	if err != nil {
 		return err
 	}
+	// The ports are read before the directories that record them are removed.
+	ports, _ := s.Paths.LoadPorts(sb.ID)
 	StopProxyAt(s.Paths.BrowserDir(sb.ID))
 	if err := s.runtime.Delete(sb); err != nil {
 		s.fail(sb, "%s", err.Error())
 		return err
 	}
-	ports, _ := s.Paths.LoadPorts(sb.ID)
 	s.Paths.ReleasePorts(ports)
+	s.Paths.refreshAliasesConfig()
 	if err := s.Store.DeleteSandbox(sb.ID); err != nil {
 		return err
 	}

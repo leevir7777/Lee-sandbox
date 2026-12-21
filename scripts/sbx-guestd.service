@@ -1,0 +1,22 @@
+[Unit]
+Description=Lee Sandbox Guest Runtime
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/run/lee-sandbox/guest-runtime/config.json
+
+[Service]
+Type=simple
+User=root
+Group=root
+UMask=0077
+StateDirectory=lee-sandbox/guest-runtime
+StateDirectoryMode=0700
+ExecStartPre=/usr/local/libexec/lee-sandbox/guestd firewall-sync --config /run/lee-sandbox/guest-runtime/config.json
+ExecStart=/usr/local/libexec/lee-sandbox/guestd daemon --config /run/lee-sandbox/guest-runtime/config.json
+ExecStopPost=/usr/local/libexec/lee-sandbox/guestd firewall-clear
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target

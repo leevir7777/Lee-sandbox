@@ -108,7 +108,7 @@ printf 'root:{{.RootPassword}}\n' | chpasswd
 printf '{{.User}}:{{.WorkspacePassword}}\n' | chpasswd
 mkdir -p /workspace /etc/systemd/system/ssh.socket.d
 chown {{.User}}:{{.User}} /workspace
-printf '[Socket]\nListenStream=\nListenStream={{.SSHPort}}\n' >/etc/systemd/system/ssh.socket.d/sandbox.conf
+printf '[Socket]\nListenStream=\nListenStream=0.0.0.0:{{.SSHPort}}\nListenStream=[::]:{{.SSHPort}}\n' >/etc/systemd/system/ssh.socket.d/sandbox.conf
 ssh-keygen -A >/dev/null 2>&1 || true
 systemctl daemon-reload
 systemctl restart ssh.socket 2>/dev/null || systemctl restart ssh 2>/dev/null || true
@@ -165,7 +165,7 @@ func (r *Runtime) Start(ctx context.Context, sb *Sandbox, log io.Writer) error {
 	}
 	distro := sb.DistroName()
 	if !r.Running(sb) {
-		if err := r.hold(distro); err != nil {
+		if err := r.hold(sb); err != nil {
 			return err
 		}
 	}
@@ -176,7 +176,7 @@ func (r *Runtime) Start(ctx context.Context, sb *Sandbox, log io.Writer) error {
 	if err != nil {
 		return err
 	}
-	if out, err := wsl2.DistroCommand(distro, "systemctl", "restart", "ssh.socket"); err != nil {
+	if out, err := wsl2.RunAsRoot(distro, "systemctl restart ssh.socket 2>/dev/null || systemctl restart ssh"); err != nil {
 		return fmt.Errorf("sbx: start sshd: %v: %s", err, strings.TrimSpace(out))
 	}
 	deadline := time.Now().Add(30 * time.Second)
@@ -194,7 +194,8 @@ func (r *Runtime) Start(ctx context.Context, sb *Sandbox, log io.Writer) error {
 // hold starts a detached session on the distribution. WSL stops a
 // distribution some seconds after its last session ends; an idle sleep in a
 // session of its own keeps the guest running until it is stopped.
-func (r *Runtime) hold(distro string) error {
+func (r *Runtime) hold(sb *Sandbox) error {
+	distro := sb.DistroName()
 	cmd, err := wsl2.NewCommand("-d", distro, "-u", "root", "--", "sleep", "infinity")
 	if err != nil {
 		return err
@@ -202,7 +203,7 @@ func (r *Runtime) hold(distro string) error {
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("sbx: start distribution %s: %w", distro, err)
 	}
-	pidFile := filepath.Join(r.Paths.RuntimesDir(), strings.TrimPrefix(distro, DistroPrefix), "hold.pid")
+	pidFile := filepath.Join(r.Paths.RuntimeDir(sb.ID), "hold.pid")
 	os.MkdirAll(filepath.Dir(pidFile), 0o755)
 	os.WriteFile(pidFile, []byte(fmt.Sprint(cmd.Process.Pid)), 0o644)
 	return cmd.Process.Release()

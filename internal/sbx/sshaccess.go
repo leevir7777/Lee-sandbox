@@ -79,7 +79,7 @@ func (p Paths) WriteSSHAccess(sb *Sandbox, port int, hostKey string) (SSHAccessC
 	if err := os.WriteFile(knownHosts, []byte(line), 0o600); err != nil {
 		return SSHAccessConfig{}, err
 	}
-	if err := p.writeAliasesConfig(sb); err != nil {
+	if err := p.refreshAliasesConfig(); err != nil {
 		return SSHAccessConfig{}, err
 	}
 	return SSHAccessConfig{
@@ -92,10 +92,10 @@ func (p Paths) WriteSSHAccess(sb *Sandbox, port int, hostKey string) (SSHAccessC
 	}, nil
 }
 
-// writeAliasesConfig writes ssh-access/aliases.config: one Include line per
-// sandbox config, so that a single Include of this file in the user's
-// ~/.ssh/config admits every sandbox.
-func (p Paths) writeAliasesConfig(sb *Sandbox) error {
+// refreshAliasesConfig rewrites ssh-access/aliases.config: one Include line
+// per sandbox that has a config, so that a single Include of this file in the
+// user's ~/.ssh/config admits every sandbox.
+func (p Paths) refreshAliasesConfig() error {
 	dir := p.SSHAccessDir()
 	entries, err := os.ReadDir(dir)
 	if err != nil {

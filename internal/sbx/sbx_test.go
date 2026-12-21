@@ -254,7 +254,7 @@ func TestFingerprintArgsMatchCodeSandboxLaunch(t *testing.T) {
 func TestProvisionScriptSubstitutesEveryValue(t *testing.T) {
 	script := renderProvision("sbx-ab12", "rootpw", "userpw", 48000)
 	for _, want := range []string{"default=workspace", "hostname=sbx-ab12", "printf 'root:rootpw\\n' | chpasswd",
-		"printf 'workspace:userpw\\n' | chpasswd", "ListenStream=48000", "/etc/sudoers.d/workspace"} {
+		"printf 'workspace:userpw\\n' | chpasswd", `ListenStream=0.0.0.0:48000\nListenStream=[::]:48000\n`, "/etc/sudoers.d/workspace"} {
 		if !strings.Contains(script, want) {
 			t.Errorf("script lacks %q:\n%s", want, script)
 		}

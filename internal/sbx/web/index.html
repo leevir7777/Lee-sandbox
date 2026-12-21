@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lee Sandbox 工作台</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Lee Sandbox</span>
+    <span class="brand-sub">工作台</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" id="tab-sandboxes" role="tab" aria-selected="true">沙箱</button>
+    <button class="tab" id="tab-egresses" role="tab" aria-selected="false">出口</button>
+  </nav>
+  <div class="topbar-actions">
+    <span class="hint" id="poll-hint" hidden>刷新中…</span>
+    <button class="btn" id="refresh" title="重新读取列表">刷新</button>
+    <button class="btn btn-primary" id="new-sandbox">新建沙箱</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="view-sandboxes">
+    <div class="panel-head">
+      <h2>沙箱</h2>
+      <span class="muted" id="sandbox-count"></span>
+    </div>
+    <table class="grid" id="sandbox-table">
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>状态</th>
+          <th>出口</th>
+          <th>时区 / 语言</th>
+          <th>最近错误</th>
+          <th>创建时间</th>
+          <th class="col-actions">操作</th>
+        </tr>
+      </thead>
+      <tbody id="sandbox-rows"></tbody>
+    </table>
+    <div class="empty" id="sandbox-empty" hidden>
+      <p>还没有沙箱。</p>
+      <p class="muted">点击右上角「新建沙箱」开始。创建需要可用的 WSL2 运行时和 rootfs。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="view-egresses" hidden>
+    <div class="panel-head">
+      <h2>出口</h2>
+      <span class="muted" id="egress-count"></span>
+    </div>
+    <table class="grid" id="egress-table">
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>ID</th>
+          <th>添加时间</th>
+        </tr>
+      </thead>
+      <tbody id="egress-rows"></tbody>
+    </table>
+    <div class="empty" id="egress-empty" hidden>
+      <p>还没有出口。</p>
+      <p class="muted">出口是一条 vless:// 分享链接，沙箱的网络流量经它发出。</p>
+    </div>
+    <form class="inline-form" id="egress-form">
+      <h3>添加出口</h3>
+      <div class="fields">
+        <label>名称（可选，默认取链接里的备注）<input type="text" id="egress-name" maxlength="64" autocomplete="off"></label>
+        <label class="grow">分享链接<input type="text" id="egress-link" placeholder="vless://…" required autocomplete="off" spellcheck="false"></label>
+        <button class="btn btn-primary" type="submit" id="egress-add">添加</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<section class="log-panel" id="log-panel">
+  <div class="log-head">
+    <span>操作日志</span>
+    <span class="log-tools">
+      <button class="btn btn-small" id="log-toggle" type="button">收起</button>
+      <button class="btn btn-small" id="log-clear" type="button">清空</button>
+    </span>
+  </div>
+  <pre class="log-body" id="log-body" aria-live="polite"></pre>
+</section>
+
+<dialog id="create-dialog" class="dialog">
+  <form method="dialog" id="create-form" class="dialog-form">
+    <h2>新建沙箱</h2>
+    <p class="muted">运行时 WSL2，隔离模式。创建会导入 rootfs 并完成初始化，可能需要几分钟。</p>
+    <label>名称
+      <input type="text" id="create-name" maxlength="64" required autocomplete="off" placeholder="例如 work-a">
+    </label>
+    <fieldset class="choices">
+      <legend>出口</legend>
+      <label class="choice"><input type="radio" name="egress-mode" value="existing" checked> 使用已有出口</label>
+      <select id="create-egress" aria-label="已有出口"></select>
+      <label class="choice"><input type="radio" name="egress-mode" value="link"> 粘贴 vless:// 分享链接</label>
+      <div class="stack" id="create-link-fields" hidden>
+        <input type="text" id="create-link" placeholder="vless://…" autocomplete="off" spellcheck="false">
+        <input type="text" id="create-link-name" maxlength="64" placeholder="出口名称（可选）" autocomplete="off">
+      </div>
+    </fieldset>
+    <div class="fields">
+      <label>时区<input type="text" id="create-timezone" value="America/Los_Angeles" readonly></label>
+      <label>语言环境<input type="text" id="create-locale" value="en_US.UTF-8" readonly></label>
+    </div>
+    <p class="form-error" id="create-error" hidden></p>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="create-cancel">取消</button>
+      <button class="btn btn-primary" type="submit" id="create-submit">创建</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ssh-dialog" class="dialog">
+  <div class="dialog-form">
+    <h2>SSH 访问 <span class="muted" id="ssh-title"></span></h2>
+    <dl class="facts">
+      <dt>用户</dt><dd id="ssh-user"></dd>
+      <dt>端口</dt><dd id="ssh-port"></dd>
+      <dt>主机别名</dt><dd id="ssh-alias"></dd>
+    </dl>
+    <label>连接命令
+      <div class="copy-row">
+        <input type="text" id="ssh-command" readonly>
+        <button class="btn" type="button" id="ssh-copy">复制</button>
+      </div>
+    </label>
+    <p class="muted">配置文件：<code id="ssh-config"></code></p>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="ssh-close">关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

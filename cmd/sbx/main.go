@@ -9,13 +9,17 @@
 //	sbx browser <id|name>                      open the sandbox's browser
 //	sbx ssh <id|name> [--print]                enter the sandbox over SSH
 //	sbx shell <id|name>                        open a shell in the sandbox
+//	sbx claude <id|name>                       start Claude Code in the sandbox
+//	sbx serve [--port N]                       serve the workbench until interrupted
 package main
 
 import (
 	"context"
 	"flag"
 	"fmt"
+	"io"
 	"os"
+	"os/signal"
 	"strings"
 	"text/tabwriter"
 	"time"
@@ -25,12 +29,34 @@ import (
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
-		fmt.Fprintln(os.Stderr, "sbx:", err)
+		message := err.Error()
+		if !strings.HasPrefix(message, "sbx: ") {
+			message = "sbx: " + message
+		}
+		fmt.Fprintln(os.Stderr, message)
 		os.Exit(1)
 	}
 }
 
 func logf(s string) { fmt.Println(s) }
+
+// takeOption pulls "--name value" or "--name=value" out of args wherever it
+// stands and returns its value with the arguments that are left.
+func takeOption(args []string, name string) (value string, rest []string) {
+	rest = make([]string, 0, len(args))
+	for i := 0; i < len(args); i++ {
+		switch {
+		case args[i] == name && i+1 < len(args):
+			value = args[i+1]
+			i++
+		case strings.HasPrefix(args[i], name+"="):
+			value = strings.TrimPrefix(args[i], name+"=")
+		default:
+			rest = append(rest, args[i])
+		}
+	}
+	return value, rest
+}
 
 func run(args []string) error {
 	if len(args) == 0 {
@@ -39,6 +65,8 @@ func run(args []string) error {
 	switch args[0] {
 	case "egress":
 		return runEgress(args[1:])
+	case "serve":
+		return runServe(args[1:])
 	case "help", "-h", "--help":
 		return usage()
 	}
@@ -51,15 +79,12 @@ func run(args []string) error {
 	defer cancel()
 	switch args[0] {
 	case "create":
-		fs := flag.NewFlagSet("create", flag.ContinueOnError)
-		egress := fs.String("egress", "", "id of the egress to route the sandbox through")
-		if err := fs.Parse(args[1:]); err != nil {
-			return err
-		}
-		if fs.NArg() != 1 || *egress == "" {
+		// The egress flag is accepted before or after the name.
+		egress, positional := takeOption(args[1:], "--egress")
+		if len(positional) != 1 || egress == "" {
 			return fmt.Errorf("usage: sbx create <name> --egress <id>")
 		}
-		sb, err := svc.Create(ctx, fs.Arg(0), *egress, logf)
+		sb, err := svc.Create(ctx, positional[0], egress, logf)
 		if err != nil {
 			return err
 		}
@@ -86,19 +111,15 @@ func run(args []string) error {
 			return err
 		}
 	case "ssh":
-		fs := flag.NewFlagSet("ssh", flag.ContinueOnError)
-		print := fs.Bool("print", false, "print the ssh command instead of running it")
-		if err := fs.Parse(args[1:]); err != nil {
-			return err
+		printOnly, positional := takeFlag(args[1:], "--print")
+		if len(positional) != 1 {
+			return fmt.Errorf("usage: sbx ssh <id|name> [--print]")
 		}
-		if fs.NArg() != 1 {
-			return fmt.Errorf("usage: sbx ssh <id|name>")
-		}
-		access, err := svc.SSHAccess(fs.Arg(0))
+		access, err := svc.SSHAccess(positional[0])
 		if err != nil {
 			return err
 		}
-		if *print {
+		if printOnly {
 			fmt.Println(access.Command)
 			return nil
 		}
@@ -112,8 +133,64 @@ func run(args []string) error {
 			return err
 		}
 		return svc.Runtime().Shell(sb).Run()
+	case "claude":
+		if len(args) != 2 {
+			return fmt.Errorf("usage: sbx claude <id|name>")
+		}
+		sb, err := svc.Sandbox(args[1])
+		if err != nil {
+			return err
+		}
+		return svc.Runtime().Claude(sb).Run()
 	}
 	return usage()
+}
+
+// takeFlag reports whether a valueless flag such as "--print" is among args,
+// and returns the arguments that are left.
+func takeFlag(args []string, name string) (present bool, rest []string) {
+	for _, a := range args {
+		if a == name {
+			present = true
+			continue
+		}
+		rest = append(rest, a)
+	}
+	return present, rest
+}
+
+// runServe opens the workbench on a loopback port and serves it until the
+// process is interrupted.
+func runServe(args []string) error {
+	fs := flag.NewFlagSet("serve", flag.ContinueOnError)
+	port := fs.Int("port", 0, "port to listen on; a free one by default")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 {
+		return fmt.Errorf("usage: sbx serve [--port N]")
+	}
+	svc, err := sbx.Open()
+	if err != nil {
+		return err
+	}
+	defer svc.Close()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	srv := sbx.NewServer(svc)
+	errc := make(chan error, 1)
+	go func() {
+		errc <- srv.ListenAndServe(*port, func(url string) {
+			fmt.Printf("workbench: %s (Ctrl+C to stop)\n", url)
+		})
+	}()
+	select {
+	case err := <-errc:
+		return err
+	case <-ctx.Done():
+		fmt.Println("workbench: stopped")
+		return nil
+	}
 }
 
 func runEgress(args []string) error {
@@ -127,19 +204,55 @@ func runEgress(args []string) error {
 	defer svc.Close()
 	switch args[0] {
 	case "add":
+		// "-" names standard input as the link source. The flag package stops
+		// at the first non-flag argument, so it is taken out before parsing.
+		rest := args[1:]
+		link := ""
+		for i, a := range rest {
+			if a == "-" {
+				link, rest = "-", append(rest[:i:i], rest[i+1:]...)
+				break
+			}
+		}
 		fs := flag.NewFlagSet("egress add", flag.ContinueOnError)
 		name := fs.String("name", "", "name of the egress; the link's label by default")
-		if err := fs.Parse(args[1:]); err != nil {
+		if err := fs.Parse(rest); err != nil {
 			return err
 		}
-		if fs.NArg() != 1 {
-			return fmt.Errorf("usage: sbx egress add <vless link> [--name name]")
+		if link == "" && fs.NArg() == 1 {
+			link = fs.Arg(0)
 		}
-		e, err := svc.AddEgress(*name, fs.Arg(0))
+		if link == "-" {
+			// A share link carries characters every shell treats specially;
+			// reading it from standard input keeps it intact.
+			data, err := io.ReadAll(os.Stdin)
+			if err != nil {
+				return err
+			}
+			link = strings.TrimSpace(string(data))
+		}
+		if link == "" || fs.NArg() > 1 {
+			return fmt.Errorf("usage: sbx egress add <vless link|-> [--name name]")
+		}
+		e, err := svc.AddEgress(*name, link)
 		if err != nil {
 			return err
 		}
 		fmt.Printf("id: %s  name: %s\n", e.ID, e.Name)
+		return nil
+	case "check":
+		if len(args) != 2 {
+			return fmt.Errorf("usage: sbx egress check <id>")
+		}
+		result, err := svc.CheckEgress(context.Background(), args[1])
+		if err != nil {
+			return err
+		}
+		if !result.OK {
+			fmt.Printf("egress %s is not reachable: %s\n", args[1], result.Error)
+			os.Exit(2)
+		}
+		fmt.Printf("%s  %s %s %s  %s  %s\n", result.IP, result.Country, result.Region, result.City, result.Timezone, result.Organization)
 		return nil
 	case "list", "ls":
 		items, err := svc.ListEgresses()
@@ -180,6 +293,8 @@ Usage: sbx <command> [arguments]
   start|stop|delete <id|name>            start, stop or delete a sandbox
   browser <id|name>                      open the sandbox's browser
   ssh <id|name> [--print]                enter the sandbox over SSH
-  shell <id|name>                        open a shell in the sandbox`)+"\n")
+  shell <id|name>                        open a shell in the sandbox
+  claude <id|name>                       start Claude Code in the sandbox
+  serve [--port N]                       serve the workbench until interrupted`)+"\n")
 	return err
 }
