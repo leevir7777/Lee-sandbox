@@ -16,7 +16,7 @@ import (
 )
 
 func TestConfigValidate(t *testing.T) {
-	good := Config{Distro: nameFor(t.TempDir()), SSHPort: 23456, Rootfs: `C:\images\rootfs.tar`}
+	good := Config{Distro: nameFor(t.TempDir()), SSHPort: 23456, Rootfs: filepath.Join(t.TempDir(), "rootfs.tar")}
 	if err := good.Validate(); err != nil {
 		t.Errorf("a valid record refused: %v", err)
 	}
